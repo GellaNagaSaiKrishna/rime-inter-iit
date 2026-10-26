@@ -1,0 +1,7 @@
+model,lang,variant,split,n_clips,spearman,pairwise_acc,system_spearman
+utmos,hindi,MUSHRA,dev,75,0.142,0.533,-0.2
+utmos,hindi,MUSHRA,test,75,0.106,0.533,-0.1
+utmos,hindi,MUSHRA,all,500,0.048,0.527,-0.1
+utmos,tamil,MUSHRA,dev,75,0.596,0.76,0.6
+utmos,tamil,MUSHRA,test,75,0.638,0.753,0.6
+utmos,tamil,MUSHRA,all,500,0.626,0.752,0.8

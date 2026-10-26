@@ -1,0 +1,2 @@
+git config --global user.name Vedant
+git config --global user.email vedant.acharya2911@gmail.com
