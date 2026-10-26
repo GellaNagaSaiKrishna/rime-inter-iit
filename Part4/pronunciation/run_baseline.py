@@ -1,0 +1,97 @@
+"""Run an ASR-proxy pronunciation scorer on the controlled-mispronunciation dev set.
+
+  python run_baseline.py --model whisper_cer
+  python run_baseline.py --model mms_cer --langs tamil --limit 20
+
+Label = number of injected errors (REF real recordings and clean TTS have 0). A good score falls
+as errors rise. Reported:
+  spearman      Spearman(score, -n_errors) over all clips (REF + TTS)
+  pairwise_acc  pairs of the same sentence and system with different n_errors; a tie is wrong
+  detect_<c>    share of 1-error clips scored strictly below the clean clip of the same sentence
+                and system, per contrast c (how often a single error of that type is noticed)
+"""
+import argparse
+import json
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import spearmanr
+
+from data import load_manifest
+from scorers import SCORERS, ASRCERScorer
+
+RESULTS = Path(__file__).parent / "results"
+
+
+def transcribe_cached(model_name, lang, manifest, limit=None):
+    """Transcribe each clip once; cache to CSV because the ASR models are slow."""
+    cache = RESULTS / f"transcripts_{model_name}_{lang}.csv"
+    done = pd.read_csv(cache, keep_default_na=False) if cache.exists() else None
+    seen = set(done["clip_id"]) if done is not None else set()
+    todo = manifest[~manifest["clip_id"].isin(seen)].head(limit)
+    if len(todo):
+        scorer = SCORERS[model_name]()
+        new = pd.DataFrame({"clip_id": todo["clip_id"], "transcript": scorer.transcribe(todo["audio_path"], lang)})
+        done = new if done is None else pd.concat([done, new])
+        RESULTS.mkdir(exist_ok=True)
+        done.to_csv(cache, index=False)
+    return done
+
+
+def pairwise_acc(df):
+    """Same sentence and system, different number of errors: the one with fewer errors must score higher."""
+    correct = total = 0
+    for _, g in df.groupby(["text_id", "system"]):
+        for (_, a), (_, b) in combinations(g.iterrows(), 2):
+            if a["n_errors"] == b["n_errors"]:
+                continue
+            total += 1
+            correct += np.sign(a["pred"] - b["pred"]) == np.sign(b["n_errors"] - a["n_errors"])
+    return correct / total if total else np.nan
+
+
+def detection_by_contrast(df):
+    """For each 1-error clip: is it scored strictly below the clean clip of the same sentence and system?"""
+    clean = df[df["n_errors"] == 0].set_index(["text_id", "system"])["pred"]
+    one = df[(df["n_errors"] == 1) & (df["system"] != "REF")].copy()
+    one["contrast"] = one["edits"].map(lambda e: json.loads(e)[0]["contrast"])
+    one["detected"] = [p < clean.get((t, s), np.nan) for p, t, s in zip(one["pred"], one["text_id"], one["system"])]
+    return one.groupby("contrast")["detected"].mean()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="whisper_cer", choices=list(SCORERS))
+    ap.add_argument("--langs", nargs="+", default=["hindi", "tamil"])
+    ap.add_argument("--splits", nargs="+", default=["dev", "test", "all"])
+    ap.add_argument("--limit", type=int, help="transcribe at most N new clips (smoke test)")
+    args = ap.parse_args()
+
+    rows = []
+    for lang in args.langs:
+        m = load_manifest(lang)
+        tr = transcribe_cached(args.model, lang, m, args.limit)
+        df = m.merge(tr, on="clip_id")
+        df["pred"] = ASRCERScorer.score(df["transcript"], df["text"])
+        df.drop(columns=["edits"]).to_csv(RESULTS / f"preds_{args.model}_{lang}.csv", index=False)
+        for name in args.splits:
+            d = df if name == "all" else df[df["split"] == name]
+            row = {"model": args.model, "lang": lang, "split": name, "n_clips": len(d),
+                   "spearman": spearmanr(d["pred"], -d["n_errors"]).statistic,
+                   "spearman_tts": spearmanr(d.loc[d.system != "REF", "pred"], -d.loc[d.system != "REF", "n_errors"]).statistic,
+                   "pairwise_acc": pairwise_acc(d[d["system"] != "REF"])}
+            row.update({f"detect_{c}": v for c, v in detection_by_contrast(d).items()})
+            rows.append(row)
+        # Sanity check: score should fall with errors, and real speech should sit near clean TTS
+        print(f"\n{lang} mean score by system x n_errors:\n",
+              df.pivot_table(index="system", columns="n_errors", values="pred", aggfunc="mean").round(2))
+
+    res = pd.DataFrame(rows).round(3)
+    print("\n", res.T.to_string(header=False))
+    res.to_csv(RESULTS / f"{args.model}.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()

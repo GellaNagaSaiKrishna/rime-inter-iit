@@ -1,10 +1,11 @@
 """Tier-2 sanity trials (no human labels): (clip, reference) pairs of known type.
 Expected order of scores: same_real > cloned > diff_same_gender > diff_gender."""
-import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from common.hf import hf_token  # Part4/ is on sys.path (see run_sanity.py)
 
 TRIAL_TYPES = ["same_real", "cloned", "diff_same_gender", "diff_gender"]
 
@@ -22,14 +23,6 @@ def mango_corpus(lang):
         rows.append({"path": str(p), "system": system, "speaker": speaker, "text_id": p.stem,
                      "gender": "female" if "female" in speaker else "male"})
     return pd.DataFrame(rows)
-
-
-def hf_token():
-    """HF_TOKEN from the environment, else from Kaggle secrets (IndicVoices-R is gated)."""
-    if os.environ.get("HF_TOKEN"):
-        return os.environ["HF_TOKEN"]
-    from kaggle_secrets import UserSecretsClient
-    return UserSecretsClient().get_secret("HF_TOKEN")
 
 
 def indicvoices_corpus(lang, n_speakers=20, utts_per_speaker=5, seed=42):
