@@ -1,0 +1,163 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aguilar et~al.(2020)Aguilar, Kar, and Solorio]{lince}
+Gustavo Aguilar, Sudipta Kar, and Thamar Solorio.
+\newblock {LinCE}: A centralized benchmark for linguistic code-switching
+  evaluation.
+\newblock In \emph{Proceedings of the 12th Language Resources and Evaluation
+  Conference (LREC)}, 2020.
+
+\bibitem[{ARTPARK and IISc}(2025)]{vaani}
+{ARTPARK and IISc}.
+\newblock Vaani: A multi-modal, multi-lingual speech dataset of {I}ndia.
+\newblock Hugging Face dataset, 2025.
+\newblock URL \url{https://huggingface.co/datasets/ARTPARK-IISc/Vaani}.
+
+\bibitem[Baba et~al.(2024)Baba, Nakata, Saito, and Saruwatari]{utmosv2}
+Kaito Baba, Wataru Nakata, Yuki Saito, and Hiroshi Saruwatari.
+\newblock The {T05} system for the {VoiceMOS} challenge 2024: Transfer learning
+  from deep image classifier to naturalness {MOS} prediction of high-quality
+  synthetic speech.
+\newblock In \emph{IEEE Spoken Language Technology Workshop (SLT)}, 2024.
+
+\bibitem[Casanova et~al.(2024)]{xtts}
+Edresson Casanova et~al.
+\newblock {XTTS}: a massively multilingual zero-shot text-to-speech model.
+\newblock In \emph{Proceedings of Interspeech}, 2024.
+
+\bibitem[Chen et~al.(2022)]{wavlm}
+Sanyuan Chen et~al.
+\newblock {WavLM}: Large-scale self-supervised pre-training for full stack
+  speech processing.
+\newblock \emph{IEEE Journal of Selected Topics in Signal Processing},
+  16\penalty0 (6), 2022.
+
+\bibitem[Desplanques et~al.(2020)Desplanques, Thienpondt, and Demuynck]{ecapa}
+Brecht Desplanques, Jenthe Thienpondt, and Kris Demuynck.
+\newblock {ECAPA-TDNN}: Emphasized channel attention, propagation and
+  aggregation in {TDNN} based speaker verification.
+\newblock In \emph{Proceedings of Interspeech}, 2020.
+
+\bibitem[hexgrad(2025)]{kokoro}
+hexgrad.
+\newblock {Kokoro-82M}.
+\newblock Hugging Face model, 2025.
+\newblock URL \url{https://huggingface.co/hexgrad/Kokoro-82M}.
+
+\bibitem[hrshx3o5o6()]{indicvc}
+hrshx3o5o6.
+\newblock indic-voice-cloning.
+\newblock GitHub repository.
+\newblock URL \url{https://github.com/hrshx3o5o6/indic-voice-cloning}.
+
+\bibitem[{ITU-R}(2015)]{mushra}
+{ITU-R}.
+\newblock Recommendation {ITU-R} {BS}.1534-3: Method for the subjective
+  assessment of intermediate quality level of audio systems.
+\newblock International Telecommunication Union, 2015.
+
+\bibitem[Javed et~al.(2022)]{indicwav2vec}
+Tahir Javed et~al.
+\newblock Towards building {ASR} systems for the next billion users.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2022.
+
+\bibitem[Khanuja et~al.(2020)Khanuja, Dandapat, Srinivasan, Sitaram, and
+  Choudhury]{gluecos}
+Simran Khanuja, Sandipan Dandapat, Anirudh Srinivasan, Sunayana Sitaram, and
+  Monojit Choudhury.
+\newblock {GLUECoS}: An evaluation benchmark for code-switched {NLP}.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, 2020.
+
+\bibitem[Kim et~al.(2021)Kim, Kong, and Son]{vits}
+Jaehyeon Kim, Jungil Kong, and Juhee Son.
+\newblock Conditional variational autoencoder with adversarial learning for
+  end-to-end text-to-speech.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning (ICML)}, 2021.
+
+\bibitem[Li et~al.(2023)Li, Han, Raghavan, Mischler, and Mesgarani]{styletts2}
+Yinghao~Aaron Li, Cong Han, Vinay~S. Raghavan, Gavin Mischler, and Nima
+  Mesgarani.
+\newblock {StyleTTS} 2: Towards human-level text-to-speech through style
+  diffusion and adversarial training with large speech language models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[Madhani et~al.(2023)]{aksharantar}
+Yash Madhani et~al.
+\newblock Aksharantar: Open {I}ndic-language transliteration datasets and
+  models for the next billion users.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2023}, 2023.
+
+\bibitem[Pratap et~al.(2024)]{mms}
+Vineel Pratap et~al.
+\newblock Scaling speech technology to 1,000+ languages.
+\newblock \emph{Journal of Machine Learning Research}, 25\penalty0 (97), 2024.
+
+\bibitem[Radford et~al.(2023)Radford, Kim, Xu, Brockman, McLeavey, and
+  Sutskever]{whisper}
+Alec Radford, Jong~Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and
+  Ilya Sutskever.
+\newblock Robust speech recognition via large-scale weak supervision.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning (ICML)}, 2023.
+
+\bibitem[Ravanelli et~al.(2021)]{speechbrain}
+Mirco Ravanelli et~al.
+\newblock {SpeechBrain}: A general-purpose speech toolkit, 2021.
+
+\bibitem[Ren et~al.(2021)]{fastspeech2}
+Yi~Ren et~al.
+\newblock {FastSpeech} 2: Fast and high-quality end-to-end text to speech.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem[Roark et~al.(2020)]{dakshina}
+Brian Roark et~al.
+\newblock Processing {S}outh {A}sian languages written in the {L}atin script:
+  the {D}akshina dataset.
+\newblock In \emph{Proceedings of the 12th Language Resources and Evaluation
+  Conference (LREC)}, 2020.
+
+\bibitem[Saeki et~al.(2022)Saeki, Xin, Nakata, Koriyama, Takamichi, and
+  Saruwatari]{utmos}
+Takaaki Saeki, Detai Xin, Wataru Nakata, Tomoki Koriyama, Shinnosuke Takamichi,
+  and Hiroshi Saruwatari.
+\newblock {UTMOS}: {UTokyo-SaruLab} system for {VoiceMOS} challenge 2022.
+\newblock In \emph{Proceedings of Interspeech}, 2022.
+
+\bibitem[Sankar et~al.(2024)]{indicvoicesr}
+Ashwin Sankar et~al.
+\newblock {IndicVoices-R}: Unlocking a massive multilingual multi-speaker
+  speech corpus for scaling {I}ndian {TTS}.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2024.
+
+\bibitem[{Sarvam AI}(2025)]{sarvamm}
+{Sarvam AI}.
+\newblock Sarvam-{M}.
+\newblock Hugging Face model, 2025.
+\newblock URL \url{https://huggingface.co/sarvamai/sarvam-m}.
+
+\bibitem[{SYSPIN, IISc}()]{indicmos}
+{SYSPIN, IISc}.
+\newblock {IndicMOS}.
+\newblock Hugging Face model.
+\newblock URL \url{https://huggingface.co/SYSPIN/IndicMOS}.
+
+\bibitem[Varadhan et~al.(2025)]{mango}
+Praveen~Srinivasa Varadhan et~al.
+\newblock Rethinking {MUSHRA}: Addressing modern challenges in text-to-speech
+  evaluation.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock URL \url{https://huggingface.co/datasets/ai4bharat/MANGO}.
+
+\end{thebibliography}

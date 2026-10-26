@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[numbers,sort]{natbib}
+
+\setlist{nosep, leftmargin=1.5em}
+\newcommand{\best}[1]{\textbf{#1}}
+
+\newcommand{\tbd}{\textit{To be added.}}
+
+\title{Track 1: Multilingual Indian Voice System\\
+\large Development Data and Baselines}
+\author{Team Report}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Our Choices}
+
+\begin{itemize}
+  \item \textbf{Track:} we are taking part in Track 1, the multilingual
+        Indian voice system with four parts.
+  \item \textbf{Part 1 language:} Maithili.
+  \item \textbf{Lead part:} Part 2 (My voice, my languages).
+\end{itemize}
+
+For each part, this report lists the development data we use and the
+baseline we evaluated on it. 
+
+\section{Part 1: Data from Almost Nothing}
+
+Part 1 builds an automated pipeline that turns messy, mostly untranscribed
+audio into clean text and audio pairs for TTS training. Our language is
+Maithili. We use this data to teach our Part 2 system to speak Maithili, and
+we must show that it speaks better than the same recipe trained on the pool's
+existing transcripts.
+
+\subsection{Development Data}
+
+We use the Vaani dataset (ARTPARK and IISc)~\cite{vaani} that is already given in the
+problem statement. Our raw data pool is its Maithili subset, the
+\texttt{audio/Maithili} config of the Hugging Face dataset
+\texttt{ARTPARK-IISc/Vaani}. The pool has about 466 hours of audio, but only
+about 21 hours are transcribed. The speech is spontaneous and image-prompted,
+from many speakers and districts. Clips are 16\,kHz mono WAV, mostly 2 to 11
+seconds long. Many clips have background noise, and many are closer to Hindi
+than to Maithili. For Maithili, this pool is our only source of speech.
+
+\subsection{Baseline}
+
+The baseline is fixed by the problem statement. It is the baseline manifest,
+built with these steps:
+\begin{enumerate}
+  \item Start with every pool clip that has a non-empty transcript.
+  \item Drop clips whose transcript contains \texttt{[unintelligible]},
+        \texttt{[inaudible]} or \texttt{<UNKNOWN\_SEGMENT>}, in any letter case.
+  \item In the rest, delete every other tag in angle or square brackets, but
+        keep the words between paired tags.
+  \item Delete any text in curly braces.
+  \item Delete double hyphens, collapse whitespace and drop transcripts left
+        empty.
+  \item Keep each remaining clip once, with its original audio.
+\end{enumerate}
+
+After running these steps on the Maithili pool, we got this much data:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Clips & Hours \\
+\midrule
+Scanned (whole pool)              & 259{,}081         & 465.51 \\
+Removed                           & 249{,}050         & 447.07 \\
+\textbf{Kept (baseline manifest)} & \textbf{10{,}031} & \textbf{18.44} \\
+\midrule
+Share kept                        & 3.87\%            & 3.96\% \\
+\bottomrule
+\end{tabular}
+\caption{Size of the Part 1 baseline manifest for Maithili.}
+\end{table}
+
+\begin{itemize}
+  \item All 10{,}031 kept clips have unique audio hashes, so no audio is
+        repeated under different IDs.
+  \item Every clip had a known duration, and no audio failed to decode.
+\end{itemize}
+
+\paragraph{Score.} There is no score yet. Both Part 1 measures need the
+organizers' native listeners. Pipeline precision is checked on 200 pairs
+sampled from each manifest after the random seed is released. Voice gain also
+needs our Part 2 system trained on each manifest. The numbers above describe
+the baseline data only. They are not official precision scores.
+
+
+\section{Part 2: My Voice, My Languages (Lead Part)}
+
+Part 2 builds one voice cloning system. It takes at most 30 seconds of a
+person speaking Hindi, Tamil or English, and makes them speak Hindi, Tamil,
+Indian English and Maithili. The output must sound like the same person in
+every language, be clearly intelligible and have native-like pronunciation.
+This is our lead part.
+
+\subsection{Development Data}
+
+Our development data for Part 2 is generated from the Vaani dataset itself
+(ARTPARK and IISc)~\cite{vaani}, the same dataset we use in Part 1.
+
+\subsection{Baseline}
+
+The baseline is a public voice cloning system. We consider these models:
+\begin{itemize}
+  \item \textbf{Indic Voice Cloning}~\cite{indicvc}
+  \item \textbf{Kokoro-82M}~\cite{kokoro}
+  \item \textbf{StyleTTS 2}~\cite{styletts2}
+  \item \textbf{AI4Bharat (v4)}
+\end{itemize}
+
+\paragraph{Score.} Due to time constraints, we have not evaluated these
+models on the development set yet, so we are not providing a baseline score
+for now.
+
+\paragraph{Preliminary results.} As a first check, we ran Kokoro-82M on a
+small set of 10 speakers (5 female, 5 male), each with about 30 seconds of
+English, Hindi and Tamil speech. We used the English clip as the enrollment
+and generated Hindi and Tamil speech, then scored the generated speech and the
+real Hindi and Tamil recordings with the same measures. Results so far cover 3
+of the 10 speakers. Speaker similarity (WavLM-SV~\cite{wavlm} cosine with the
+English clip) is close to that of the real recordings: 0.86 vs 0.87 for Hindi
+and 0.81 vs 0.83 for Tamil. Whisper-large-v3~\cite{whisper} CER is lower for
+the generated speech than for the real recordings: 0.13 vs 0.50 for Hindi and
+0.19 vs 0.43 for Tamil. A simple signal-based naturalness proxy gives 4.8 to
+4.9 out of 5 for both. These numbers are early. Kokoro-82M does not clone a
+voice from audio; it uses a preset voice of the same gender. As
+Section~\ref{sec:p4-spk} shows, WavLM-SV gives high scores even to different
+speakers of the same gender, so these scores do not yet show that the voice
+was cloned. The high CER of the real recordings also suggests that their
+transcripts may not match the audio exactly. This set is not our development
+set, so these results do not replace the baseline score.
+
+\section{Part 3: Say It Right}
+
+Part 3 makes our system read messy agent text correctly in a cloned voice, in
+Hindi-English and Tamil-English. This text has Hinglish in Latin script,
+English words with Tamil endings, amounts, dates, IDs and Indian names.
+
+\subsection{Development Data}
+
+We use the starting data named in the problem statement:
+\begin{itemize}
+  \item \textbf{Transliteration sets:} Dakshina~\cite{dakshina} and Aksharantar~\cite{aksharantar}.
+  \item \textbf{Code-mixing sets:} LinCE~\cite{lince} and GLUECoS~\cite{gluecos}.
+  \item \textbf{Synthetic agent replies} that we generate with an open LLM of
+        at most 24 billion parameters. We record this generated data in our
+        data manifest.
+\end{itemize}
+
+\subsection{Baseline}
+
+We use the scored baseline defined in the problem statement: a prompted LLM
+plus our voice system.
+\begin{itemize}
+  \item \textbf{LLM:} \texttt{sarvamai/sarvam-m}~\cite{sarvamm} (24B parameters,
+        Apache-2.0), run with 4-bit or higher precision. It rewrites the raw
+        agent text using the prompt and settings in Appendix C of the problem
+        statement, unchanged.
+  \item \textbf{Voice system:} our Part 2 system without our Part 3
+        contribution. It is our final system's checkpoint from before Part 3
+        training, and it reads the text rewritten by the LLM.
+\end{itemize}
+
+\paragraph{Score.} Due to time constraints, we are not providing a baseline
+score for now.
+
+\section{Part 4: Judge Without a Jury}
+
+Part 4 asks for an automatic evaluator that agrees with native listeners on
+three criteria in Hindi and Tamil: naturalness, pronunciation and speaker
+similarity. It also needs a classifier for minimal pairs. The baseline is an
+existing public evaluator for each criterion.
+
+\paragraph{Metrics.}
+\begin{itemize}
+  \item \textbf{Spearman (SRCC):} how well the model's ranking of clips matches
+        the human ranking. It goes from $-1$ to $1$. Higher is better.
+  \item \textbf{Pairwise accuracy:} for two clips of the same text, how often
+        the model picks the same better clip as the listeners. 0.5 is chance.
+  \item \textbf{AUC:} the chance that a clip of the first type gets a higher
+        score than a clip of the second type. 0.5 is chance.
+  \item \textbf{EER:} equal error rate for same speaker vs different speaker
+        trials. Lower is better.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Criterion & Development data & Baseline \\
+\midrule
+Naturalness        & MANGO~\cite{mango} (MUSHRA ratings)           & UTMOS~\cite{utmos} \\
+Pronunciation      & Our injected-error set           & Whisper-large-v3~\cite{whisper} CER \\
+Speaker similarity & IndicVoices-R~\cite{indicvoicesr}, MANGO~\cite{mango} & ECAPA~\cite{ecapa} cosine similarity \\
+\bottomrule
+\end{tabular}}
+\caption{Part 4 development data and baseline for each criterion.}
+\end{table}
+
+\subsection{Naturalness}
+
+\paragraph{Development data.} MANGO~\cite{mango} MUSHRA~\cite{mushra} ratings (0 to 100). The human target is the
+mean rating of each clip. We split by text into 70/15/15 train/dev/test
+(seed 42). Dev and test each hold 15 texts.
+
+We report two subsets:
+\begin{itemize}
+  \item \textbf{All:} all 5 systems (FS2~\cite{fastspeech2}, VITS~\cite{vits},
+        ST2~\cite{styletts2}, the ANC anchor and REF human speech). 75 clips per split.
+  \item \textbf{TTS:} only FS2, VITS and ST2. 45 clips per split. This is the
+        closest match to the competition test sets.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{All systems} & \multicolumn{2}{c}{TTS only} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & Lang & SRCC (dev / test) & Pairwise (dev / test) & SRCC (dev / test) & Pairwise (dev / test) \\
+\midrule
+UTMOSv2~\cite{utmosv2} & Hindi & $-0.240$ / $-0.261$ & 0.433 / 0.400 & 0.165 / 0.092 & 0.622 / 0.556 \\
+UTMOSv2  & Tamil & 0.455 / 0.364 & 0.720 / 0.627 & 0.411 / 0.331 & 0.800 / 0.556 \\
+\midrule
+\best{UTMOS} & Hindi & 0.142 / 0.106 & 0.533 / 0.533 & \best{0.441 / 0.509} & 0.644 / 0.733 \\
+\best{UTMOS} & Tamil & \best{0.596 / 0.638} & 0.760 / 0.753 & \best{0.501 / 0.523} & 0.822 / 0.667 \\
+\midrule
+IndicMOS & Hindi & $-0.106$ / $-0.035$ & 0.427 / 0.480 & $-0.121$ / 0.129 & 0.400 / 0.467 \\
+IndicMOS & Tamil & $-0.067$ / 0.056 & 0.480 / 0.560 & $-0.024$ / 0.222 & 0.711 / 0.689 \\
+\bottomrule
+\end{tabular}}
+\caption{Naturalness baselines on MANGO.}
+\end{table}
+
+\paragraph{Baseline to beat: UTMOS.}
+\begin{itemize}
+  \item UTMOS~\cite{utmos} is the best model on both languages, with SRCC around 0.5 on
+        TTS clips.
+  \item The Hindi score over all systems is low because of REF and ANC.
+        Hindi listeners rated both above the TTS systems, but UTMOS does not.
+        The Hindi anchor got 70.8/100 from listeners, while the Tamil anchor
+        got only 20.1.
+  \item IndicMOS~\cite{indicmos} (frozen IndicWav2Vec~\cite{indicwav2vec} with a linear head) is close to zero on
+        both languages. Its Hindi language-ID variant is also close to zero.
+\end{itemize}
+
+\subsection{Pronunciation}
+
+\paragraph{Development data.} No public pronunciation ratings exist for Hindi or Tamil,
+so we built a controlled set. We took 100 sentences per language from
+IndicVoices-R~\cite{indicvoicesr}. For each sentence we added 0, 1, 2 or 3 known errors to the
+TTS input text. Each error changes one sound contrast:
+\begin{itemize}
+  \item Hindi: aspiration, retroflex vs dental, double consonants, vowel
+        length, nasal vowels.
+  \item Tamil: the two \emph{l} sounds, the two \emph{n} sounds, the two
+        \emph{r} sounds, the \emph{zha} sound, double consonants, vowel length.
+\end{itemize}
+Clips come from MMS-TTS~\cite{mms} (400 per language) plus the real recording (REF,
+100 per language). That is 500 clips per language, split 50/50 into dev and
+test by sentence. The label is the number of errors, so a good score should
+fall as errors rise.
+
+\paragraph{Baseline method.} Transcribe the clip with an ASR model
+(Whisper-large-v3~\cite{whisper} or MMS-1b-all~\cite{mms}) and compare it with
+the intended text. Score $= 1 + 4 \cdot \max(0,\, 1 - \mathrm{CER})$, which
+gives a value from 1 to 5.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Lang & SRCC all (dev / test) & SRCC TTS (dev / test) & Pairwise (dev / test) \\
+\midrule
+\best{Whisper-large-v3} & Hindi & \best{0.297 / 0.110} & \best{0.314 / 0.120} & \best{0.647 / 0.533} \\
+Whisper-large-v3 & Tamil & $-0.166$ / $-0.114$ & 0.075 / 0.144 & 0.553 / 0.527 \\
+\midrule
+MMS-1b-all (CTC) & Hindi & 0.174 / 0.083 & 0.218 / 0.147 & 0.587 / 0.590 \\
+MMS-1b-all (CTC) & Tamil & $-0.177$ / $-0.109$ & 0.080 / 0.151 & 0.507 / 0.607 \\
+\bottomrule
+\end{tabular}
+\caption{Pronunciation baselines. SRCC is against the negative number of
+errors. ``TTS'' leaves out the real recordings. Pairwise compares clips of
+the same sentence and system with a different number of errors (a tie counts
+as wrong).}
+\end{table}
+
+\paragraph{Detection rate per contrast.} Share of 1-error clips that score
+strictly below their clean clip, over all splits. Each cell has only about 17
+to 20 clips, so these numbers are noisy.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Lang & Contrast & Whisper & MMS \\
+\midrule
+\multirow{5}{*}{Hindi}
+ & Aspiration          & 0.58 & 0.50 \\
+ & Retroflex vs dental & 0.36 & 0.36 \\
+ & Double consonant    & 0.70 & 0.82 \\
+ & Vowel length        & 0.54 & 0.54 \\
+ & Nasal vowel         & 0.35 & 0.59 \\
+\midrule
+\multirow{6}{*}{Tamil}
+ & Two \emph{l} sounds & 0.39 & 0.50 \\
+ & Two \emph{n} sounds & 0.42 & 0.63 \\
+ & Two \emph{r} sounds & 0.40 & 0.50 \\
+ & \emph{zha}          & 0.52 & 0.44 \\
+ & Double consonant    & 0.71 & 0.82 \\
+ & Vowel length        & 0.55 & 0.55 \\
+\bottomrule
+\end{tabular}
+\caption{Detection rate of a single error, by contrast.}
+\end{table}
+
+\paragraph{Baseline: Whisper-large-v3 CER.}
+\begin{itemize}
+  \item Whisper is clearly ahead on Hindi. On Tamil both ASR models are close
+        to chance.
+  \item CER barely notices a single wrong word. From 0 to 3 errors, the mean
+        score only drops from 4.53 to 4.37 (Hindi) and from 4.41 to 4.32
+        (Tamil). The ASR language model also ``fixes'' near-miss words.
+  \item Real Tamil speech gets the lowest score of all (3.81 vs 4.41 for clean
+        TTS). This is why SRCC over all Tamil clips is negative.
+\end{itemize}
+
+\subsection{Speaker Similarity}\label{sec:p4-spk}
+
+\paragraph{Development data.} No public Hindi or Tamil speaker similarity ratings exist.
+For now, we have created our dataset like this:
+\begin{itemize}
+  \item \textbf{IndicVoices-R~\cite{indicvoicesr}:} 20 speakers per language (11 female, 9 male),
+        5 real clips each.
+  \item \textbf{MANGO~\cite{mango}:} 2 speakers per language, with real recordings, speaker
+        trained TTS (FS2, VITS, ST2) and XTTS~\cite{xtts} zero-shot cloning (Hindi only).
+\end{itemize}
+Each trial pairs a clip with a real reference of a different sentence. In
+the future, we will make better development data with human ratings.
+
+\paragraph{Baseline method.} Cosine similarity between the speaker embeddings of the
+clip and the reference. We compare two embedding models: WavLM-SV
+(\texttt{microsoft/wavlm-base-plus-sv})~\cite{wavlm} and ECAPA-TDNN
+(\texttt{speechbrain/spkrec-ecapa-voxceleb})~\cite{ecapa,speechbrain}.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{WavLM-SV} & \multicolumn{2}{c}{ECAPA} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Check & Hindi & Tamil & Hindi & Tamil \\
+\midrule
+IV-R: mean same / diff.\ same gender / diff.\ gender
+  & 0.96 / 0.85 / 0.63 & 0.96 / 0.86 / 0.67 & 0.66 / 0.23 / 0.12 & 0.74 / 0.33 / 0.23 \\
+IV-R: AUC same $>$ diff.\ same gender
+  & 0.93 & 0.96 & \best{0.97} & \best{0.99} \\
+IV-R: EER
+  & 8.7\% & 6.2\% & \best{7.0\%} & \best{3.5\%} \\
+MANGO: AUC real $>$ cloned
+  & 0.56 & 0.58 & \best{0.69} & \best{0.64} \\
+MANGO: mean XTTS vs trained TTS
+  & 0.96 vs 0.97 & n/a & 0.68 vs 0.75 to 0.78 & n/a \\
+\bottomrule
+\end{tabular}}
+\caption{Speaker similarity baselines on our development data.}
+\end{table}
+
+\paragraph{Baseline: ECAPA.}
+\begin{itemize}
+  \item Both models pass the basic order: same speaker $>$ different speaker
+        of the same gender $>$ different gender.
+  \item WavLM-SV puts almost every score between 0.85 and 0.97. So it hardly
+        separates cloned speech from real speech (AUC about 0.57).
+  \item ECAPA spreads scores wider and separates speakers of the same gender
+        better. It also ranks XTTS zero-shot cloning below the speaker trained
+        models, as expected.
+\end{itemize}
+
+\subsection{Minimal Pairs}
+
+We don't have a minimal pair dataset for now, so we are not reporting a
+baseline score for minimal pairs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
