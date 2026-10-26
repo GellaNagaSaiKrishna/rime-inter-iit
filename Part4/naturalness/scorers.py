@@ -41,4 +41,29 @@ class UTMOSScorer:
         return np.array(scores)
 
 
-SCORERS = {"utmosv2": UTMOSv2Scorer, "utmos": UTMOSScorer}
+class IndicMOSScorer:
+    """IndicMOS (Interspeech 2024, huggingface.co/SYSPIN/IndicMOS): IndicWav2Vec base + linear head,
+    trained on Indian TTS-challenge ratings (hi, te, mr, kn, bn, en, chhattisgarhi; not Tamil).
+    Uses the base checkpoint (no lang-id / CER inputs) so it applies to any language."""
+    def __init__(self):
+        from huggingface_hub import hf_hub_download
+        torchaudio.set_audio_backend = lambda *a, **k: None  # removed in torchaudio>=2.9, still called by s3prl
+        from s3prl.upstream.wav2vec2.hubconf import wav2vec2_custom
+        get = lambda f: hf_hub_download("SYSPIN/IndicMOS", f)
+        self.ssl = wav2vec2_custom(ckpt=get("indicw2v_base_pretrained.pt")).to(DEVICE).eval()
+        head = torch.load(get("joint_indicw2v_base.pt"), map_location=DEVICE)
+        self.w, self.b = head["linear.weight"], head["linear.bias"]
+
+    @torch.no_grad()
+    def score(self, paths):
+        scores = []
+        for p in paths:
+            wav, sr = torchaudio.load(p)
+            wav = torchaudio.functional.resample(wav.mean(0), sr, 16000).to(DEVICE)
+            # Mean-pool last layer, as in the official batch inference (its single-file path sums instead)
+            feats = self.ssl([wav])["hidden_states"][-1].mean(1)
+            scores.append((feats @ self.w.T + self.b).item())
+        return np.array(scores)
+
+
+SCORERS = {"utmosv2": UTMOSv2Scorer, "utmos": UTMOSScorer, "indicmos": IndicMOSScorer}

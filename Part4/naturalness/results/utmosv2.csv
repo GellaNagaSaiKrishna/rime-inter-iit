@@ -1,7 +1,9 @@
-model,lang,variant,split,n_clips,spearman,pairwise_acc,system_spearman
-utmosv2,hindi,MUSHRA,dev,75,-0.24,0.433,-0.5
-utmosv2,hindi,MUSHRA,test,75,-0.261,0.4,-0.6
-utmosv2,hindi,MUSHRA,all,500,-0.216,0.429,-0.6
-utmosv2,tamil,MUSHRA,dev,75,0.455,0.72,0.7
-utmosv2,tamil,MUSHRA,test,75,0.364,0.627,0.5
-utmosv2,tamil,MUSHRA,all,500,0.461,0.696,0.7
+model,lang,variant,split,subset,n_clips,spearman,pairwise_acc,system_spearman
+utmosv2,hindi,MUSHRA,dev,all_systems,75,-0.24,0.433,-0.5
+utmosv2,hindi,MUSHRA,dev,tts,45,0.165,0.622,1.0
+utmosv2,hindi,MUSHRA,test,all_systems,75,-0.261,0.4,-0.6
+utmosv2,hindi,MUSHRA,test,tts,45,0.092,0.556,0.5
+utmosv2,tamil,MUSHRA,dev,all_systems,75,0.455,0.72,0.7
+utmosv2,tamil,MUSHRA,dev,tts,45,0.411,0.8,0.5
+utmosv2,tamil,MUSHRA,test,all_systems,75,0.364,0.627,0.5
+utmosv2,tamil,MUSHRA,test,tts,45,0.331,0.556,0.5

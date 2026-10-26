@@ -1,0 +1,3 @@
+model,corpus,lang,mean_same_real,mean_diff_same_gender,mean_diff_gender,auc_same_real>diff_same_gender,auc_same_real>diff_gender,auc_diff_same_gender>diff_gender,eer_real
+wavlm_sv,indicvoices,hindi,0.958,0.848,0.628,0.93,0.994,0.911,0.087
+wavlm_sv,indicvoices,tamil,0.957,0.864,0.665,0.96,1.0,0.962,0.062

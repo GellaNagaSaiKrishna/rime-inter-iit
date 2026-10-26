@@ -8,11 +8,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from data import clip_level, get_split, load_mango
+from data import SYSTEMS, clip_level, get_split, load_mango
 from metrics import clip_spearman, pairwise_acc, system_spearman
 from scorers import SCORERS
 
 RESULTS = Path(__file__).parent / "results"
+# "tts" drops the human REF and MUSHRA anchor ANC: closest to the competition test sets
+SUBSETS = {"all_systems": SYSTEMS, "tts": ["FS2", "VITS", "ST2"]}
 
 
 def predict_cached(model_name, lang, paths, limit=None):
@@ -47,9 +49,11 @@ def main():
             df = clips.merge(split, on="text_id").merge(preds, on="clip_path")
             for name in args.splits:
                 d = df if name == "all" else df[df["split"] == name]
-                rows.append({"model": args.model, "lang": lang, "variant": variant, "split": name,
-                             "n_clips": len(d), "spearman": clip_spearman(d),
-                             "pairwise_acc": pairwise_acc(d), "system_spearman": system_spearman(d)})
+                for subset, systems in SUBSETS.items():
+                    s = d[d["system"].isin(systems)]
+                    rows.append({"model": args.model, "lang": lang, "variant": variant, "split": name,
+                                 "subset": subset, "n_clips": len(s), "spearman": clip_spearman(s),
+                                 "pairwise_acc": pairwise_acc(s), "system_spearman": system_spearman(s)})
             # Per-system means: sanity check that REF > TTS > ANC for both humans and model
             print(f"\n{lang}/{variant} per-system means:\n", df.groupby("system")[["human", "pred"]].mean().round(2))
 
