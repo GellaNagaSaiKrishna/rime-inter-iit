@@ -41,3 +41,10 @@ Names are only a rough proxy at the text level. The real test compares the audio
 - Have a native speaker check the dev set's accepted readings, Tamil especially.
 - Don't use these dev replies as your contributed test set. That set has to be new and recorded by native bilingual speakers with Appendix D consent.
 - Put the outputs' `*.meta.json` contents and checkpoint hashes in `freeze.txt`.
+
+# Baseline Scores
+
+| Setup | hi-en | ta-en |
+|---|---|---|
+| facts+names (lenient) | 0.879 | 0.492 |
+| raw text, no rewrite | 0.121 | 0.121 |
