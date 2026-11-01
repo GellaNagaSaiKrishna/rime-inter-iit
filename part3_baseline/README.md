@@ -1,50 +1,157 @@
-# Rime · Track 1 · Part 3 ("Say it right") — scored baseline kit
+# Rime · Track 1 · Part 3 ("Say it right"): scored baseline
 
-## What the baseline is (fixed by the PS, nothing to choose)
-Your Part 2 voice system **without** any Part 3 contribution, reading text that `sarvamai/sarvam-m`
-(rev `01534a53c46f2788e392dbb3d994e0fa8f04d3fd`, ≥4-bit) has rewritten with the Appendix C prompt:
-only user message, no system message, chat template unchanged, thinking **off**, greedy, ≤1024 new tokens,
-output passed to TTS unchanged. Since it's defined by the PS, the Discord approval is just a confirmation.
+## 1. What the baseline is
+The PS fixes it (Part 3 "scored baseline" + Appendix C). We don't choose it.
 
-## Files
-| file | what |
+| Stage | Setting |
 |---|---|
-| `prompt_appendix_c.txt` | Appendix C prompt, verbatim. **Diff it against the PDF once** (line wraps there are layout, not newlines) |
-| `rewrite.py` | stage 1: frozen LLM rewrite + per-reply latency + `.meta.json` (versions, prompt hash, rendered chat template) |
-| `synthesize.py` | stage 2: voice system reads the rewrite. `--tts indicf5` is a placeholder; wire the Part 2 checkpoint into `load_tts('part2')` |
-| `transcribe.py` | ASR on the wavs (IndicConformer default; Whisper turns numbers back into digits, so avoid it for scoring) |
-| `score.py` / `matching.py` | automatic proxies for the two Part 3 measures (below) |
-| `dev_set/` | 20 Hindi–English + 20 Tamil–English draft dev replies with accepted readings (Appendix B) |
-| `run_baseline.sh`, `part3_baseline_kaggle.ipynb` | end-to-end run (Kaggle 2×T4 is enough for sarvam-m in NF4) |
+| LLM rewrite | `sarvamai/sarvam-m`, rev `01534a53c46f2788e392dbb3d994e0fa8f04d3fd`, 4-bit NF4 (bitsandbytes) |
+| Prompt | `prompt_appendix_c.txt` (Appendix C, verbatim; sha256 `cf3434a1…5e089491`), sent as the only user message, chat template unchanged, thinking **off** |
+| Decoding | greedy: `do_sample=False, num_beams=1, repetition_penalty=1.0, max_new_tokens=1024`. Only the newly generated text, with special tokens removed, is passed on unchanged |
+| Voice system | Part 2 baseline `maya-research/maya2-native`, voice cloned from a 9.7 s Hindi reference clip (`--ref_lang hi`), `normalize=True`, output language = the reply's pair (`hi` / `ta`) |
 
-## Metrics (dev proxies; the official score is human listeners)
-- **facts_names** (strict / lenient) ≈ "Facts and names": the share of each reply's amounts, dates, times, IDs and names that come out in an accepted reading, averaged over replies.
-  ID readings are *generated* per Appendix B (letters as names, digits singly or in pairs, `@` as at / at the rate, `.` as dot, word parts as words), so you never list them by hand.
-  *strict* = same-script exact tokens. *lenient* = also accepts cross-script and spelling variants.
-- **trap_acc**: Latin-script Hindi words that look English (`the`→थे, `to`→तो, `is`→इस, `main`→मैं) come out in Devanagari. This covers part of "Right language".
-- **residual_symbol_rate**: the share of replies where digits, ₹, % or @ survive into the TTS input.
-- **latency**: LLM seconds, TTS seconds and time to first audio. This is needed if you claim efficiency.
+Note: sarvam-m's own chat template inserts the system prompt `You are a helpful assistant.`. We add no system message and leave the template unchanged, as Appendix C requires. *(Ask a judge to confirm this is acceptable.)*
 
-Run it at two levels:
-1. **Text** (`--field rewrite`): scores the LLM output alone. This is cheap and gives an upper bound.
-2. **Audio** (`--field asr`): scores the ASR transcript of the synthesized speech. This is what goes in `results.csv`. Also report the text-level number so the drop caused by TTS is visible.
+## 2. Files
+| File | What it does |
+|---|---|
+| `prompt_appendix_c.txt` | Appendix C prompt |
+| `rewrite.py` | Stage 1: LLM rewrite → `outputs/baseline_rewrites.jsonl` + `.meta.json` (versions, prompt hash, rendered chat template, per-reply latency) |
+| `synthesize.py` | Stage 2: maya2-native reads each rewrite → `outputs/baseline_wavs/*.wav` + `synth_log.jsonl` (TTS time, time to first audio). Needs Python 3.10–3.12 → runs in its own venv |
+| `transcribe.py` | Speech recognition on the wavs (`ai4bharat/indic-conformer-600m-multilingual`, gated: accept the terms on HF and log in) → `outputs/baseline_asr.jsonl` |
+| `score.py`, `matching.py` | Scoring algorithm (section 4) |
+| `make_results.py` | Merges every `*_summary.csv` + latency into `outputs/results_part3.csv` |
+| `dev_set/make_dev_set.py` | Dev set + answer key (20 Hindi–English, 20 Tamil–English replies) → `hi_en.jsonl`, `ta_en.jsonl` |
 
-Names are only a rough proxy at the text level. The real test compares the audio with a reference recording.
-"Same person" and "Natural" need listeners, so run a small internal blind check (or a speaker-similarity score with the Part 4 judge).
+## 3. How to run it (what we actually ran)
 
-## Sanity checks already run (no GPU, mock outputs)
-- raw text, no rewrite → facts 0.00 (names pass only because they're already written correctly), residual 100%
-- hand-written correct rewrites → 27/27 items matched (IDs read in letters, digits, pairs, at-the-rate, dot; Tamil suffixes)
-- a leftover English `the`, digits left unconverted and a dropped PNR digit → all scored as misses
+### 3a. LLM rewrite (Kaggle, GPU T4 ×2, Internet on, about 3.5 h → run as *Save Version → Save & Run All*)
+```python
+# cell 1: copy code from the dataset
+import os, glob, shutil
+src = os.path.dirname(glob.glob('/kaggle/input/**/rewrite.py', recursive=True)[0])
+shutil.copytree(src, '/kaggle/working/part3_baseline', dirs_exist_ok=True)
+os.chdir('/kaggle/working/part3_baseline'); os.makedirs('outputs', exist_ok=True)
+```
+```python
+# cell 2
+!pip -q install -U "transformers>=4.51,<4.60" accelerate bitsandbytes soundfile sentencepiece indic-transliteration==2.3.82 rapidfuzz
+```
+```python
+# cell 3
+!python dev_set/make_dev_set.py
+!python rewrite.py --inputs dev_set/hi_en.jsonl dev_set/ta_en.jsonl --out outputs/baseline_rewrites.jsonl
+!python score.py --dev dev_set/hi_en.jsonl dev_set/ta_en.jsonl --hyp outputs/baseline_rewrites.jsonl --field rewrite --tag baseline_text --out outputs
+```
 
-## Before results.csv / mid-term
-- Have a native speaker check the dev set's accepted readings, Tamil especially.
-- Don't use these dev replies as your contributed test set. That set has to be new and recorded by native bilingual speakers with Appendix D consent.
-- Put the outputs' `*.meta.json` contents and checkpoint hashes in `freeze.txt`.
+### 3b. Voice + speech recognition + audio score (new notebook; inputs: this dataset, the 3a notebook's output, the reference-clip dataset)
+```python
+# cell 1
+import os, glob, shutil
+src = os.path.dirname(glob.glob('/kaggle/input/**/rewrite.py', recursive=True)[0])
+shutil.copytree(src, '/kaggle/working/part3_baseline', dirs_exist_ok=True)
+os.chdir('/kaggle/working/part3_baseline'); os.makedirs('outputs', exist_ok=True)
+shutil.copy(glob.glob('/kaggle/input/**/baseline_rewrites.jsonl', recursive=True)[0], 'outputs/baseline_rewrites.jsonl')
+REF_WAV = glob.glob('/kaggle/input/**/spk.wav', recursive=True)[0]
+REF_TEXT = "भारत में अनेक स्मारक हैं और हर एक स्मारक का अपना ऐतिहासिक महत्व है, भारतीय संस्कृति को लंबे समय तक जीवित रखने के लिए"
+```
+```python
+# cell 2: Python 3.12 env for maya
+!pip -q install uv
+!uv venv --python 3.12 /kaggle/working/maya_env
+!uv pip install --python /kaggle/working/maya_env/bin/python "maya3[server] @ git+https://github.com/MayaResearch/maya2-native" soundfile numpy --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match
+```
+```python
+# cell 3: synthesize
+!/kaggle/working/maya_env/bin/python synthesize.py --rewrites outputs/baseline_rewrites.jsonl --ref_wav "$REF_WAV" --ref_text "$REF_TEXT" --ref_lang hi --out_dir outputs/baseline_wavs --tts maya
+```
+```python
+# cell 4: HF login (secret HF_TOKEN; accept the IndicConformer terms first)
+from kaggle_secrets import UserSecretsClient
+from huggingface_hub import login
+login(UserSecretsClient().get_secret("HF_TOKEN"))
+```
+```python
+# cell 5: speech recognition + scores
+!pip -q install -U "transformers>=4.51,<4.60" soundfile indic-transliteration==2.3.82 rapidfuzz onnxruntime
+!python transcribe.py --wav_dir outputs/baseline_wavs --out outputs/baseline_asr.jsonl
+!python score.py --dev dev_set/hi_en.jsonl dev_set/ta_en.jsonl --hyp outputs/baseline_asr.jsonl --field asr --tag baseline_audio --out outputs
+!python score.py --dev dev_set/hi_en.jsonl dev_set/ta_en.jsonl --hyp outputs/baseline_rewrites.jsonl --field rewrite --tag baseline_text --out outputs
+!python make_results.py outputs
+```
+```python
+# cell 6: download outputs
+import os, shutil
+os.chdir('/kaggle/working')
+shutil.make_archive('part3_baseline_outputs', 'zip', 'part3_baseline/outputs')
+from IPython.display import FileLink; FileLink('part3_baseline_outputs.zip')
+```
 
-# Baseline Scores
+### 3c. Re-score locally (no GPU)
+```bash
+pip install indic-transliteration==2.3.82 rapidfuzz
+# unzip part3_baseline_outputs.zip into part3_baseline/outputs/
+python dev_set/make_dev_set.py          # only if the answer key was edited
+python score.py --dev dev_set/hi_en.jsonl dev_set/ta_en.jsonl --hyp outputs/baseline_rewrites.jsonl --field rewrite --tag baseline_text --out outputs
+python score.py --dev dev_set/hi_en.jsonl dev_set/ta_en.jsonl --hyp outputs/baseline_asr.jsonl --field asr --tag baseline_audio --out outputs
+python make_results.py outputs
+```
 
-| Setup | hi-en | ta-en |
-|---|---|---|
-| facts+names (lenient) | 0.879 | 0.492 |
-| raw text, no rewrite | 0.121 | 0.121 |
+## 4. How scoring works
+The scores are **computed by code** (`score.py` + `matching.py`) by comparing system output against a hand-written answer key. They are automatic dev-set approximations of the official Part 3 measures. The official score comes from native listeners.
+
+**Answer key** (`dev_set/make_dev_set.py`): for each reply, every amount, date, time, number, ID and name, plus the readings accepted under Appendix B. Example: `₹2.5 lakh` → `ढाई लाख`, `two point five lakh`, `two and a half lakh`, … Each reading is written once, in its natural script.
+
+**Algorithm (per reply):**
+1. **Tokenize** the output (LLM rewrite in text mode, speech-recognition transcript in audio mode): Unicode NFC, drop nukta, chandrabindu → anusvara, lowercase, split on spaces, punctuation and symbols, and separate digit runs.
+2. **Check each item:**
+   - *Amounts / dates / times / numbers:* pass if any accepted reading appears as consecutive tokens. The last token may carry a suffix (`முக்காலுக்கு` matches `முக்கால்`).
+   - *IDs:* accepted readings are **generated**, not listed. A dynamic-programming search over the tokens tries, character by character: letters as English letter names (Latin, Devanagari or Tamil spelling), digits one at a time in English/Hindi/Tamil, digit pairs as two-digit numbers (`forty five`, `पैंतालीस`, `double five`), `@` as at / at the rate, `.` as dot, word parts (`rahul`, `gmail`) as words, and fused letters (`एमएच`). The ID passes only if every character is read, in order.
+   - *Names:* pass if any listed spelling appears. This is a rough text-level proxy; the official test compares against a reference recording.
+3. **Two matching modes:**
+   - *strict*: exact token match in the same script.
+   - *lenient*: also converts both tokens to a loose Latin key (IAST transliteration, accents stripped, `h` dropped, doubled letters collapsed, final schwa dropped) and accepts equal keys, or ≥ 85 % fuzzy similarity when both keys are ≥ 4 letters and differ in length by ≤ 2. So `टू पॉइंट फाइव` matches `two point five`.
+4. **Reply score** = items passed / items in the reply. **Pair score** = mean over its 20 replies.
+
+**Extra metrics:**
+| Metric | Definition |
+|---|---|
+| `trap_acc` | Hinglish words that look English (`the`→थे, `to`→तो, `is`→इस, `main`→मैं, `Bas`→बस) rendered in Devanagari |
+| `wrong_script_rate` | share of replies with more characters of the *other* pair's script (Tamil reply with more Devanagari than Tamil = translated into Hindi). Text mode only, because speech recognition forces the script |
+| `residual_symbol_rate` | share of replies still containing digits, ₹, % or @ |
+| latency | median LLM s, TTS s, time to first audio (= LLM + TTS; the pipeline doesn't stream) |
+
+**Sanity checks run on the scorer:** raw unrewritten text → 0 on all facts. Hand-written correct rewrites → 27/27 items pass. A leftover English `the`, unconverted digits and a dropped PNR digit → all fail.
+
+## 5. Baseline results (dev set, 20 replies per pair)
+| Measure | Hindi–English | Tamil–English | All |
+|---|---|---|---|
+| **Facts & names, audio, lenient (headline)** | **0.746** | **0.363** | **0.554** |
+| Facts & names, audio, strict | 0.692 | 0.283 | 0.488 |
+| Facts & names, text, lenient | 0.879 | 0.492 | 0.685 |
+| Facts & names, text, strict | 0.771 | 0.408 | 0.590 |
+| Trap words correct | 1.00 | — | — |
+| Wrong-script rate (text) | 0.00 | **0.40** | — |
+| Residual symbols | 0.00 | 0.00 | — |
+| Raw text, no rewrite (reference) | 0.121 | 0.121 | 0.121 |
+
+Audio, lenient, by item type:
+| | amount | date | ID | name | number | time |
+|---|---|---|---|---|---|---|
+| Hindi–English | 0.91 | 0.83 | 0.85 | 0.75 | 0.50 | 0.88 |
+| Tamil–English | 0.64 | 0.33 | 0.31 | 0.75 | 0.20 | 0.20 |
+
+Latency (median per reply, Kaggle 2×T4): LLM **321 s**, TTS **5.7 s**, time to first audio **327 s**. The LLM accounts for about 98 % of it.
+
+## 6. Error analysis
+- **Translation into Hindi (main failure):** 8/20 Tamil–English replies were rewritten into Hindi, against the prompt's own rule 1 (ta-en-003, 005, 014, 015, 016, 018, 019; 009 and 012 are mixed). Read in Tamil, they come out unintelligible (e.g. ta-en-014 transcript `ராஷன் கார்ட் அப்படேடே பந்திர தசர்…`).
+- **Wrong numbers:** 6:45 → `ஆறு முப்பத்தைந்து` (6:35, ta-en-002); token 47 → `चवालीस` (44, ta-en-016); 9:05 PM → `nine PM` (hi-en-009).
+- **Corrupted / mixed script:** `जायeg` (hi-en-013); Devanagari inside Tamil sentences (ta-en-009).
+- **Loss between text and audio:** about 0.13 per pair. Part of it is the speech recognizer, not the voice: name spelling variants (`अयर` for `अय्यर`, `देश पांडे`), so audio scores are somewhat pessimistic. hi-en-008 (`बस दो मिनट रुक जाइए` → `बस तुम नेटवर्क चाहिए`) needs a listen to see whether TTS or recognition is at fault.
+
+## 7. Caveats and to-do
+- **Answer key:** drafted with AI help; **must be checked by native Hindi and Tamil speakers**, then re-score (3c). A missing valid reading turns a correct output into a miss.
+- **Small sample:** 20 replies per pair, so differences of a few points between our system and the baseline aren't meaningful. Add bootstrap confidence intervals before claiming gains.
+- **Unmeasured:** "same person" and "natural" need listeners. Run a small internal blind check, or use speaker similarity from the Part 4 judge.
+- **Dev data only:** don't reuse these replies as our mid-term test set. That set must be new, recorded by native bilingual speakers with Appendix D consent.
+- **Freeze:** record in `freeze.txt` the sarvam-m revision, the maya2-native snapshot hash, prompt sha256, library versions (`outputs/baseline_rewrites.jsonl.meta.json`) and this repo's commit.

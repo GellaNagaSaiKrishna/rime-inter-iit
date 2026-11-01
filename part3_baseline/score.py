@@ -3,6 +3,8 @@
   facts_names  ~ "Facts and names": share of a reply's facts (amount/date/time/number/ID) and names found
                  in the system's text, averaged over replies. Reported strict and lenient.
   trap_acc     ~ part of "Right language": Latin-script Hindi look-alikes (the=थे, to=तो) rendered in Devanagari.
+  wrong_script share of replies written mostly in the OTHER pair's script (Tamil reply rewritten into
+               Devanagari = translated into Hindi). Text mode only; ASR forces the script.
   residual     share of replies whose text still contains digits / ₹ / % / @ (unreadable for TTS).
 
 Text mode   (--field rewrite): scores the LLM rewrite itself -> upper bound before TTS.
@@ -13,6 +15,12 @@ python score.py --dev dev_set/hi_en.jsonl dev_set/ta_en.jsonl --hyp outputs/base
 """
 import argparse, csv, json, os, statistics as st
 from matching import tokenize, match_any_reading, match_id, residual_symbols
+
+
+def wrong_script(pair, text):
+    deva = sum(0x0900 <= ord(c) <= 0x097F for c in text)
+    taml = sum(0x0B80 <= ord(c) <= 0x0BFF for c in text)
+    return (deva > taml) if pair == "ta-en" else (taml > deva)
 
 
 def score_reply(dev, hyp_text, lenient):
@@ -61,11 +69,12 @@ def main():
             w.writerow([rid, d["pair"], k, sp, int(s_ok), int(l_ok)])
         for sp, ok in traps:
             w.writerow([rid, d["pair"], "trap", sp, int(ok), int(ok)])
-        P = per.setdefault(d["pair"], {"strict": [], "lenient": [], "trap": [], "resid": [], "by_kind": {}})
+        P = per.setdefault(d["pair"], {"strict": [], "lenient": [], "trap": [], "resid": [], "wrong": [], "by_kind": {}})
         P["strict"].append(sum(x[2] for x in s_items) / len(s_items))
         P["lenient"].append(sum(x[2] for x in l_items) / len(l_items))
         P["trap"] += [ok for _, ok in traps]
         P["resid"].append(residual_symbols(text) > 0)
+        P["wrong"].append(wrong_script(d["pair"], text))
         for k, _, ok in l_items:
             P["by_kind"].setdefault(k, []).append(ok)
     detail.close()
@@ -78,6 +87,7 @@ def main():
             "facts_names_lenient": round(st.mean(P["lenient"]), 4),
             "trap_acc": round(st.mean(P["trap"]), 4) if P["trap"] else "",
             "residual_symbol_rate": round(st.mean(P["resid"]), 4),
+            "wrong_script_rate": round(st.mean(P["wrong"]), 4),
             **{f"lenient_{k}": round(st.mean(v), 4) for k, v in sorted(P["by_kind"].items())},
         })
     allS = [x for P in per.values() for x in P["strict"]]
