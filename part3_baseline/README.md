@@ -100,6 +100,35 @@ python make_results.py outputs
 ## 4. How scoring works
 The scores are **computed by code** (`score.py` + `matching.py`) by comparing system output against a hand-written answer key. They are automatic dev-set approximations of the official Part 3 measures. The official score comes from native listeners.
 
+### 4.1 Dev set: 40 sentences, 105 checked items
+| | Sentences | Items checked | Items per sentence |
+|---|---|---|---|
+| Hindi–English | 20 | 52 | 1–4 |
+| Tamil–English | 20 | 53 | 1–4 |
+| **Total** | **40** | **105** | |
+
+| Item type | Hindi–English | Tamil–English |
+|---|---|---|
+| ID (PNR, UPI, vehicle no., phone, GST, passport…) | 13 | 13 |
+| Amount (₹, %) | 11 | 11 |
+| Time | 8 | 10 |
+| Name | 8 | 8 |
+| Date | 6 | 6 |
+| Plain number | 6 | 5 |
+
+Separately, 5 Hinglish trap words (the, to, is, main, Bas) are checked for `trap_acc`. They are **not** counted in the 105 items or in the facts & names score.
+
+### 4.2 Audio scoring: speech → text → same scorer
+The audio is not scored directly. It is first transcribed back into text, and that transcript is scored exactly like the text rewrite.
+
+1. **Speech recognition:** `transcribe.py` runs **`ai4bharat/indic-conformer-600m-multilingual`** (AI4Bharat IndicConformer, ~600M parameters, RNNT decoding) on each maya wav. Audio is converted to mono and resampled to 16 kHz. Language is `hi` for Hindi–English and `ta` for Tamil–English. Output → `outputs/baseline_asr.jsonl`. The model is gated on Hugging Face (accept its terms, then log in with a token).
+   - Why this model: it writes numbers as words (चार हज़ार). Whisper tends to turn spoken numbers back into digits (4000), which the scorer would count as misses even when the speech was right.
+2. **Scoring:** `score.py --field asr` checks each answer-key item against the transcript, with the algorithm below.
+3. **Effect:** anything the voice mispronounces, slurs or skips is not heard, so the item fails. Example hi-en-008: the rewrite said `बस दो मिनट`, but the recognizer heard `बस तुम नेटवर्क`, so the item "2" passes in text and fails in audio.
+4. **Limitation:** recognition errors and spelling variants (`अयर` for `अय्यर`) can fail items a human would accept, so audio scores are slightly pessimistic.
+
+### 4.3 Matching algorithm
+
 **Answer key** (`dev_set/make_dev_set.py`): for each reply, every amount, date, time, number, ID and name, plus the readings accepted under Appendix B. Example: `₹2.5 lakh` → `ढाई लाख`, `two point five lakh`, `two and a half lakh`, … Each reading is written once, in its natural script.
 
 **Algorithm (per reply):**
@@ -111,7 +140,8 @@ The scores are **computed by code** (`score.py` + `matching.py`) by comparing sy
 3. **Two matching modes:**
    - *strict*: exact token match in the same script.
    - *lenient*: also converts both tokens to a loose Latin key (IAST transliteration, accents stripped, `h` dropped, doubled letters collapsed, final schwa dropped) and accepts equal keys, or ≥ 85 % fuzzy similarity when both keys are ≥ 4 letters and differ in length by ≤ 2. So `टू पॉइंट फाइव` matches `two point five`.
-4. **Reply score** = items passed / items in the reply. **Pair score** = mean over its 20 replies.
+4. **Sentence score** = items passed / items in that sentence. Each item counts equally (e.g. 4 of 5 → 0.80, i.e. 8/10).
+   **Pair score** = mean of its 20 sentence scores. **Overall** = mean of all 40 sentence scores. Each sentence counts equally however many items it has, matching how the official "Facts and names" measure averages over replies.
 
 **Extra metrics:**
 | Metric | Definition |
@@ -124,9 +154,11 @@ The scores are **computed by code** (`score.py` + `matching.py`) by comparing sy
 **Sanity checks run on the scorer:** raw unrewritten text → 0 on all facts. Hand-written correct rewrites → 27/27 items pass. A leftover English `the`, unconverted digits and a dropped PNR digit → all fail.
 
 ## 5. Baseline results (dev set, 20 replies per pair)
+Scores are out of 1 (×10 for a mark out of 10). Audio rows are scored on the IndicConformer transcripts (section 4.2).
+
 | Measure | Hindi–English | Tamil–English | All |
 |---|---|---|---|
-| **Facts & names, audio, lenient (headline)** | **0.746** | **0.363** | **0.554** |
+| **Facts & names, audio, lenient (headline)** | **0.746 (7.5/10)** | **0.363 (3.6/10)** | **0.554 (5.5/10)** |
 | Facts & names, audio, strict | 0.692 | 0.283 | 0.488 |
 | Facts & names, text, lenient | 0.879 | 0.492 | 0.685 |
 | Facts & names, text, strict | 0.771 | 0.408 | 0.590 |
