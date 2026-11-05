@@ -1,0 +1,1261 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 2.0px 0.0px; font: 16.0px 'Helvetica Neue'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px '.AppleSystemUIFontMonospaced'}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 13.0px 'Helvetica Neue'}
+    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'}
+    li.li2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    span.s1 {font: 9.0px Menlo}
+    span.s2 {font: 13.0px 'Kohinoor Devanagari'}
+    table.t1 {border-collapse: collapse}
+    td.td1 {border-style: solid; border-width: 1.0px 1.0px 1.0px 1.0px; border-color: #9a9a9a #9a9a9a #9a9a9a #9a9a9a; padding: 1.0px 5.0px 1.0px 5.0px}
+    ol.ol1 {list-style-type: decimal}
+    ul.ul1 {list-style-type: disc}
+  </style>
+</head>
+<body>
+<p class="p1"><b>RIME VOICE AI CHALLENGE — TRACK 1, PART 1 (MAITHILI)</b></p>
+<p class="p1"><b>Master Research &amp; Implementation Reference</b></p>
+<p class="p2"><b>Version:</b> 1.0 — Consolidated conservative plan<br>
+<b>Last consolidated:</b> 4 November 2026<br>
+<b>Purpose:</b> Permanent project reference, implementation guide and correction document.</p>
+<p class="p3"><br></p>
+<p class="p1"><b>0. The project in one paragraph</b></p>
+<p class="p2">We are building a reproducible data-curation pipeline for the Maithili portion of ARTPARK-IISc/Vaani. The objective is to turn the existing human-transcribed Maithili audio into a smaller, more reliable audio-transcript dataset for downstream TTS training. We will preserve the official baseline exactly, inspect the original data and metadata, use lightweight audio checks and a small number of pretrained models as diagnostic tools, and use a native Maithili speaker to verify actual transcription accuracy, audio cleanliness and language identity. We will then create a conservative candidate manifest and compare it against both the original baseline and a random subset of equal audio duration. Finally, we will train only the necessary TTS systems under controlled conditions to determine whether the improved data actually improves the downstream voice system.</p>
+<p class="p2"><b>Our objective is not to maximise filtering. It is to maximise useful, trustworthy Maithili training data.</b><b></b></p>
+<p class="p1"><b>1. Competition and official constraints</b></p>
+<p class="p1"><b>1.1 Our task</b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Competition: Inter-IIT Tech Meet 15.0 — Rime Voice AI Challenge.</li>
+  <li class="li2"><span class="s1"></span>Track: Track 1.</li>
+  <li class="li2"><span class="s1"></span>Part: Part 1 — Data from Almost Nothing.</li>
+  <li class="li2"><span class="s1"></span>Language: Maithili (mai).</li>
+  <li class="li2"><span class="s1"></span>Downstream objective: high-quality Maithili TTS training data.</li>
+  <li class="li2"><span class="s1"></span>Part 1 is not our lead research contribution, so the implementation should be rigorous but proportionate. We should avoid unnecessary infrastructure and experiments.</li>
+</ul>
+<p class="p1"><b>1.2 Permitted dataset</b></p>
+<p class="p2">The only permitted source of Maithili speech recordings for Part 1 is:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Repository: ARTPARK-IISc/Vaani</li>
+  <li class="li2"><span class="s1"></span>Configuration: audio/Maithili (the actual loader configuration must be verified against the dataset API)</li>
+  <li class="li2"><span class="s1"></span>Revision: 9e6ed4f94f7060e633cbc500480623ae7521522c</li>
+  <li class="li2"><span class="s1"></span>Licence: CC-BY-4.0</li>
+</ul>
+<p class="p2">Reported dataset size:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Approximately 466 hours of Maithili audio.</li>
+  <li class="li2"><span class="s1"></span>Approximately 21 hours of transcribed speech.</li>
+  <li class="li2"><span class="s1"></span>Approximately 445 hours without transcripts.</li>
+  <li class="li2"><span class="s1"></span>16 kHz mono audio, generally short spontaneous recordings.</li>
+</ul>
+<p class="p2">Our initial work focuses on the existing transcribed pool. We do not automatically expand into the untranscribed pool.</p>
+<p class="p1"><b>1.3 Important restrictions</b></p>
+<ol class="ol1">
+  <li class="li2">No external Maithili speech recordings in the Part 1 training dataset.</li>
+  <li class="li2">No synthetic Maithili speech in the Part 1 training dataset.</li>
+  <li class="li2">Eligible pretrained checkpoints must satisfy the official public-release and licensing requirements.</li>
+  <li class="li2">Checkpoint eligibility must be checked against the actual Problem Statement release date, not guessed from a paper's publication date.</li>
+  <li class="li2">Non-Maithili speech and licensed external text are permitted subject to the official rules and logging requirements.</li>
+  <li class="li2">Every source, licence and relevant audio duration must be documented.</li>
+  <li class="li2">Never treat a model prediction as ground truth merely because the model supports Maithili.</li>
+</ol>
+<p class="p2">The exact Problem Statement release date needs confirmation from the organisers if it is not explicitly established in the supplied official materials.</p>
+<p class="p1"><b>2. Official evaluation: what we are trying to improve</b></p>
+<p class="p2">There are two separate Part 1 scores. Do not confuse them.</p>
+<p class="p1"><b>2.1 Pipeline Precision — 2.5 points</b></p>
+<p class="p2">The organisers sample 200 pairs from each manifest:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>baseline_pipeline_manifest.csv</li>
+  <li class="li2"><span class="s1"></span>pipeline_manifest.csv</li>
+</ul>
+<p class="p2">At least two native Maithili listeners independently judge every sampled pair.</p>
+<p class="p2">A pair is correct only if all three conditions are satisfied:</p>
+<ol class="ol1">
+  <li class="li2">The transcript is exactly what is spoken.</li>
+  <li class="li2">The audio is clean.</li>
+  <li class="li2">The speech is Maithili rather than Hindi.</li>
+</ol>
+<p class="p2">Hindi or English words mixed into an otherwise Maithili sentence are permitted under the official evaluation criteria.</p>
+<p class="p2">Each pair's score is the proportion of listeners marking it correct. The manifest precision is the average pair score.</p>
+<p class="p2">The baseline and candidate are sampled and bootstrapped independently.</p>
+<p class="p2">Important distinctions:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Official precision is measured on the final submitted manifests.</li>
+  <li class="li2"><span class="s1"></span>Our internal audit is an estimate, not the official score.</li>
+  <li class="li2"><span class="s1"></span>One native speaker's judgement is not equivalent to the official two-listener evaluation.</li>
+  <li class="li2"><span class="s1"></span>The internal seed-42 sample is not the organisers' final sample.</li>
+  <li class="li2"><span class="s1"></span>We cannot guarantee an official score from internal measurements.</li>
+</ul>
+<p class="p1"><b>2.2 Voice Gain — 2.5 points</b></p>
+<p class="p2">The candidate and baseline TTS systems must use the same:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Starting checkpoint.</li>
+  <li class="li2"><span class="s1"></span>Non-Part-1 training data.</li>
+  <li class="li2"><span class="s1"></span>Random seeds.</li>
+  <li class="li2"><span class="s1"></span>Hyperparameters.</li>
+  <li class="li2"><span class="s1"></span>Training steps.</li>
+  <li class="li2"><span class="s1"></span>Checkpoint selection method.</li>
+  <li class="li2"><span class="s1"></span>Inference settings.</li>
+  <li class="li2"><span class="s1"></span>Subsequent training stages.</li>
+</ul>
+<p class="p2">The systems synthesize the same 30 held-out Maithili sentences using the same selected Part 2 enrollment speaker.</p>
+<p class="p2">At least 10 native listeners compare the outputs blindly after hearing the enrollment recording.</p>
+<p class="p2">A system loses if its output is unintelligible or fails to resemble the enrolled speaker. If both systems fail, the comparison is recorded as a loss for the candidate.</p>
+<p class="p2">The Voice Gain baseline reference is fixed at 50%.</p>
+<p class="p2"><b>Pipeline Precision and Voice Gain are separate evaluations.</b> The fixed 50% Voice Gain reference is not the baseline Pipeline Precision.</p>
+<p class="p1"><b>2.3 Why both objectives matter</b></p>
+<p class="p2">A dataset with very high precision but very little speech may be poor for downstream TTS.</p>
+<p class="p2">A dataset with many hours but incorrect transcripts, Hindi contamination or unusable audio may also be poor.</p>
+<p class="p2">Therefore we must report both:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Human-verified quality.</li>
+  <li class="li2"><span class="s1"></span>Retained useful audio volume.</li>
+</ul>
+<p class="p2">We will not promise a target such as 12–15 hours or a particular precision before measuring the actual results.</p>
+<p class="p1"><b>3. Existing baseline: what has already been built</b></p>
+<p class="p1"><b>3.1 Original baseline</b></p>
+<p class="p2">The original baseline builder scanned 259,081 Vaani records.</p>
+<p class="p2">Reported results:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Total scanned duration: 465.5121 hours.</li>
+  <li class="li2"><span class="s1"></span>Eligible baseline records: 10,031.</li>
+  <li class="li2"><span class="s1"></span>Baseline audio duration: approximately 18.4372 hours.</li>
+  <li class="li2"><span class="s1"></span>Excluded records: 249,050.</li>
+  <li class="li2"><span class="s1"></span>Unique audio hashes among retained records: 10,031.</li>
+  <li class="li2"><span class="s1"></span>Audio decode failures reported during the original scan: zero.</li>
+</ul>
+<p class="p2">The baseline manifest contains four columns:</p>
+<p class="p4">pair_id, transcript, audio_path, audio_sha256</p>
+<p class="p2">Its previously reported SHA-256:</p>
+<p class="p4">a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d</p>
+<p class="p1"><b>3.2 Official six-step baseline construction</b></p>
+<p class="p2">The baseline must follow the prescribed six operations:</p>
+<ol class="ol1">
+  <li class="li2">Keep records with non-empty transcripts.</li>
+  <li class="li2">Drop transcripts containing [unintelligible], [inaudible] or &lt;UNKNOWN_SEGMENT&gt;, case-insensitively.</li>
+  <li class="li2">Remove other angle-bracket and square-bracket tags while preserving spoken words between paired tags.</li>
+  <li class="li2">Remove text enclosed in curly braces.</li>
+  <li class="li2">Remove --, collapse whitespace and drop transcripts left empty.</li>
+  <li class="li2">Keep each remaining audio recording only once, with the original unmodified audio.</li>
+</ol>
+<p class="p2">No additional normalisation, spelling correction, transliteration or punctuation cleanup is allowed when reconstructing the official baseline.</p>
+<p class="p1"><b>3.3 Baseline preservation rules</b></p>
+<p class="p2">The baseline is an immutable reference.</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Never overwrite it.</li>
+  <li class="li2"><span class="s1"></span>Never silently rebuild it.</li>
+  <li class="li2"><span class="s1"></span>Never apply candidate filtering to it.</li>
+  <li class="li2"><span class="s1"></span>Never change its transcripts.</li>
+  <li class="li2"><span class="s1"></span>Never enhance or replace its audio.</li>
+  <li class="li2"><span class="s1"></span>Never mix candidate diagnostics into its four-column submission schema.</li>
+  <li class="li2"><span class="s1"></span>Preserve its original SHA-256 and all historical artifacts.</li>
+</ul>
+<p class="p2">Any issue discovered during auditing should be recorded separately. If an official discrepancy is discovered, investigate and obtain approval before changing anything.</p>
+<p class="p1"><b>3.4 Existing project artifacts</b></p>
+<p class="p2">Previously recorded artifacts include:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>baseline_pipeline_manifest.csv</li>
+  <li class="li2"><span class="s1"></span>part1_pair_diagnostics.csv</li>
+  <li class="li2"><span class="s1"></span>part1_development_summary.json</li>
+  <li class="li2"><span class="s1"></span>internal_review_sample_baseline_seed42.csv</li>
+  <li class="li2"><span class="s1"></span>records.jsonl</li>
+  <li class="li2"><span class="s1"></span>progress.json</li>
+  <li class="li2"><span class="s1"></span>audio_store/</li>
+  <li class="li2"><span class="s1"></span>InterIIT_15_Rime_Part_1.ipynb</li>
+</ul>
+<p class="p2">The baseline audio is stored in Google Drive under:</p>
+<p class="p4">/content/drive/MyDrive/Rime_Track1_Part1/Maithili/</p>
+<p class="p2">The original private Hugging Face backup is:</p>
+<p class="p4">dakshdesai00/rime-track1-part1-maithili-baseline</p>
+<p class="p2">Do not re-upload or overwrite that backup without explicit approval.</p>
+<p class="p1"><b>4. What the earlier data exploration taught us</b></p>
+<p class="p2">Stage 1 exploration has already been completed and reviewed.</p>
+<p class="p2">Important findings:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>The baseline has 10,031 rows.</li>
+  <li class="li2"><span class="s1"></span>Audio hashes are unique.</li>
+  <li class="li2"><span class="s1"></span>Median duration is approximately 6.247 seconds.</li>
+  <li class="li2"><span class="s1"></span>Median transcript length is approximately 17 words and 75 characters.</li>
+  <li class="li2"><span class="s1"></span>Some clips are short, and some are longer.</li>
+  <li class="li2"><span class="s1"></span>There is substantial variation in district representation.</li>
+  <li class="li2"><span class="s1"></span>Samastipur accounts for approximately 24.36% of the baseline.</li>
+  <li class="li2"><span class="s1"></span>There are 28 district values in the explored metadata.</li>
+  <li class="li2"><span class="s1"></span>There is only one repeated transcript among 10,031 rows, while audio hashes are unique.</li>
+  <li class="li2"><span class="s1"></span>Lexical marker counts show possible Hindi/Maithili ambiguity, but these markers are not ground-truth language labels.</li>
+  <li class="li2"><span class="s1"></span>Some clips contain non-zero clipping measurements, but non-zero clipping alone does not establish unusable audio.</li>
+  <li class="li2"><span class="s1"></span>Existing metadata and filename conventions can help recover speaker, district, session and prompt information.</li>
+</ul>
+<p class="p2">These findings are exploratory. They are not human quality labels.</p>
+<p class="p1"><b>4.1 Metadata interpretation</b></p>
+<p class="p2">District, gender, image/prompt and speaker information are for:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Sampling.</li>
+  <li class="li2"><span class="s1"></span>Distribution analysis.</li>
+  <li class="li2"><span class="s1"></span>Leakage control.</li>
+  <li class="li2"><span class="s1"></span>Diversity diagnostics.</li>
+  <li class="li2"><span class="s1"></span>Filter fairness analysis.</li>
+</ul>
+<p class="p2">They are not direct indicators that a transcript or recording is correct.</p>
+<p class="p2">District is the recording location, not guaranteed speaker dialect identity.</p>
+<p class="p2">Do not automatically reject or downweight a district.</p>
+<p class="p1"><b>5. The central methodological correction</b></p>
+<p class="p2">The first research plan was too aggressive.</p>
+<p class="p2">It proposed many hard thresholds for duration, SNR, C50, STOI, PESQ, SI-SDR, pitch, speaking rate, ASR CER, CTC confidence and speech coverage.</p>
+<p class="p2">These thresholds were not adequately calibrated on Vaani Maithili.</p>
+<p class="p2">The cumulative effect of many gates could remove genuine Maithili speech even when each individual threshold appears reasonable.</p>
+<p class="p2">We therefore use a conservative system.</p>
+<p class="p1"><b>5.1 What can be hard-rejected</b></p>
+<p class="p2">Only a small set of obvious failures:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Missing or corrupted audio.</li>
+  <li class="li2"><span class="s1"></span>Empty or invalid transcript.</li>
+  <li class="li2"><span class="s1"></span>Exact duplicate audio.</li>
+  <li class="li2"><span class="s1"></span>Clearly no speech.</li>
+  <li class="li2"><span class="s1"></span>Clearly Hindi rather than Maithili, supported by strong evidence.</li>
+  <li class="li2"><span class="s1"></span>Severe clipping or unintelligible audio, with human review where appropriate.</li>
+</ul>
+<p class="p2">A single automatic metric should not independently decide that an otherwise plausible Maithili clip is invalid.</p>
+<p class="p1"><b>5.2 What should be soft signals</b></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p5"><b>Feature</b><b></b></p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p5"><b>Correct use</b><b></b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">SNR</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Acoustic diagnostic and review priority</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">C50</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Acoustic diagnostic and review priority</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">SQUIM</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Supporting quality estimate</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Pitch</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Diagnostic</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Speaking rate</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Diagnostic</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">VAD speech ratio</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Diagnostic</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Silence</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Diagnostic</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">ASR CER</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Ranking and human-review trigger</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">ASR agreement</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Supporting evidence</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Text LID</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Language warning</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Audio LID</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Language warning</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">CTC alignment</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Transcript-boundary and mismatch warning</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p2">The values may become tunable thresholds after human calibration. They must not be treated as established universal cut-offs.</p>
+<p class="p1"><b>5.3 Explicitly prohibited shortcuts</b></p>
+<p class="p2">Do not:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Enforce a three-word or ten-character minimum as a universal rejection rule.</li>
+  <li class="li2"><span class="s1"></span>Reject all clips below an arbitrary duration.</li>
+  <li class="li2"><span class="s1"></span>Reject clips just because they contain digits.</li>
+  <li class="li2"><span class="s1"></span>Reject clips based on one Hindi lexical marker.</li>
+  <li class="li2"><span class="s1"></span>Apply a universal CTC confidence threshold without validation.</li>
+  <li class="li2"><span class="s1"></span>Use a universal SNR or C50 threshold borrowed from another dataset.</li>
+  <li class="li2"><span class="s1"></span>Treat SQUIM estimates as human-quality ground truth.</li>
+  <li class="li2"><span class="s1"></span>Use speaker embeddings as an audio deduplication method.</li>
+  <li class="li2"><span class="s1"></span>Automatically equate orthographic variants that can change pronunciation or meaning.</li>
+  <li class="li2"><span class="s1"></span>Apply arbitrary speaker or repeated-transcript caps.</li>
+</ul>
+<p class="p1"><b>6. Linguistic correctness and native-speaker review</b></p>
+<p class="p2">We now have a native Maithili speaker available. This fixes an important weakness in the previous plan.</p>
+<p class="p2">However, one speaker is still not the same as the official two-listener panel.</p>
+<p class="p1"><b>6.1 Annotation rubric</b></p>
+<p class="p2">Every reviewed clip receives three independent primary labels.</p>
+<p class="p2"><b>A. Text correctness</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Correct.</li>
+  <li class="li2"><span class="s1"></span>Incorrect.</li>
+  <li class="li2"><span class="s1"></span>Uncertain.</li>
+</ul>
+<p class="p2">If incorrect:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Missing words.</li>
+  <li class="li2"><span class="s1"></span>Extra words.</li>
+  <li class="li2"><span class="s1"></span>Substituted words.</li>
+  <li class="li2"><span class="s1"></span>Segmentation error.</li>
+  <li class="li2"><span class="s1"></span>Orthographic issue.</li>
+  <li class="li2"><span class="s1"></span>Other.</li>
+</ul>
+<p class="p2"><b>B. Audio cleanliness</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Clean/intelligible.</li>
+  <li class="li2"><span class="s1"></span>Not clean or unintelligible.</li>
+  <li class="li2"><span class="s1"></span>Uncertain.</li>
+</ul>
+<p class="p2"><b>C. Language identity</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Maithili.</li>
+  <li class="li2"><span class="s1"></span>Hindi.</li>
+  <li class="li2"><span class="s1"></span>Mixed Maithili-Hindi.</li>
+  <li class="li2"><span class="s1"></span>Other language.</li>
+  <li class="li2"><span class="s1"></span>Uncertain.</li>
+</ul>
+<p class="p2">Additional fields:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Confidence.</li>
+  <li class="li2"><span class="s1"></span>Dialectal variation.</li>
+  <li class="li2"><span class="s1"></span>Orthography issue.</li>
+  <li class="li2"><span class="s1"></span>Notes.</li>
+  <li class="li2"><span class="s1"></span>Requires second review.</li>
+</ul>
+<p class="p2">Overall correctness is derived only when all three primary criteria pass.</p>
+<p class="p2">Do not force annotators to guess.</p>
+<p class="p1"><b>6.2 Orthography rules</b></p>
+<p class="p2">The official Q&amp;A permits teams to establish a documented orthography convention.</p>
+<p class="p2">We need a written guide approved by the native speaker.</p>
+<p class="p2">Principles:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Preserve actual spoken words.</li>
+  <li class="li2"><span class="s1"></span>Accept documented spelling variants when they represent the same spoken word.</li>
+  <li class="li2"><span class="s1"></span>Do not assume every similar-looking spelling is interchangeable.</li>
+  <li class="li2"><span class="s1"></span>Preserve dialect vocabulary and grammatical endings.</li>
+  <li class="li2"><span class="s1"></span>Record uncertain cases.</li>
+  <li class="li2"><span class="s1"></span>Follow the native-script policy for native words and Latin script for English code-switching.</li>
+  <li class="li2"><span class="s1"></span>Establish a consistent convention for assimilated loanwords and proper nouns.</li>
+</ul>
+<p class="p2">Do not blindly equate anusvara/chandrabindu, <span class="s2">श</span>/<span class="s2">स</span>, <span class="s2">ड़</span>/<span class="s2">र</span>, <span class="s2">य</span>/<span class="s2">ए</span> or final vowels.</p>
+<p class="p1"><b>6.3 Second rater</b></p>
+<p class="p2">Use a second competent native Maithili speaker for a shared subset if available.</p>
+<p class="p2">A shared subset of approximately 30 clips can provide an exploratory agreement check.</p>
+<p class="p2">Report:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Raw agreement.</li>
+  <li class="li2"><span class="s1"></span>Category-specific disagreement.</li>
+  <li class="li2"><span class="s1"></span>Cohen's kappa.</li>
+  <li class="li2"><span class="s1"></span>Uncertainty in those estimates.</li>
+</ul>
+<p class="p2">Do not promise a tight agreement estimate from a small subset.</p>
+<p class="p2">Ideally, the second speaker comes from a different regional variety.</p>
+<p class="p1"><b>7. Model and tool strategy</b></p>
+<p class="p2">Keep the initial stack small.</p>
+<p class="p1"><b>7.1 Primary ASR candidates</b></p>
+<ol class="ol1">
+  <li class="li2">facebook/mms-1b-all — Maithili ASR candidate.</li>
+  <li class="li2">AI4Bharat IndicConformer — Maithili ASR candidate.</li>
+  <li class="li2">One text-based language-identification system.</li>
+</ol>
+<p class="p2">Benchmark these on a small, manually checked pilot before running them across the entire baseline.</p>
+<p class="p2">Do not assume their CER or language accuracy from published benchmarks transfers to Vaani.</p>
+<p class="p1"><b>7.2 Supporting tools</b></p>
+<p class="p2">Use only when their measured value justifies the extra complexity:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>VAD for speech and silence diagnostics.</li>
+  <li class="li2"><span class="s1"></span>Brouhaha for acoustic estimates.</li>
+  <li class="li2"><span class="s1"></span>SQUIM for exploratory quality features.</li>
+  <li class="li2"><span class="s1"></span>CTC segmentation for alignment diagnostics.</li>
+</ul>
+<p class="p2">Do not make all of these mandatory gates.</p>
+<p class="p1"><b>7.3 Independent evaluation</b></p>
+<p class="p2">A model used to filter the training data should not automatically be treated as an independent evaluator of the same pipeline.</p>
+<p class="p2">Avoid circular evaluation.</p>
+<p class="p2">Keep a verifier out of the filtering loop if its eligibility and licence permit it.</p>
+<p class="p1"><b>7.4 Checkpoint eligibility</b></p>
+<p class="p2">For every checkpoint, record:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Repository.</li>
+  <li class="li2"><span class="s1"></span>Exact model revision/commit.</li>
+  <li class="li2"><span class="s1"></span>Public release date.</li>
+  <li class="li2"><span class="s1"></span>Licence.</li>
+  <li class="li2"><span class="s1"></span>Training data information where available.</li>
+  <li class="li2"><span class="s1"></span>Intended task.</li>
+  <li class="li2"><span class="s1"></span>Whether it is permitted under the official checkpoint rule.</li>
+</ul>
+<p class="p2">SraVaani-1.0 and Vaani-LID_v0 require special scrutiny:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Verify actual checkpoint release timing.</li>
+  <li class="li2"><span class="s1"></span>Consider whether training on Vaani makes a model unsuitable as an independent verifier of Vaani transcripts.</li>
+  <li class="li2"><span class="s1"></span>Do not assume a 2026 release is automatically eligible or ineligible.</li>
+</ul>
+<p class="p2">The Whisper-large-v3 issue must be clarified with organisers because the official specification names it as a fixed measurement tool, while its language-token support for Maithili presents an implementation ambiguity. Do not silently substitute another evaluator.</p>
+<p class="p1"><b>8. The actual pipeline we intend to build</b></p>
+<p class="p2">This is the recommended conservative pipeline.</p>
+<p class="p1"><b>Stage A — Baseline preservation and raw-data forensics</b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Verify the original baseline manifest.</li>
+  <li class="li2"><span class="s1"></span>Verify its hash, schema, sorting and unique audio hashes.</li>
+  <li class="li2"><span class="s1"></span>Preserve the original audio.</li>
+  <li class="li2"><span class="s1"></span>Inspect raw Vaani transcripts and tags.</li>
+  <li class="li2"><span class="s1"></span>Extract original transcript text and tag information into a separate diagnostic table.</li>
+  <li class="li2"><span class="s1"></span>Verify the six official baseline operations.</li>
+  <li class="li2"><span class="s1"></span>Record any ambiguity or mismatch without modifying the baseline.</li>
+</ul>
+<p class="p1"><b>Stage B — Basic audio integrity</b></p>
+<p class="p2">For the 10,031 baseline clips:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Verify that audio files exist.</li>
+  <li class="li2"><span class="s1"></span>Check decoding.</li>
+  <li class="li2"><span class="s1"></span>Check basic sample properties.</li>
+  <li class="li2"><span class="s1"></span>Detect obvious corrupted files.</li>
+  <li class="li2"><span class="s1"></span>Detect exact duplicate audio using SHA-256.</li>
+  <li class="li2"><span class="s1"></span>Run lightweight VAD.</li>
+  <li class="li2"><span class="s1"></span>Record speech duration and silence diagnostics.</li>
+  <li class="li2"><span class="s1"></span>Record clipping and other basic audio measurements.</li>
+</ul>
+<p class="p2">Do not automatically reject genuine short speech.</p>
+<p class="p1"><b>Stage C — Language screening</b></p>
+<p class="p2">Use:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>One text-LID system.</li>
+  <li class="li2"><span class="s1"></span>Maithili/Hindi lexical and grammatical indicators.</li>
+  <li class="li2"><span class="s1"></span>Audio LID where useful.</li>
+  <li class="li2"><span class="s1"></span>Contrastive evidence from other models where justified.</li>
+</ul>
+<p class="p2">The goal is to identify likely Hindi contamination and ambiguous cases.</p>
+<p class="p2">Do not treat one marker or one model output as proof.</p>
+<p class="p2">Disagreements should be sent to the native speaker.</p>
+<p class="p1"><b>Stage D — Transcript verification</b></p>
+<p class="p2">Benchmark:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>MMS Maithili ASR.</li>
+  <li class="li2"><span class="s1"></span>IndicConformer Maithili ASR.</li>
+</ul>
+<p class="p2">Compare their predictions against the original transcripts.</p>
+<p class="p2">Measure:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Agreement.</li>
+  <li class="li2"><span class="s1"></span>CER.</li>
+  <li class="li2"><span class="s1"></span>Disagreement patterns.</li>
+  <li class="li2"><span class="s1"></span>Likely truncation.</li>
+  <li class="li2"><span class="s1"></span>Missing/extra words.</li>
+  <li class="li2"><span class="s1"></span>Dialect-related errors.</li>
+</ul>
+<p class="p2">Use these measurements as soft signals and review priorities.</p>
+<p class="p2">Do not automatically replace original transcripts with model predictions.</p>
+<p class="p2">Do not assume agreement between two models proves correctness.</p>
+<p class="p1"><b>Stage E — Alignment and acoustic review</b></p>
+<p class="p2">Add CTC alignment and additional acoustic metrics only after demonstrating their value.</p>
+<p class="p2">Use them to identify:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Suspicious transcript boundaries.</li>
+  <li class="li2"><span class="s1"></span>Potential truncation.</li>
+  <li class="li2"><span class="s1"></span>Poorly aligned regions.</li>
+  <li class="li2"><span class="s1"></span>Possible severe audio issues.</li>
+</ul>
+<p class="p2">CTC alignment does not prove transcript correctness.</p>
+<p class="p2">Use SNR, C50 and SQUIM as supporting evidence, not universal rejection criteria.</p>
+<p class="p1"><b>Stage F — Native-speaker review</b></p>
+<p class="p2">The native speaker reviews:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>A representative random sample.</li>
+  <li class="li2"><span class="s1"></span>Model disagreements.</li>
+  <li class="li2"><span class="s1"></span>Potential Hindi contamination.</li>
+  <li class="li2"><span class="s1"></span>Suspicious transcript mismatches.</li>
+  <li class="li2"><span class="s1"></span>Ambiguous dialectal cases.</li>
+  <li class="li2"><span class="s1"></span>Selected audio-quality edge cases.</li>
+</ul>
+<p class="p2">The review must be blind to filtering configuration.</p>
+<p class="p2">Use annotations to measure how well each signal predicts actual human judgements.</p>
+<p class="p1"><b>Stage G — Candidate construction</b></p>
+<p class="p2">Create a conservative candidate manifest.</p>
+<p class="p2">For each source clip, preserve:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Original audio.</li>
+  <li class="li2"><span class="s1"></span>Original source identity.</li>
+  <li class="li2"><span class="s1"></span>Original transcript unless an explicitly approved correction process is used.</li>
+  <li class="li2"><span class="s1"></span>All computed diagnostics.</li>
+  <li class="li2"><span class="s1"></span>Inclusion or rejection decision.</li>
+  <li class="li2"><span class="s1"></span>Rejection reason.</li>
+  <li class="li2"><span class="s1"></span>Review status.</li>
+</ul>
+<p class="p2">Keep two outputs separate:</p>
+<ol class="ol1">
+  <li class="li2">Official submission manifest: exactly four required columns.</li>
+  <li class="li2">Engineering diagnostics: all feature scores, decisions, reasons and provenance.</li>
+</ol>
+<p class="p2">Do not modify the baseline.</p>
+<p class="p1"><b>Stage H — Independent validation and freeze</b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Freeze the candidate manifest before final holdout evaluation.</li>
+  <li class="li2"><span class="s1"></span>Record its SHA-256.</li>
+  <li class="li2"><span class="s1"></span>Validate manifest schema, unique audio, IDs and sorting.</li>
+  <li class="li2"><span class="s1"></span>Evaluate it using a separately selected random sample.</li>
+  <li class="li2"><span class="s1"></span>Never add rescue clips based on locked holdout results and then claim the same holdout independently validates the revised manifest.</li>
+</ul>
+<p class="p1"><b>9. Sampling and human annotation design</b></p>
+<p class="p2">We must not make one person listen to all 10,031 clips.</p>
+<p class="p2">We need representative sampling and targeted diagnosis.</p>
+<p class="p1"><b>9.1 Pilot first</b></p>
+<p class="p2">Start with approximately 20–30 clips.</p>
+<p class="p2">Measure:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Actual listening time.</li>
+  <li class="li2"><span class="s1"></span>Annotation time.</li>
+  <li class="li2"><span class="s1"></span>Time spent on uncertain cases.</li>
+  <li class="li2"><span class="s1"></span>Time spent replaying clips.</li>
+  <li class="li2"><span class="s1"></span>Interface usability.</li>
+  <li class="li2"><span class="s1"></span>Annotator fatigue.</li>
+</ul>
+<p class="p2">Use this to estimate the actual human annotation budget.</p>
+<p class="p1"><b>9.2 Baseline audit</b></p>
+<p class="p2">Use a reproducible representative random sample from the 10,031 baseline clips.</p>
+<p class="p2">A starting target of approximately 200 clips is reasonable for an initial baseline audit, subject to the available annotation time and precision required.</p>
+<p class="p2">The existing seed-42 sample has 200 clips. It may be useful as an internal baseline reference, but it must not be described as the official organiser sample.</p>
+<p class="p1"><b>9.3 Calibration, development and holdout</b></p>
+<p class="p2">Separate the data into three roles:</p>
+<p class="p2"><b>Calibration</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Understand relationships between features and human labels.</li>
+  <li class="li2"><span class="s1"></span>Identify obvious unusable cases.</li>
+  <li class="li2"><span class="s1"></span>Establish candidate thresholds.</li>
+  <li class="li2"><span class="s1"></span>Explore error categories.</li>
+</ul>
+<p class="p2"><b>Development</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Compare alternative configurations.</li>
+  <li class="li2"><span class="s1"></span>Choose a candidate configuration.</li>
+  <li class="li2"><span class="s1"></span>Adjust only using allowed development information.</li>
+</ul>
+<p class="p2"><b>Locked holdout</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Evaluate the frozen candidate.</li>
+  <li class="li2"><span class="s1"></span>Do not tune thresholds using these labels.</li>
+  <li class="li2"><span class="s1"></span>Do not add clips because of holdout failures and then reuse the same holdout as final validation.</li>
+</ul>
+<p class="p2">Use speaker-disjoint splits where reliable speaker metadata is available. Consider district or regional grouping to inspect dialect generalisation.</p>
+<p class="p2">Exact sample sizes are not permanently fixed. Start with the pilot and establish a realistic budget.</p>
+<p class="p1"><b>9.4 Representative versus targeted samples</b></p>
+<p class="p2">Keep these separate.</p>
+<p class="p2">Representative sample:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Used for population precision estimates.</li>
+  <li class="li2"><span class="s1"></span>Random or appropriately stratified selection.</li>
+  <li class="li2"><span class="s1"></span>Inclusion probabilities recorded.</li>
+</ul>
+<p class="p2">Targeted sample:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Used to diagnose model disagreement, suspicious language, poor acoustic features and other edge cases.</li>
+  <li class="li2"><span class="s1"></span>Not directly used as an unweighted population precision estimate.</li>
+</ul>
+<p class="p2">If combining samples, use a justified sampling-weight method.</p>
+<p class="p1"><b>9.5 District and speaker diversity</b></p>
+<p class="p2">Use district, gender and speaker metadata for:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Sampling.</li>
+  <li class="li2"><span class="s1"></span>Diagnostics.</li>
+  <li class="li2"><span class="s1"></span>Split design.</li>
+  <li class="li2"><span class="s1"></span>Fairness checks.</li>
+</ul>
+<p class="p2">Measure retention and rejection rates by district and speaker group.</p>
+<p class="p2">If one district is disproportionately rejected, investigate whether the cause is:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Recording conditions.</li>
+  <li class="li2"><span class="s1"></span>Dialect.</li>
+  <li class="li2"><span class="s1"></span>Model bias.</li>
+  <li class="li2"><span class="s1"></span>Hindi contamination.</li>
+  <li class="li2"><span class="s1"></span>Metadata quality.</li>
+</ul>
+<p class="p2">Do not impose arbitrary district quotas or speaker caps before measuring the problem.</p>
+<p class="p1"><b>10. Streamlit application</b></p>
+<p class="p2">The Streamlit app is intended to become a Maithili Dataset Quality and Experimentation Platform.</p>
+<p class="p2">Hosting: Streamlit Community Cloud.</p>
+<p class="p2">The app should have three areas.</p>
+<p class="p1"><b>10.1 Annotation Lab</b></p>
+<p class="p2">Native speakers can:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Read the exact transcript.</li>
+  <li class="li2"><span class="s1"></span>Listen to the original audio.</li>
+  <li class="li2"><span class="s1"></span>Replay it.</li>
+  <li class="li2"><span class="s1"></span>Enter the three independent judgements.</li>
+  <li class="li2"><span class="s1"></span>Add dialect, orthography and uncertainty notes.</li>
+  <li class="li2"><span class="s1"></span>Save and resume annotations.</li>
+</ul>
+<p class="p2">The annotator must not see:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Filter scores.</li>
+  <li class="li2"><span class="s1"></span>Experiment identity.</li>
+  <li class="li2"><span class="s1"></span>Baseline/candidate identity.</li>
+  <li class="li2"><span class="s1"></span>Sampling reason.</li>
+  <li class="li2"><span class="s1"></span>Diagnostic group.</li>
+</ul>
+<p class="p1"><b>10.2 Experiment Lab</b></p>
+<p class="p2">Administrator/researcher access only.</p>
+<p class="p2">Capabilities:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Create named experiment configurations.</li>
+  <li class="li2"><span class="s1"></span>Enable or disable documented filters.</li>
+  <li class="li2"><span class="s1"></span>Configure validated thresholds.</li>
+  <li class="li2"><span class="s1"></span>Save configuration versions.</li>
+  <li class="li2"><span class="s1"></span>Inspect estimated retention from precomputed features.</li>
+  <li class="li2"><span class="s1"></span>Compare configurations.</li>
+  <li class="li2"><span class="s1"></span>Export JSON configuration files for Colab.</li>
+</ul>
+<p class="p2">This is where researchers change filtering parameters.</p>
+<p class="p2">Annotators must not change the filtering parameters while judging clips. Their labels must remain blind.</p>
+<p class="p1"><b>10.3 Results Dashboard</b></p>
+<p class="p2">Show:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Annotation progress.</li>
+  <li class="li2"><span class="s1"></span>Human-verified precision.</li>
+  <li class="li2"><span class="s1"></span>Confidence intervals.</li>
+  <li class="li2"><span class="s1"></span>Retained audio hours.</li>
+  <li class="li2"><span class="s1"></span>Retained clip counts.</li>
+  <li class="li2"><span class="s1"></span>Retention percentage.</li>
+  <li class="li2"><span class="s1"></span>Error breakdown.</li>
+  <li class="li2"><span class="s1"></span>District and speaker distribution.</li>
+  <li class="li2"><span class="s1"></span>Precision-versus-retained-hours curves.</li>
+  <li class="li2"><span class="s1"></span>Experiment comparisons.</li>
+  <li class="li2"><span class="s1"></span>Filter-wise ablations.</li>
+</ul>
+<p class="p1"><b>10.4 Compute architecture</b></p>
+<p class="p2">Streamlit Community Cloud should not perform large-scale model inference or audio feature extraction.</p>
+<p class="p2">Use Google Colab for:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Audio processing.</li>
+  <li class="li2"><span class="s1"></span>ASR.</li>
+  <li class="li2"><span class="s1"></span>LID.</li>
+  <li class="li2"><span class="s1"></span>Alignment.</li>
+  <li class="li2"><span class="s1"></span>Filtering.</li>
+  <li class="li2"><span class="s1"></span>Candidate manifest generation.</li>
+  <li class="li2"><span class="s1"></span>TTS training.</li>
+  <li class="li2"><span class="s1"></span>Expensive experiments.</li>
+</ul>
+<p class="p2">Use Streamlit for:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Configuration.</li>
+  <li class="li2"><span class="s1"></span>Human annotation.</li>
+  <li class="li2"><span class="s1"></span>Results display.</li>
+  <li class="li2"><span class="s1"></span>Experiment metadata.</li>
+  <li class="li2"><span class="s1"></span>Export/import.</li>
+</ul>
+<p class="p2">Use PostgreSQL for persistent annotations and experiment records. Use private Google Drive access for audio retrieval.</p>
+<p class="p2">The Streamlit local filesystem must not be treated as permanent storage.</p>
+<p class="p2">Do not deploy or provision external services without approval.</p>
+<p class="p1"><b>11. The controlled experiment plan</b></p>
+<p class="p2">We need to establish whether filtering itself improves data quality and downstream TTS, rather than simply reducing the amount of training data.</p>
+<p class="p1"><b>11.1 Three main TTS comparisons</b></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p5"><b>Experiment</b><b></b></p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p5"><b>Dataset</b><b></b></p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p5"><b>Question</b><b></b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Exp-0</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Official baseline</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">What is the baseline performance?</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Exp-1</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Frozen filtered candidate</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Does curated data improve performance?</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Exp-2</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Random subset of baseline with audio hours matched to Exp-1</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Is the improvement caused by selection quality rather than dataset size?</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p2">These are the minimum important TTS comparisons.</p>
+<p class="p1"><b>11.2 Additional diagnostic experiments</b></p>
+<p class="p2">Before spending GPU hours on TTS, test filtering arms using human-labelled clips:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Acoustic-only.</li>
+  <li class="li2"><span class="s1"></span>LID-only.</li>
+  <li class="li2"><span class="s1"></span>ASR-CER-only.</li>
+  <li class="li2"><span class="s1"></span>CTC-only, if justified.</li>
+  <li class="li2"><span class="s1"></span>Combined pipeline.</li>
+  <li class="li2"><span class="s1"></span>Path B on/off, only if Path B is later approved.</li>
+  <li class="li2"><span class="s1"></span>Enhancement on/off, only if there is a justified controlled experiment.</li>
+</ul>
+<p class="p2">Do not run TTS for every possible gate combination.</p>
+<p class="p1"><b>11.3 Leave-one-gate-out</b></p>
+<p class="p2">Start with the full candidate configuration.</p>
+<p class="p2">Then remove one gate at a time:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Acoustic gate removed.</li>
+  <li class="li2"><span class="s1"></span>LID gate removed.</li>
+  <li class="li2"><span class="s1"></span>ASR-CER gate removed.</li>
+  <li class="li2"><span class="s1"></span>CTC gate removed.</li>
+</ul>
+<p class="p2">Evaluate the effect using human-labelled examples first.</p>
+<p class="p2">Only promote a gate to a TTS experiment if it has meaningful measured value.</p>
+<p class="p1"><b>11.4 Hours-matched random control</b></p>
+<p class="p2">This is essential.</p>
+<p class="p2">Suppose the candidate retains 12 hours.</p>
+<p class="p2">Create a random subset of the baseline with approximately the same audio duration.</p>
+<p class="p2">Train the same TTS recipe on:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>The full baseline.</li>
+  <li class="li2"><span class="s1"></span>The curated candidate.</li>
+  <li class="li2"><span class="s1"></span>The hours-matched random subset.</li>
+</ul>
+<p class="p2">This separates the effect of curation from the effect of simply using fewer hours.</p>
+<p class="p1"><b>11.5 Training seeds and compute</b></p>
+<p class="p2">Use multiple seeds for finalists where resources permit.</p>
+<p class="p2">Three seeds for baseline and final candidate were proposed in the earlier review. Treat this as the preferred stronger design, subject to compute availability.</p>
+<p class="p2">Log:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>GPU model.</li>
+  <li class="li2"><span class="s1"></span>GPU-hours.</li>
+  <li class="li2"><span class="s1"></span>Audio hours.</li>
+  <li class="li2"><span class="s1"></span>Training steps.</li>
+  <li class="li2"><span class="s1"></span>Failed runs.</li>
+  <li class="li2"><span class="s1"></span>Baseline runs.</li>
+  <li class="li2"><span class="s1"></span>Control runs.</li>
+  <li class="li2"><span class="s1"></span>Checkpoint selection.</li>
+  <li class="li2"><span class="s1"></span>Inference settings.</li>
+</ul>
+<p class="p2">Do not spend compute on unnecessary experiments.</p>
+<p class="p1"><b>12. Statistical reporting</b></p>
+<p class="p2">For every result, report:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Number of clips.</li>
+  <li class="li2"><span class="s1"></span>Number of listeners.</li>
+  <li class="li2"><span class="s1"></span>Sampling method.</li>
+  <li class="li2"><span class="s1"></span>Inclusion probabilities where applicable.</li>
+  <li class="li2"><span class="s1"></span>Mean or proportion.</li>
+  <li class="li2"><span class="s1"></span>Confidence interval.</li>
+  <li class="li2"><span class="s1"></span>Relevant limitations.</li>
+</ul>
+<p class="p2">Use the official Appendix A SHA-256 selection and bootstrap protocol for official evaluation calculations.</p>
+<p class="p2">Do not substitute ordinary random-number generators where the official protocol specifies deterministic hashing.</p>
+<p class="p2">Do not confuse:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Internal audit precision.</li>
+  <li class="li2"><span class="s1"></span>Official baseline precision.</li>
+  <li class="li2"><span class="s1"></span>Candidate precision.</li>
+  <li class="li2"><span class="s1"></span>Voice Gain.</li>
+  <li class="li2"><span class="s1"></span>Automatic ASR CER.</li>
+  <li class="li2"><span class="s1"></span>Speaker similarity.</li>
+  <li class="li2"><span class="s1"></span>Acoustic quality scores.</li>
+</ul>
+<p class="p2">The official baseline precision is measured by listeners; it is not a fixed value such as 0.65.</p>
+<p class="p2">Do not promise 92–95% precision or any fixed retained audio volume before evidence exists.</p>
+<p class="p1"><b>13. What we explicitly rejected from the original research</b></p>
+<p class="p2">These are not current implementation decisions.</p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p5"><b>Earlier proposal</b><b></b></p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p5"><b>Current decision</b><b></b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Large cascade of fixed hard thresholds</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected; calibrate a few defensible gates</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Three-word and ten-character minimum</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected as universal hard filters</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Fixed duration rejection</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected without evidence</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">SNR/C50 universal cut-offs</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Diagnostic until calibrated</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">SQUIM/PESQ/STOI hard rejection</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Not approved</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Pitch and speaking-rate hard limits</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Diagnostic only</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">One Hindi marker means reject</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">CTC score proves transcript correctness</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">WavLM similarity for audio deduplication</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">WavLM split-half similarity as a speaker consistency gate</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Not approved</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Maximum two identical transcripts</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Fixed 2.5–3% speaker cap</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected until measured imbalance is demonstrated</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">97% recall per gate guarantees 97% cascade recall</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Incorrect</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Logistic regression as the centrepiece with 300 labels</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Deferred</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Automatically mine all 445 untranscribed hours</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Not approved</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Three-model consensus proves correctness</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">11 TTS experiments</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected as excessive</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Claim a fixed 12–15 hour final dataset</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected; data-driven decision</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Treat one native rater as official evaluation</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top" class="td1">
+        <p class="p2">Use the same audit data for tuning and final evaluation</p>
+      </td>
+      <td valign="top" class="td1">
+        <p class="p2">Rejected</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p6"><b>14. Path B: untranscribed Vaani pool</b></p>
+<p class="p2">Path B refers to the approximately 445 hours without existing transcripts.</p>
+<p class="p2">Our current plan is to prioritise Path A: the 10,031 already-transcribed clips.</p>
+<p class="p2">We will not automatically mine the untranscribed pool using ASR consensus.</p>
+<p class="p2">Path B may be considered later as a controlled on/off ablation if Path A demonstrates a real coverage limitation.</p>
+<p class="p2">Before any Path B experiment:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Define exactly which transcript becomes the manifest transcript.</li>
+  <li class="li2"><span class="s1"></span>Evaluate the transcript-selection rule.</li>
+  <li class="li2"><span class="s1"></span>Measure lexical and dialect coverage.</li>
+  <li class="li2"><span class="s1"></span>Use native-speaker validation.</li>
+  <li class="li2"><span class="s1"></span>Compare against Path A.</li>
+  <li class="li2"><span class="s1"></span>Preserve separate diagnostics.</li>
+  <li class="li2"><span class="s1"></span>Confirm all model eligibility and competition rules.</li>
+</ul>
+<p class="p2">Do not use a Maithili lexical-marker requirement that favours a narrow grammatical pattern.</p>
+<p class="p1"><b>15. Immediate implementation order</b></p>
+<p class="p2">This is the order we should actually follow.</p>
+<p class="p1"><b>Completed</b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Select Maithili for Track 1 Part 1.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Read the Rime Problem Statement and Track 1 Q&amp;A.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Establish the permitted Vaani revision.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Build the original baseline manifest.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Preserve baseline artifacts and hash.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Complete Stage 0 baseline/data audit.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Complete Stage 1 metadata and distribution exploration.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Review the initial aggressive filtering proposal.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Revise the strategy to conservative filtering.<br>
+</li>
+  <li class="li2"><span class="s1"></span>Obtain access to a native Maithili speaker.<br>
+</li>
+</ul>
+<p class="p1"><b>Next: Stage 2 — Human annotation infrastructure and baseline audit</b></p>
+<ol class="ol1">
+  <li class="li2">Finalise the annotation rubric with the native speaker.</li>
+  <li class="li2">Establish an orthography guide with examples.</li>
+  <li class="li2">Build the Streamlit Community Cloud-ready application.</li>
+  <li class="li2">Set up the Annotation Lab and researcher-only Experiment Lab.</li>
+  <li class="li2">Use PostgreSQL for persistent annotations.</li>
+  <li class="li2">Connect private audio retrieval without mounting Colab Drive.</li>
+  <li class="li2">Create a 20–30 clip pilot.</li>
+  <li class="li2">Measure annotation time and uncertainty.</li>
+  <li class="li2">Fix interface and annotation-protocol problems.</li>
+  <li class="li2">Conduct the representative baseline audit.</li>
+  <li class="li2">Keep targeted diagnostic annotations separate.</li>
+  <li class="li2">Arrange a second native rater for a shared subset if possible.</li>
+</ol>
+<p class="p2">Do not send the annotator 10,031 clips.</p>
+<p class="p1"><b>Stage 3 — Feature extraction and model benchmarking</b></p>
+<ol class="ol1">
+  <li class="li2">Verify the feature-extraction code and audio integrity.</li>
+  <li class="li2">Run lightweight deterministic checks.</li>
+  <li class="li2">Benchmark MMS and IndicConformer on the pilot.</li>
+  <li class="li2">Evaluate one text-LID system.</li>
+  <li class="li2">Decide whether audio-LID adds sufficient value.</li>
+  <li class="li2">Add CTC alignment only if useful.</li>
+  <li class="li2">Compute supporting acoustic diagnostics.</li>
+  <li class="li2">Benchmark runtime on a small sample.</li>
+  <li class="li2">Save all features and model metadata.</li>
+  <li class="li2">Do not create a candidate manifest yet.</li>
+</ol>
+<p class="p1"><b>Stage 4 — Calibration and candidate design</b></p>
+<ol class="ol1">
+  <li class="li2">Join native-speaker labels with feature data.</li>
+  <li class="li2">Plot features against the human labels.</li>
+  <li class="li2">Measure false rejection and bad clips passing through.</li>
+  <li class="li2">Identify only defensible hard gates.</li>
+  <li class="li2">Define soft ranking and manual-review rules.</li>
+  <li class="li2">Compare candidate configurations.</li>
+  <li class="li2">Use speaker-disjoint calibration/development splits where possible.</li>
+  <li class="li2">Freeze the selected configuration.</li>
+  <li class="li2">Document every decision and threshold.</li>
+</ol>
+<p class="p1"><b>Stage 5 — Candidate manifest construction</b></p>
+<ol class="ol1">
+  <li class="li2">Apply the frozen conservative pipeline.</li>
+  <li class="li2">Preserve original audio.</li>
+  <li class="li2">Preserve source provenance.</li>
+  <li class="li2">Record every rejection reason.</li>
+  <li class="li2">Inspect district, speaker and lexical diversity.</li>
+  <li class="li2">Create the four-column official candidate manifest.</li>
+  <li class="li2">Keep diagnostics separate.</li>
+  <li class="li2">Validate unique audio hashes and identifiers.</li>
+  <li class="li2">Record the manifest SHA-256.</li>
+  <li class="li2">Freeze the candidate before final validation.</li>
+</ol>
+<p class="p1"><b>Stage 6 — Independent validation</b></p>
+<ol class="ol1">
+  <li class="li2">Select a new representative random sample from the frozen candidate.</li>
+  <li class="li2">Have native listeners evaluate it.</li>
+  <li class="li2">Do not tune on the locked holdout.</li>
+  <li class="li2">Compare candidate and baseline precision estimates.</li>
+  <li class="li2">Report uncertainty and limitations.</li>
+  <li class="li2">Keep the holdout locked.</li>
+  <li class="li2">Do not add rescue clips based on holdout results and reuse the same holdout as final evaluation.</li>
+</ol>
+<p class="p1"><b>Stage 7 — Controlled TTS experiments</b></p>
+<p class="p2">Run only:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Baseline.</li>
+  <li class="li2"><span class="s1"></span>Filtered candidate.</li>
+  <li class="li2"><span class="s1"></span>Hours-matched random control.</li>
+</ul>
+<p class="p2">Use identical training conditions.</p>
+<p class="p2">Use multiple seeds for finalists if feasible.</p>
+<p class="p2">Evaluate using the official protocol where applicable and clearly label internal development evaluations.</p>
+<p class="p1"><b>Stage 8 — Final reporting and freeze</b></p>
+<p class="p2">Prepare:</p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Official manifests.</li>
+  <li class="li2"><span class="s1"></span>Hashes.</li>
+  <li class="li2"><span class="s1"></span>Code and reproducibility package.</li>
+  <li class="li2"><span class="s1"></span>Data provenance.</li>
+  <li class="li2"><span class="s1"></span>Model/checkpoint eligibility evidence.</li>
+  <li class="li2"><span class="s1"></span>Human annotation protocol.</li>
+  <li class="li2"><span class="s1"></span>Statistical evaluation.</li>
+  <li class="li2"><span class="s1"></span>Error analysis.</li>
+  <li class="li2"><span class="s1"></span>Ablation results.</li>
+  <li class="li2"><span class="s1"></span>Compute accounting.</li>
+  <li class="li2"><span class="s1"></span>Precision-versus-retained-hours analysis.</li>
+  <li class="li2"><span class="s1"></span>TTS comparison.</li>
+</ul>
+<p class="p1"><b>16. Technical workflow and division of responsibilities</b></p>
+<p class="p2"><b>Antigravity on Mac</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Repository organisation.</li>
+  <li class="li2"><span class="s1"></span>Code authoring.</li>
+  <li class="li2"><span class="s1"></span>Notebook authoring.</li>
+  <li class="li2"><span class="s1"></span>Static checks.</li>
+  <li class="li2"><span class="s1"></span>Unit tests.</li>
+  <li class="li2"><span class="s1"></span>Documentation.</li>
+  <li class="li2"><span class="s1"></span>Reviewing artifacts.</li>
+</ul>
+<p class="p2"><b>Google Colab</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Google Drive access.</li>
+  <li class="li2"><span class="s1"></span>Dataset/audio processing.</li>
+  <li class="li2"><span class="s1"></span>Feature extraction.</li>
+  <li class="li2"><span class="s1"></span>ASR/LID/alignment.</li>
+  <li class="li2"><span class="s1"></span>Filtering.</li>
+  <li class="li2"><span class="s1"></span>TTS training.</li>
+  <li class="li2"><span class="s1"></span>GPU experiments.</li>
+  <li class="li2"><span class="s1"></span>Result generation.</li>
+</ul>
+<p class="p2"><b>Google Drive</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Primary persistent dataset and experiment storage.</li>
+  <li class="li2"><span class="s1"></span>Original audio and manifests.</li>
+  <li class="li2"><span class="s1"></span>Checkpoints.</li>
+  <li class="li2"><span class="s1"></span>Logs.</li>
+  <li class="li2"><span class="s1"></span>Results.</li>
+</ul>
+<p class="p2"><b>Streamlit Community Cloud</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Human annotation.</li>
+  <li class="li2"><span class="s1"></span>Experiment configuration.</li>
+  <li class="li2"><span class="s1"></span>Results visualisation.</li>
+  <li class="li2"><span class="s1"></span>Import/export.</li>
+</ul>
+<p class="p2"><b>ChatGPT</b><b></b></p>
+<ul class="ul1">
+  <li class="li2"><span class="s1"></span>Technical review.</li>
+  <li class="li2"><span class="s1"></span>Methodology review.</li>
+  <li class="li2"><span class="s1"></span>Compliance checks.</li>
+  <li class="li2"><span class="s1"></span>Code review.</li>
+  <li class="li2"><span class="s1"></span>Interpretation of experiment results.</li>
+  <li class="li2"><span class="s1"></span>Stage-by-stage approval.</li>
+</ul>
+<p class="p2">The user reviews every stage before the next stage begins.</p>
+<p class="p1"><b>17. Strict engineering and collaboration rules</b></p>
+<ol class="ol1">
+  <li class="li2">Work one stage at a time.</li>
+  <li class="li2">Give one Antigravity prompt at a time.</li>
+  <li class="li2">User runs the prompt and returns its report.</li>
+  <li class="li2">Review the actual report before proposing the next step.</li>
+  <li class="li2">Never claim code was executed if only static inspection was performed.</li>
+  <li class="li2">Never invent benchmarks, runtimes, thresholds or results.</li>
+  <li class="li2">Label verified results separately from assumptions.</li>
+  <li class="li2">Preserve original artifacts.</li>
+  <li class="li2">Do not delete or overwrite files without explicit approval.</li>
+  <li class="li2">No expensive GPU experiment without approval.</li>
+  <li class="li2">No Hugging Face upload without approval.</li>
+  <li class="li2">No deployment or external account provisioning without approval.</li>
+  <li class="li2">No Git commit, push, reset, rebase, force push or remote modification without approval.</li>
+  <li class="li2">Every experiment must have a hypothesis, controlled variables, outputs and interpretation.</li>
+  <li class="li2">Maintain PROJECT_STATE.md and HANDOFF.md.</li>
+  <li class="li2">Do not repeat completed research or stages.</li>
+  <li class="li2">When uncertain, stop and ask rather than inventing a decision.</li>
+</ol>
+<p class="p1"><b>18. Open decisions that must not be hallucinated</b></p>
+<p class="p2">These items remain to be resolved through evidence or explicit approval.</p>
+<ol class="ol1">
+  <li class="li2">Exact organiser-announced Problem Statement release date for borderline checkpoint eligibility.</li>
+  <li class="li2">Whether SraVaani-1.0 or Vaani-LID_v0 are eligible and appropriate for any role.</li>
+  <li class="li2">Organiser clarification about Whisper-large-v3 and Maithili evaluation.</li>
+  <li class="li2">Final orthography conventions approved by the native speaker.</li>
+  <li class="li2">Availability of a second native speaker and their regional variety.</li>
+  <li class="li2">Pilot annotation time and final annotation budget.</li>
+  <li class="li2">Which acoustic features add measurable value.</li>
+  <li class="li2">Which ASR and LID models are worth retaining after benchmarking.</li>
+  <li class="li2">Which filtering thresholds, if any, become hard gates.</li>
+  <li class="li2">Final candidate retention volume.</li>
+  <li class="li2">Whether Path B is worth exploring.</li>
+  <li class="li2">Whether enhancement adds measurable downstream benefit.</li>
+  <li class="li2">Number of TTS seeds possible within the compute budget.</li>
+  <li class="li2">Final Streamlit database and Drive credential setup.</li>
+  <li class="li2">Final holdout sample size and sampling design.</li>
+</ol>
+<p class="p2">No assistant or implementation agent should silently turn these open questions into fixed decisions.</p>
+<p class="p1"><b>19. The central principles to remember</b></p>
+<ol class="ol1">
+  <li class="li2"><b>The baseline is immutable.</b><b></b></li>
+  <li class="li2"><b>The 10,031 transcribed clips are our initial core.</b><b></b></li>
+  <li class="li2"><b>We do not need to listen to all 10,031 clips.</b><b></b></li>
+  <li class="li2"><b>A native speaker's labels are our most important quality evidence.</b><b></b></li>
+  <li class="li2"><b>ASR, LID, CTC and acoustic models are tools, not ground truth.</b><b></b></li>
+  <li class="li2"><b>One weak signal must not reject genuine Maithili.</b><b></b></li>
+  <li class="li2"><b>A cascade of individually permissive gates can still be aggressive.</b><b></b></li>
+  <li class="li2"><b>Dialect and district diversity must be measured and protected.</b><b></b></li>
+  <li class="li2"><b>Calibration, development and locked holdout must remain separate.</b><b></b></li>
+  <li class="li2"><b>A targeted sample is not a representative random sample.</b><b></b></li>
+  <li class="li2"><b>A smaller dataset is not automatically a better dataset.</b><b></b></li>
+  <li class="li2"><b>The hours-matched random control is essential.</b><b></b></li>
+  <li class="li2"><b>The final TTS comparison must control training conditions.</b><b></b></li>
+  <li class="li2"><b>The official evaluation and our internal audit are not interchangeable.</b><b></b></li>
+  <li class="li2"><b>We should add complexity only when experiments show that it helps.</b><b></b></li>
+</ol>
+<p class="p3"><br></p>
+<p class="p1"><b>20. Current status and next action</b></p>
+<p class="p2"><b>Current project position:</b> Baseline construction and Stage 1 exploration are complete. The conservative research direction has been selected. A native Maithili speaker is now available. The Streamlit application is planned for Community Cloud.</p>
+<p class="p2"><b>Next task:</b> Build the annotation and experiment platform, finalise the annotation rubric, then run a 20–30 clip pilot with the native speaker.</p>
+<p class="p2">Do not begin full-scale model filtering or TTS training before the pilot and calibration design are reviewed.</p>
+<p class="p2"><b>The question guiding every decision is:</b><b></b></p>
+<p class="p2"><i>Does this operation demonstrably improve the quality of the Maithili training data while preserving enough genuine, diverse speech to improve downstream TTS?</i><i></i></p>
+<p class="p2">If we cannot answer that with evidence, it is not yet an approved part of the pipeline.</p>
+</body>
+</html>

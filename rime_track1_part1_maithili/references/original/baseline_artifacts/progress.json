@@ -1,0 +1,9 @@
+{
+  "last_completed_idx": 259080,
+  "language": "Maithili",
+  "dataset_repo": "ARTPARK-IISc/Vaani",
+  "dataset_revision": "9e6ed4f94f7060e633cbc500480623ae7521522c",
+  "config": "Maithili",
+  "max_samples": null,
+  "schema_version": 2
+}
