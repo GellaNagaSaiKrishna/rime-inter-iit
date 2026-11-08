@@ -1,0 +1,52 @@
+[project]
+name = "rime-inter-iit"
+version = "0.1.0"
+description = "Rime track 1: TTS evaluation (naturalness, pronunciation, speaker similarity) for Hindi and Tamil"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "soundfile",
+    "editdistance",
+    "torch>=2.7",          # 2.7+ ships Blackwell (sm_120) kernels for the RTX 5090
+    "torchaudio>=2.7",
+    "transformers>=5.0",   # common/asr.py uses the `dtype=` kwarg and works around 5.0 pipeline batching
+    "huggingface-hub",
+]
+
+[project.optional-dependencies]
+# Part4/naturalness: UTMOSv2 (not on PyPI) and IndicMOS (via s3prl)
+naturalness = [
+    "utmosv2 @ git+https://github.com/sarulab-speech/UTMOSv2.git",
+    "torchvision",  # needed by utmosv2; listed here so it comes from the same CUDA index as torch
+    "s3prl",
+]
+# Part4/speaker_similarity: ECAPA-TDNN (speechbrain.inference needs >=1.0)
+speaker = [
+    "speechbrain>=1.0",
+]
+# Part4/pronunciation/synth.py --system indic_tts (imports the `TTS` module)
+tts = [
+    "coqui-tts",
+]
+# Part4/naturalness.ipynb
+notebook = [
+    "datasets[audio]",
+    "ipykernel",
+]
+
+[tool.uv]
+package = false  # scripts are run directly and add Part4/ to sys.path themselves
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
