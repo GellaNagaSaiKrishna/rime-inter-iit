@@ -1,0 +1,5 @@
+subset,n_clips,spearman_orig,spearman_norm,spearman_diff_90,pairwise_orig,pairwise_norm,pairwise_diff_90,system_spearman_orig,system_spearman_norm,rank_match_with_original,lang,variant
+all_systems,500,0.048,0.044,"[-0.009, +0.001]",0.527,0.524,"[-0.010, +0.003]",-0.1,-0.1,0.999,hindi,MUSHRA
+tts,300,0.351,0.352,"[-0.006, +0.008]",0.693,0.69,"[-0.013, +0.007]",1.0,1.0,0.998,hindi,MUSHRA
+all_systems,500,0.626,0.625,"[-0.005, +0.003]",0.752,0.759,"[+0.001, +0.013]",0.8,0.8,0.997,tamil,MUSHRA
+tts,300,0.509,0.494,"[-0.020, -0.008]",0.73,0.733,"[-0.007, +0.013]",1.0,1.0,0.997,tamil,MUSHRA

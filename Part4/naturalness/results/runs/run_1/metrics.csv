@@ -1,0 +1,13 @@
+model,normalize_db,lang,variant,split,subset,n_clips,spearman,pairwise_acc,system_spearman
+utmos,-26.0,hindi,MUSHRA,dev,all_systems,75,0.122,0.527,-0.2
+utmos,-26.0,hindi,MUSHRA,dev,tts,45,0.432,0.644,0.5
+utmos,-26.0,hindi,MUSHRA,test,all_systems,75,0.099,0.5,-0.1
+utmos,-26.0,hindi,MUSHRA,test,tts,45,0.51,0.667,1.0
+utmos,-26.0,hindi,MUSHRA,all,all_systems,500,0.038,0.522,-0.1
+utmos,-26.0,hindi,MUSHRA,all,tts,300,0.348,0.683,1.0
+utmos,-26.0,tamil,MUSHRA,dev,all_systems,75,0.592,0.76,0.6
+utmos,-26.0,tamil,MUSHRA,dev,tts,45,0.491,0.822,0.5
+utmos,-26.0,tamil,MUSHRA,test,all_systems,75,0.637,0.733,0.6
+utmos,-26.0,tamil,MUSHRA,test,tts,45,0.53,0.667,0.5
+utmos,-26.0,tamil,MUSHRA,all,all_systems,500,0.624,0.749,0.8
+utmos,-26.0,tamil,MUSHRA,all,tts,300,0.505,0.73,1.0
