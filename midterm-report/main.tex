@@ -1,0 +1,47 @@
+% Inter IIT Tech Meet 15.0, Rime, Track 1 mid-term report.
+% Official Interspeech 2026 Paper Kit. Do not modify Interspeech.cls or IEEEtran.bst.
+% Compile with LuaLaTeX.
+% Mid-term limit: 6 pages of content plus references, no appendix.
+% Never reveal the IIT name. Use only the registered team code.
+
+% cameraready shows the team block and removes the reviewer line numbers.
+% Review mode (no option) prints "Anonymous submission to Interspeech 2026".
+\documentclass[cameraready]{Interspeech}
+
+\usepackage[english,bidi=default]{babel}
+\babelfont{rm}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]{texgyretermes}
+\babelprovide[import]{hindi}
+\babelprovide[import]{tamil}
+\babelfont[hindi]{rm}[Path=fonts/, Extension=.ttf, BoldFont=NotoSerifDevanagari-Bold]{NotoSerifDevanagari-Regular}
+\babelfont[tamil]{rm}[Path=fonts/, Extension=.ttf, BoldFont=NotoSerifTamil-Bold]{NotoSerifTamil-Regular}
+
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{microtype}
+
+\graphicspath{{figures/}}
+
+\title{Multilingual Indian Voice System: Mid-Term Report}
+
+\author[affiliation={1}]{Team}{0000}
+\address{$^1$Inter IIT Tech Meet 15.0, Rime Problem Statement, Track 1}
+\email{team0000@example.com}
+
+\keywords{text-to-speech, code-switching, voice cloning, low-resource languages, TTS evaluation}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methodology}
+\input{sections/04_experimental_setup}
+\input{sections/05_results_and_analysis}
+\input{sections/06_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
