@@ -1,3 +1,9 @@
 __pycache__
 Part4/speaker_similarity/data/
 Part4/pronunciation/data/
+Part3/answers/speaker.csv
+Part3/answers/consent/
+Part3/inputs/
+Part3/answers/
+Part3/check/
+*.mp3

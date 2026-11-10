@@ -1,6 +1,6 @@
 reply_id,pair,domain,text
 hi-001,hi-en,banking,"Kshitij ji, aapke home loan ki EMI ₹38,450 hai jo 7 December ko auto-debit hogi."
-hi-002,hi-en,banking,"Aapke credit card ending 4417 se ₹12,999.50 ka transaction hua hai, agar yeh aapne nahi kiya to turant block karwayein."
+hi-002,hi-en,banking,"Aapke credit card ending 4417 se ₹12,00,999.50 ka transaction hua hai, agar yeh aapne nahi kiya to turant block karwayein."
 hi-003,hi-en,banking,"Ma'am, aapki ₹3.75 lakh ki FD 15/02/2027 ko mature hogi, interest 6.8% milega."
 hi-004,hi-en,payments,"Aapke UPI ID tejaswini.r22@okhdfcbank se ₹750 ka payment pending hai, thodi der baad try kijiye."
 hi-005,hi-en,banking,"Sir, IFSC code SBIN0004521 hai aur account number 30827715964 hai, please note kar lijiye."

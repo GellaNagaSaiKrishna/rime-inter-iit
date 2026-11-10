@@ -17,8 +17,9 @@ def load_asr(name):
         m = AutoModel.from_pretrained("ai4bharat/indic-conformer-600m-multilingual", trust_remote_code=True)
 
         def run(path, lang):
-            wav, sr = torchaudio.load(path)
-            wav = torch.mean(wav, dim=0, keepdim=True)
+            import soundfile as sf
+            data, sr = sf.read(path, dtype="float32", always_2d=True)   # (frames, channels)
+            wav = torch.from_numpy(data.T).mean(dim=0, keepdim=True)     # mono, shape (1, n)
             if sr != 16000:
                 wav = torchaudio.functional.resample(wav, sr, 16000)
             return m(wav, lang, "rnnt")
