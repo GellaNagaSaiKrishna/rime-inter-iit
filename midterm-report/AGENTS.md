@@ -28,7 +28,9 @@
 - Use the official Interspeech 2026 Paper Kit. The document class must be \documentclass[cameraready]{Interspeech}.
 - Use main.tex as the primary main document compiled with LuaLaTeX.
 - Structure document content modularly inside sections/ using separate section files included into main.tex using \input{sections/...}.
-- Follow the section file sequence in sections/: 00_abstract.tex, 01_introduction.tex, 02_related_work.tex, 03_methodology.tex, 04_experimental_setup.tex, 05_results_and_analysis.tex, 06_conclusion.tex. References follow directly.
+- Follow the section file sequence in sections/: 00_abstract.tex, 01_introduction.tex, 02_part1.tex, 03_part2.tex, 04_part3.tex, 05_part4.tex, 06_revised_plan.tex. References follow directly.
+- Each part section opens with a 3 to 5 sentence paragraph with no heading (task, why it is hard, how it is scored, contribution), then has exactly four subsections in this order: Prior Work, Gap, and Hypothesis (X.1); Method and Choices (X.2); Baselines and Evaluation (X.3); Results, Failures, and Plan (X.4).
+- Keep part-specific framing out of 01_introduction.tex, which holds only the shared goal, the overall contribution, and the summary table. Section 06 holds the only combined results table.
 - Store all plots, diagrams, and image assets in figures/, loaded via \graphicspath{{figures/}} declared in main.tex.
 - Interspeech.cls sets the layout: A4 paper, 170 mm by 235 mm text block, two columns of 80 mm with 10 mm separation, 9 pt body text.
 - Center the paper title, author block, and full-width figures or tables across both columns.
@@ -75,12 +77,12 @@
 - The limit is 6 pages. Everything except references counts, including figures and tables. There is no appendix.
 - The organizers set no required template. Interspeech.cls is the team's choice, and the end-term report uses double-column conference format.
 - The report must explicitly cover the following:
-  - Problem framing and prior work: relevant prior work, a stated contribution, the precise gap in prior work, a testable hypothesis, and a reason why it should work (sections 01 and 02, 10 points).
-  - Baselines and evaluation setup: the baseline running for every part, how it is measured, the controlled comparisons designed, and errors divided by category (sections 04 and 05, 5 points).
-  - Early results: first results against the baselines on the team's own development data (section 05, shared 10 points).
-  - Revised plan: a failure analysis and a plan for the remaining work that follows from it (section 06, shared 10 points).
-  - Your choices: where the problem statement is silent, the choice made and why (section 03).
-  - Part 4 systems: the name of every TTS system in the Part 4 test set (section 04).
+  - Problem framing and prior work: relevant prior work, a stated contribution, the precise gap in prior work, a testable hypothesis, and a reason why it should work (X.1 of each part and the summary table, 10 points).
+  - Baselines and evaluation setup: the baseline running for every part, how it is measured, the controlled comparisons designed, and errors divided by category (X.3 defines the categories and X.4 gives the counts, 5 points).
+  - Early results: first results against the baselines on the team's own development data (X.4 and section 06, shared 10 points).
+  - Revised plan: a failure analysis and a plan for the remaining work that follows from it (X.4 and section 06, shared 10 points).
+  - Your choices: where the problem statement is silent, the choice made and why (X.2 of each part).
+  - Part 4 systems: the name of every TTS system in the Part 4 test set (section 05, in a subsubsection of X.3).
 - Numbers in tables and text must match results.csv.
 
 # Submission Package
