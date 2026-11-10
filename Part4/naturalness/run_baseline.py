@@ -13,12 +13,13 @@ from pathlib import Path
 import pandas as pd
 
 from data import SYSTEMS, clip_level, get_split, load_mango
-from metrics import clip_spearman, pairwise_acc, system_spearman
+from metrics import (clip_spearman, pairwise_acc, system_spearman, two_listener_pairwise_acc,
+                     two_listener_spearman)
 from scorers import SCORERS
 from volume import compare_with_original
 
 RESULTS = Path(__file__).parent / "results"
-# Each run gets its own folder here; the slow model scores stay cached in RESULTS
+# Each run gets its own folder33 here; the slow model scores stay cached in RESULTS
 RUNS = RESULTS / "runs"
 # "tts" drops the human REF and MUSHRA anchor ANC: closest to the competition test sets
 SUBSETS = {"all_systems": SYSTEMS, "tts": ["FS2", "VITS", "ST2"]}
@@ -113,6 +114,7 @@ def start_run(args):
     # Saved before scoring, so a run that crashes has a config but no metrics.csv
     config = {"run_id": run_id, **vars(args), "subsets": SUBSETS, "command": " ".join(sys.argv),
               "started_at": started.isoformat(timespec="seconds"), **git_info()}
+    
     (run_dir / "run_config.json").write_text(json.dumps(config, indent=2) + "\n")
     return run_dir
 
@@ -139,8 +141,11 @@ def main():
     volume_tables = []
     for lang in args.langs:
         for variant in args.variants:
+            # Every individual rating, one row per (rater, clip)
+            ratings = load_mango(lang, variant)
+
             # Average the raters' scores to get one human score per clip (the target)
-            clips = clip_level(load_mango(lang, variant))
+            clips = clip_level(ratings)
 
             # Train/dev/test label for each sentence, so a sentence stays in one split
             split = get_split(clips["text_id"], lang)
@@ -163,10 +168,17 @@ def main():
                     # spearman: per-clip agreement with human scores
                     # pairwise_acc: how often the model orders two systems' versions
                     #               of the same sentence the way humans did
+                    # pairwise_two_listener: the same, counting only what two raters agree on
+                    # spearman_two_listener: agreement computed the official way, on pairs of raters
+                    # spearman_ceiling: how well those pairs of raters agree with each other
                     # system_spearman: whether the model ranks whole systems like humans
+                    agreement, ceiling = two_listener_spearman(s, ratings)
                     rows.append({"model": args.model, "normalize_db": args.normalize_db,
                                  "lang": lang, "variant": variant, "split": name, "subset": subset, "n_clips": len(s), "spearman": clip_spearman(s),
-                                 "pairwise_acc": pairwise_acc(s), "system_spearman": system_spearman(s)})
+                                 "spearman_two_listener": agreement, "spearman_ceiling": ceiling,
+                                 "pairwise_acc": pairwise_acc(s),
+                                 "pairwise_two_listener": two_listener_pairwise_acc(s, ratings),
+                                 "system_spearman": system_spearman(s)})
             # Per-system means: sanity check that REF > TTS > ANC for both humans and model
             print(f"\n{lang}/{variant} per-system means:\n", df.groupby("system")[["human", "pred"]].mean().round(2))
 
