@@ -1,0 +1,212 @@
+{
+ "A": {
+  "f0_median": 100.00000762939453,
+  "gender": "male",
+  "lang": "hi",
+  "enroll": "/mnt/HDD/rime/saikrishna/wav/A_enroll_hi.wav",
+  "wins": [
+   [
+    0.0,
+    6.51
+   ],
+   [
+    0.0,
+    6.94
+   ],
+   [
+    0.13,
+    6.51
+   ],
+   [
+    0.13,
+    6.94
+   ],
+   [
+    3.42,
+    10.370000000000001
+   ],
+   [
+    3.42,
+    11.72
+   ],
+   [
+    6.51,
+    11.72
+   ],
+   [
+    6.51,
+    13.51
+   ],
+   [
+    6.94,
+    13.51
+   ],
+   [
+    10.370000000000001,
+    18.02
+   ],
+   [
+    10.370000000000001,
+    20.31
+   ],
+   [
+    11.72,
+    18.02
+   ],
+   [
+    11.72,
+    20.31
+   ],
+   [
+    11.72,
+    21.12
+   ],
+   [
+    13.51,
+    20.31
+   ],
+   [
+    13.51,
+    21.12
+   ],
+   [
+    18.02,
+    23.7
+   ],
+   [
+    18.02,
+    24.08
+   ]
+  ],
+  "paths": [
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win00.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win01.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win02.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win03.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win04.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win05.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win06.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win07.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win08.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win09.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win10.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win11.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win12.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win13.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win14.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win15.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win16.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/A_win17.wav"
+  ],
+  "first": 1,
+  "texts": [
+   "रविवार को मैं आम तोर पर देर से उठता हूँ, फिर आराम से चाय पीता हूँ और अकबार पढ़ता हूँ.",
+   "रविवार को मैं आम तोर पर देर से उठता हूँ फिर आराम से चाय पीता हूँ और अकबार पढ़ता हूँ",
+   "रविवार को मैं आम तोर पर देर से उठता हूँ फिर आराम से चाय पीता हूँ और अकबार पढ़ता हूँ",
+   "रविवार को मैं आम तोर पर देर से उठता हूँ, फिर आराम से चाय पीता हूँ और अकबार पढ़ता हूँ।",
+   "फिर आराम से चाय पीता हूँ और अकबार पढ़ता हूँ। दुपेर में घर पर सब मिलकर खाना खाते हैं।",
+   "फिर आराम से चाय पीता हूँ और अकबार पढ़ता हूँ। दोपैर में घर पर सब मिलकर खाना खाते हैं। ज्यादातर दाल।",
+   "दुपहर में घर पर सब मिलकर खाना खाते हैं ज्यादातर दाल",
+   "दोपैर में गर पर सब मिलकर खाना खाते हैं ज्यादातर दाल, चावल और कोई सबजी।",
+   "दोपैर में गर पर सब मिलकर खाना खाते हैं ज्यादातर दाल, चावल और कोई सबजी",
+   "ज्यादातर डाल, चावल और कोई सबजी। शाम को मैं दोस्तों के साथ पास वाले पार्क में टहलने जाता हूँ।",
+   "ज्यादातर डाल, चावल और कोई सबजी शाम को मैं दोस्तों के साथ पास वाले पार्क में तहलने जाता हूँ वहां बच्चे खेलते रहते हैं",
+   "शाम को मैं दोस्तों के साथ पास वाले पार्क में टहलने जाता हूँ।",
+   "चावल और कोई सबजी। शाम को मैं दोस्तों के साथ पास वाले पार्क में टहलने जाता हूँ। वहां बच्चे खेलते रहते हैं।",
+   "चावल और कोई सबजी शाम को मैं दोस्तों के साथ पास वाले पार्क में टहलने जाता हूँ वहां बच्चे खेलते रहते हैं और",
+   "शाम को मैं दोस्तों के साथ पास वाले पार्क में तहलने जाता हूँ वहां बच्चे खेलते रहते हैं",
+   "शाम को मैं दोस्तों के साथ पास वाले पार्क में तहलने जाता हूँ वहां बच्चे खेलते रहते हैं और",
+   "वहां बच्चे खेलते रहते हैं और तेले पर गरम गरम भुटे रहते हैं",
+   "वहां बच्चे खेलते रहते हैं और तेले पर गरम गरम भुटे रहते हैं"
+  ],
+  "best": 10
+ },
+ "B": {
+  "f0_median": 130.79019165039062,
+  "gender": "male",
+  "lang": "ta",
+  "enroll": "/mnt/HDD/rime/saikrishna/wav/B_enroll_ta.wav",
+  "wins": [
+   [
+    0.0,
+    9.33
+   ],
+   [
+    12.22,
+    20.12
+   ],
+   [
+    20.12,
+    28.22
+   ],
+   [
+    20.12,
+    28.501333333333335
+   ]
+  ],
+  "paths": [
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/B_win00.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/B_win01.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/B_win02.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/B_win03.wav"
+  ],
+  "first": 0,
+  "texts": [
+   "நாயற்றுக்குழமை நான் புதுவாக கொஞ்சம் தாமதமாகத்தான் நிறுந்திருப்பேன் பிறகு நிதானமாக ஒரு காபி குடித்துக் கொண்டே செய்துத்தால் படிப்பேன்",
+   "பெரும்பாலும் சாம்பார், ரசம், புரியல், மாலையில் நண்பர்களுடன் பக்கத்தில் இருக்கும் கடைக்கரைக்கு நடந்து போவோம்",
+   "அங்கே சுண்டல் வாங்கி சாப்பிட்டுக்கொண்டே பேசிக்கொண்டு இருப்போம் இரவு கொஞ்சம் நேரம் TV பார்த்து விட்டு சீக்கிரம் தூங்கி விடுவோம்",
+   "அங்கே சுண்டல் வாங்கி சாப்பிட்டுக்கொண்டே பேசிக் கொண்டு இருப்போம் இரவு கொஞ்சம் நேரம் TV பார்த்து விட்டு சீக்கிரம் தூங்கி விடுவோம்"
+  ],
+  "best": 3
+ },
+ "C": {
+  "f0_median": 125.9842529296875,
+  "gender": "male",
+  "lang": "en",
+  "enroll": "/mnt/HDD/rime/saikrishna/wav/C_enroll_en.wav",
+  "wins": [
+   [
+    15.370000000000001,
+    24.41
+   ],
+   [
+    15.370000000000001,
+    25.13
+   ],
+   [
+    15.370000000000001,
+    25.301333333333332
+   ],
+   [
+    18.81,
+    24.41
+   ],
+   [
+    18.81,
+    25.13
+   ],
+   [
+    18.81,
+    25.301333333333332
+   ]
+  ],
+  "paths": [
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/C_win00.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/C_win01.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/C_win02.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/C_win03.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/C_win04.wav",
+   "/mnt/HDD/rime/saikrishna/out/gen/prompts/C_win05.wav"
+  ],
+  "first": 2,
+  "texts": [
+   "There are always kids playing there and someone selling roasted corn. At night, I watch a bit of TV and try to sleep early because the week starts again the next day.",
+   "There are always kids playing there and someone selling roasted corn. At night, I watch a bit of TV and try to sleep early because the week starts again the next day.",
+   "There are always kids playing there and someone selling roasted corn. At night, I watch a bit of TV and try to sleep early because the week starts again the next day.",
+   "At night, I watch a bit of TV and try to sleep early because the week starts again the next day.",
+   "At night, I watch a bit of TV and try to sleep early because the week starts again the next day.",
+   "At night, I watch a bit of TV and try to sleep early because the week starts again the next day."
+  ],
+  "best": 2
+ }
+}

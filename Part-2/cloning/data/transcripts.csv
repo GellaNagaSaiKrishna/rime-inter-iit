@@ -1,0 +1,64 @@
+file,speaker,kind,language,text
+A_enroll_hi.wav,A,enroll,hi,"रविवार को मैं आम तौर पर देर से उठता हूँ, फिर आराम से चाय पीता हूँ और अख़बार पढ़ता हूँ। दोपहर में घर पर सब मिलकर खाना खाते हैं, ज़्यादातर दाल, चावल और कोई सब्ज़ी। शाम को मैं दोस्तों के साथ पास वाले पार्क में टहलने जाता हूँ। वहाँ बच्चे खेलते रहते हैं और ठेले पर गरम गरम भुट्टे मिलते हैं।"
+A_en_01.wav,A,reference,en,I forgot my umbrella at home this morning so I was completely wet by the time I reached college.
+A_en_02.wav,A,reference,en,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+A_en_03.wav,A,reference,en,Please remember to switch off the fan and the lights before you leave the room for the day.
+A_en_04.wav,A,reference,en,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+A_en_05.wav,A,reference,en,"The morning train was late by almost an hour because of the heavy fog, so many passengers missed work."
+A_en_06.wav,A,reference,en,"My phone battery drains very quickly whenever I use the camera, so I always carry a charger with me."
+A_en_07.wav,A,reference,en,"Could you please pass me the salt, and if there is some rice left, I would like a little more."
+A_en_08.wav,A,reference,en,The children were playing cricket in the park for hours and only came home when it got completely dark.
+A_en_09.wav,A,reference,en,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+A_en_10.wav,A,reference,en,"The grocery shop near the bus stop closes early on Sundays, so let us go there before noon."
+A_ta_01.wav,A,reference,ta,இன்று காலை திடீரென்று பலத்த மழை பெய்ததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+A_ta_02.wav,A,reference,ta,"இன்று சந்தையில் தக்காளி, வெங்காயம் போன்ற காய்கறிகளின் விலை வழக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+A_ta_03.wav,A,reference,ta,குழந்தைகள் மாலை முழுவதும் பூங்காவில் விளையாடி விட்டு இருட்டிய பிறகு தான் வீட்டுக்கு திரும்பி வந்தார்கள்.
+A_ta_04.wav,A,reference,ta,அறையை விட்டு வெளியே போகும்போது தயவு செய்து மின் விசிறியையும் விளக்குகளையும் அணைத்து விட்டு போங்கள்.
+A_ta_05.wav,A,reference,ta,நேற்று இரவு நாங்கள் எல்லோரும் சேர்ந்து ஒரு புதிய படம் பார்த்து விட்டு வெளியே சாப்பிடப் போனோம்.
+A_ta_06.wav,A,reference,ta,"நான் கேமராவை பயன்படுத்தும் போதெல்லாம் என் கைபேசியின் பேட்டரி மிக விரைவாக தீர்ந்து விடுகிறது, அதனால் சார்ஜரை எப்போதும் எடுத்து செல்வேன்."
+A_ta_07.wav,A,reference,ta,மதிய சாப்பாட்டுக்கு பிறகு ஒரு கப் சூடான காபி குடித்தால் தான் எனக்கு தூக்கம் வராமல் இருக்கும்.
+A_ta_08.wav,A,reference,ta,இன்று பண்டிகை என்பதால் பேருந்து நிலையத்தில் வழக்கத்தை விட மிக அதிகமான கூட்டம் இருந்தது.
+A_ta_09.wav,A,reference,ta,தினமும் ஒரு வாழைப்பழம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லது என்று என் பாட்டி எப்போதும் சொல்வார்.
+A_ta_10.wav,A,reference,ta,"ஞாயிற்றுக்கிழமை அந்த கடை மதியமே மூடிவிடும், அதனால் நாம் காலையிலேயே போய் பொருட்களை வாங்கி விடலாம்."
+B_enroll_ta.wav,B,enroll,ta,"ஞாயிற்றுக்கிழமை நான் பொதுவாக கொஞ்சம் தாமதமாகத்தான் எழுந்திருப்பேன். பிறகு நிதானமாக ஒரு காபி குடித்துக்கொண்டே செய்தித்தாள் படிப்பேன். மதியம் வீட்டில் எல்லோரும் சேர்ந்து சாப்பிடுவோம், பெரும்பாலும் சாம்பார், ரசம், பொரியல். மாலையில் நண்பர்களுடன் பக்கத்தில் இருக்கும் கடற்கரைக்கு நடந்து போவோம். அங்கே சுண்டல் வாங்கி சாப்பிட்டுக்கொண்டே பேசிக்கொண்டு இருப்போம். இரவு கொஞ்சம் நேரம் டிவி பார்த்து விட்டு சீக்கிரம் தூங்கி விடுவோம்."
+B_en_01.wav,B,reference,en,The traffic on the road was terrible during the evening rush and it took me two hours to reach home.
+B_en_02.wav,B,reference,en,She bought a new pair of shoes and a matching bag for her cousin's wedding next month.
+B_en_03.wav,B,reference,en,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+B_en_04.wav,B,reference,en,"The doctor told me to drink more water, eat on time and sleep at least seven hours every night."
+B_en_05.wav,B,reference,en,Our neighbour's dog starts barking loudly whenever someone rings the doorbell even late at night.
+B_en_06.wav,B,reference,en,"I am cooking dinner right now, so I will call you back in about half an hour."
+B_en_07.wav,B,reference,en,The library was nice and quiet today but the air conditioner was so cold that I had to leave early.
+B_en_08.wav,B,reference,en,He missed the last bus by just two minutes and had to walk all the way to the office.
+B_en_09.wav,B,reference,en,"The mango is really sweet and juicy, so please tell me which shop you bought it from."
+B_en_10.wav,B,reference,en,It rained heavily the whole night and many streets in our area are still flooded this morning.
+B_hi_01.wav,B,reference,hi,आज सुबह बहुत ठंड थी इसलिए मैंने कंबल से निकलते ही एक कप गरम चाय पी।
+B_hi_02.wav,B,reference,hi,"आज शाम को बाज़ार जाओ तो थोड़ी हरी सब्ज़ी, दो किलो आलू और एक दर्जन केले ले आना।"
+B_hi_03.wav,B,reference,hi,बच्चे शाम को पार्क में फुटबॉल खेल रहे थे और अंधेरा होने तक घर नहीं लौटे।
+B_hi_04.wav,B,reference,hi,"मेरा फ़ोन रात भर चार्ज पर लगा रखा है, फिर भी बैटरी पूरी नहीं हुई, शायद तार ख़राब है।"
+B_hi_05.wav,B,reference,hi,कल रात तेज़ बारिश और आँधी की वजह से हमारे पूरे मोहल्ले की बिजली चली गई थी।
+B_hi_06.wav,B,reference,hi,"आज खाना बहुत स्वादिष्ट बनाया है, अगर दाल बची हो तो मुझे थोड़ी और दे दो।"
+B_hi_07.wav,B,reference,hi,ट्रेन प्लेटफ़ॉर्म पर दस मिनट देर से पहुँची इसलिए स्टेशन पर बहुत भीड़ जमा हो गई थी।
+B_hi_08.wav,B,reference,hi,नुक्कड़ वाली इस दुकान पर हमेशा ताज़ा फल मिलते हैं और दाम भी ज़्यादा नहीं होता।
+B_hi_09.wav,B,reference,hi,पढ़ाई ख़त्म करने के बाद हम सब छत पर टहलने गए और देर तक बातें करते रहे।
+B_hi_10.wav,B,reference,hi,"ज़रा दरवाज़ा और खिड़कियाँ बंद कर दो, बहुत तेज़ हवा चल रही है और बहुत धूल उड़ रही है।"
+C_enroll_en.wav,C,enroll,en,"On Sundays, I usually wake up a little late, I make myself a cup of tea and read the news for a while. In the afternoon, the whole family eats lunch together, usually something simple like dal, rice and a vegetable. In the evening, I go for a walk with friends in the park near our house. There are always kids playing there and someone selling roasted corn. At night, I watch a bit of TV and try to sleep early because the week starts again the next day."
+C_hi_01.wav,C,reference,hi,मुझे सुबह जल्दी उठना बिल्कुल पसंद नहीं है लेकिन कॉलेज की वजह से रोज़ उठना पड़ता है।
+C_hi_02.wav,C,reference,hi,"उसने स्टेशन के पास वाली दुकान से एक नई किताब, दो पेन और एक डायरी ख़रीदी।"
+C_hi_03.wav,C,reference,hi,आज ऑफ़िस में बहुत काम था इसलिए घर पहुँचने में रोज़ से दो घंटे ज़्यादा लग गए।
+C_hi_04.wav,C,reference,hi,गर्मी में धूप से आकर तुरंत बहुत ठंडा पानी पीने से गला ख़राब हो सकता है।
+C_hi_05.wav,C,reference,hi,इस रविवार हम सब नानी के घर खाना खाने जाएँगे और शाम तक वहीं रुकेंगे।
+C_hi_06.wav,C,reference,hi,सड़क पर इतना ज़्यादा ट्रैफ़िक था कि हमारी बस आधे घंटे तक एक ही जगह रुकी रही।
+C_hi_07.wav,C,reference,hi,माँ ने आज नाश्ते में आलू के पराठे बनाए और साथ में घर का बना आम का अचार दिया।
+C_hi_08.wav,C,reference,hi,"बाज़ार से लाए फल हमेशा अच्छे से धोकर खाने चाहिए, नहीं तो पेट ख़राब हो सकता है।"
+C_hi_09.wav,C,reference,hi,यात्रा के दौरान कृपया अपना सामान ध्यान से रखें और टिकट जाँच होने तक संभाल कर रखें।
+C_hi_10.wav,C,reference,hi,पेड़ से एक सूखा पत्ता गिरा तो नीचे बैठी बिल्ली डर कर दीवार पर कूद गई।
+C_ta_01.wav,C,reference,ta,"அலுவலகத்திலிருந்து வீட்டுக்கு திரும்பும் வழியில் பால் வாங்க மறந்து விட்டேன், அதனால் மீண்டும் கடைக்கு போனேன்."
+C_ta_02.wav,C,reference,ta,இந்த மாம்பழம் மிகவும் இனிப்பாகவும் சாறு நிறைந்ததாகவும் இருக்கிறது. இதை எந்த கடையில் வாங்கினீர்கள்?
+C_ta_03.wav,C,reference,ta,காலையில் சாலையில் பயங்கரமான போக்குவரத்து நெரிசல் இருந்ததால் நான் அலுவலகத்துக்கு அரை மணி நேரம் தாமதமாக வந்தேன்.
+C_ta_04.wav,C,reference,ta,மருத்துவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்.
+C_ta_05.wav,C,reference,ta,இரவு முழுவதும் பலத்த மழை பெய்ததால் இன்று காலையிலும் எங்கள் தெருவில் தண்ணீர் தேங்கி நிற்கிறது.
+C_ta_06.wav,C,reference,ta,அம்மா இன்று காலை சூடான இட்லியும் தேங்காய் சட்னியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+C_ta_07.wav,C,reference,ta,பக்கத்து வீட்டு நாய் யாராவது வாசல் மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குரைக்கும்.
+C_ta_08.wav,C,reference,ta,"நூலகம் இன்று மிகவும் அமைதியாக இருந்தது, ஆனால் ஏசி குளிர் அதிகமாக இருந்ததால் சீக்கிரம் கிளம்பி விட்டேன்."
+C_ta_09.wav,C,reference,ta,அவன் கடைசி பேருந்தை இரண்டு நிமிடத்தில் தவற விட்டதால் அலுவலகம் வரை நடந்து செல்ல வேண்டியிருந்தது.
+C_ta_10.wav,C,reference,ta,இன்று அலுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.

@@ -1,0 +1,421 @@
+system,file,speaker,language,speaker_similarity,intelligibility,detected_lang,duration_s,errors,hyp
+real,A_en_01.wav,A,en,0.9730365872383118,0.0,en,6.592,ok,I forgot my umbrella at home this morning so I was completely wet by the time I reached college.
+real,A_en_02.wav,A,en,0.9735540151596069,0.0,en,7.552,ok,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+real,A_en_03.wav,A,en,0.9750649333000183,0.0,en,5.76,ok,Please remember to switch off the fan and the lights before you leave the room for the day.
+real,A_en_04.wav,A,en,0.9787891507148743,0.0,en,6.378666666666667,ok,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+real,A_en_05.wav,A,en,0.9784682989120483,0.0,en,7.04,ok,"The morning train was late by almost an hour because of the heavy fog. So, many passengers missed work."
+real,A_en_06.wav,A,en,0.9802406430244446,0.0,en,7.274666666666667,ok,"My phone battery drains very quickly whenever I use the camera, so I always carry a charger with me."
+real,A_en_07.wav,A,en,0.9685518145561218,0.0,en,5.866666666666666,ok,"Could you please pass me the salt and if there is some rice left, I would like a little more."
+real,A_en_08.wav,A,en,0.9604131579399109,0.0,en,7.04,ok,The children were playing cricket in the park for hours and only came home when it got completely dark.
+real,A_en_09.wav,A,en,0.9524880647659302,0.0,en,7.658666666666667,ok,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+real,A_en_10.wav,A,en,0.9732922315597534,0.0,en,7.701333333333333,ok,"The grocery shop near the bus stop closes early on Sundays, so let us go there before noon."
+real,A_ta_01.wav,A,ta,0.9898890256881714,0.02830188679245283,ta,12.330666666666668,ok,இன்று காலை திடீரென்று பலத்த மலை பெய்ந்ததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+real,A_ta_02.wav,A,ta,0.9736936092376709,0.041666666666666664,ta,9.877333333333333,ok,"இன்று சந்தையில் தக்காலி, வெங்காயம் போன்ற காய்கரிகளின் விளை வலக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+real,A_ta_03.wav,A,ta,0.9639819264411926,0.009708737864077669,ta,11.626666666666667,ok,குலந்தைகள் மாலை முழுவதும் பூங்காவில் விளையாடி விட்டு இருட்டிய பிறகு தான் வீட்டுக்கு திரும்பி வந்தார்கள்.
+real,A_ta_04.wav,A,ta,0.9500831365585327,0.04081632653061224,ta,10.24,ok,அரையை விட்டு வெளியே போகும்போது தயவ செய்து மின் விசிரியையும் விளக்குகளையும் அனைத்து விட்டு போங்கள்.
+real,A_ta_05.wav,A,ta,0.9754128456115723,0.021505376344086023,ta,8.917333333333334,ok,நேற்று இரவு நாங்கள் எல்லோரும் சேர்ந்து ஒரு புதிய படம் பாத்து விட்டு வெளியே சாப்பிடப் போனோம்.
+real,A_ta_06.wav,A,ta,0.9864814281463623,0.007518796992481203,ta,14.314666666666668,ok,நான் கேமராவை பயன்படுத்தும் போதெல்லாம் என் கைபேசியின் பேட்டிரி மிக விரைவாக தீர்ந்து விடுகிறது. அதனால் சார்ஜரை எப்போதும் எடுத்து செல்வேன்.
+real,A_ta_07.wav,A,ta,0.975641667842865,0.0,ta,9.408,ok,மதிய சாப்பாட்டுக்கு பிறகு ஒரு கப் சூடான காபி குடித்தால் தான் எனக்கு தூக்கம் வராமல் இருக்கும்.
+real,A_ta_08.wav,A,ta,0.9685941934585571,0.011627906976744186,ta,8.874666666666666,ok,இன்று பண்டிகை என்பதால் பேருந்து நிலையத்தில் வலக்கத்தை விட மிக அதிகமான கூட்டம் இருந்தது.
+real,A_ta_09.wav,A,ta,0.9741343259811401,0.031914893617021274,ta,8.192,ok,தினமும் ஒரு வாலைப்பலம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லதி என்று என் பாட்டி எப்போதும் சொல்வார்.
+real,A_ta_10.wav,A,ta,0.9825736880302429,0.08421052631578947,ta,10.133333333333333,ok,நாய்ற்று கிளமை அந்த கடை மத்தியமே மூடிவிடும் அதனால் நாம் காலையிலேயே போய் புருட்களை வாங்கி விடலாம்.
+real,B_en_01.wav,B,en,0.9657997488975525,0.06060606060606061,en,6.784,ok,The traffic light on the road was terrible during the evening rush and it took me two hours to reach home.
+real,B_en_02.wav,B,en,0.9729729890823364,0.011764705882352941,en,6.165333333333334,ok,She brought a new pair of shoes and a matching bag for her cousin's wedding next month.
+real,B_en_03.wav,B,en,0.9915372729301453,0.0,en,8.085333333333333,ok,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+real,B_en_04.wav,B,en,0.9693849086761475,0.053763440860215055,en,7.466666666666667,ok,"The doctor told me to drink more water, eat on time and sleep at least 7 hours every night."
+real,B_en_05.wav,B,en,0.9809761643409729,0.010416666666666666,en,7.338666666666667,ok,Our neighbor's dog starts barking loudly whenever someone rings the doorbell even late at night.
+real,B_en_06.wav,B,en,0.971086323261261,0.0,en,5.354666666666667,ok,I am cooking dinner right now so I will call you back in about half an hour.
+real,B_en_07.wav,B,en,0.9712215662002563,0.0,en,7.317333333333333,ok,The library was nice and quiet today but the air conditioner was so cold that I had to leave early.
+real,B_en_08.wav,B,en,0.9872813820838928,0.03571428571428571,en,5.866666666666666,ok,He missed the last bus by just 2 minutes and had to walk all the way to the office.
+real,B_en_09.wav,B,en,0.9604459404945374,0.012048192771084338,en,5.738666666666667,ok,The mango is really sweet and juicy. So please tell me which shop you brought it from.
+real,B_en_10.wav,B,en,0.9709663987159729,0.0,en,6.592,ok,It rained heavily the whole night and many streets in our area are still flooded this morning.
+real,B_hi_01.wav,B,hi,0.9353830814361572,0.07575757575757576,hi,7.872,ok,आज सुबा बहुत तंड थी इसलिए मैं कंबल से निकलते ही एक कप गरम चाई पी।
+real,B_hi_02.wav,B,hi,0.9259954690933228,0.0684931506849315,hi,8.085333333333333,ok,"आज शाम को बजार जाओ तो तोड़ी हरी सबजी, दो किलो आलू और एक डरजन केले ले आना।"
+real,B_hi_03.wav,B,hi,0.9701696038246155,0.09859154929577464,hi,7.189333333333333,ok,बच्चे शाम को पार्क में फुटबॉल खेल रहे थे और अंधरे ओने तक गर नहीं लोटें।
+real,B_hi_04.wav,B,hi,0.9617820382118225,0.0759493670886076,hi,8.0,ok,मेरा फोन रात बहाद चार्ज पर लगा रखा हैं पिर भी बैटरी पूरी नहीं हुई शायद तार खराब है
+real,B_hi_05.wav,B,hi,0.9612162113189697,0.1111111111111111,hi,6.592,ok,कल रात तेज बारिश और आंधी की वज़े से अमारी पूरी महुले की बिजली चली गई थी।
+real,B_hi_06.wav,B,hi,0.9687320590019226,0.07352941176470588,hi,6.549333333333333,ok,आज काना बहुत स्वाधिष्ट बनाया है अगर दाल बच्ची हो तो मुझे तोड़ी और दे दो
+real,B_hi_07.wav,B,hi,0.9744029641151428,0.0759493670886076,hi,7.018666666666666,ok,ट्रेन प्लाटफॉर्म पर 10 मिनट देर से पहुची इसलिए स्टेशन पर बहुत बीड जम हो गई थी
+real,B_hi_08.wav,B,hi,0.9827136993408203,0.06756756756756757,hi,6.144,ok,नुकड़ वाली इस दुकान पर अमेशा ताजा फल मिलते हैं और दाम भी जादा नहीं होता
+real,B_hi_09.wav,B,hi,0.9888721704483032,0.16417910447761194,hi,7.04,mispronunciation,पढ़ाई कतम करने के बाद हम सब चार्ट पर ठहलने गए और देर तक बात करते रहें।
+real,B_hi_10.wav,B,hi,0.9672098755836487,0.07792207792207792,hi,7.253333333333333,ok,जरा दर्वासा और किड़कियां बंद कर दो बहुत तेज आवा चल रही है और बहुत दूल उड़ रही है
+real,C_hi_01.wav,C,hi,0.9379285573959351,0.025,hi,9.258666666666667,ok,मुझे सुबह जल्दी उठना बिल्कुल पसंद नहीं है लेकिन कॉलेज के वज़ा से रोज उठना पड़ता है।
+real,C_hi_02.wav,C,hi,0.9727221131324768,0.07246376811594203,hi,6.784,ok,"उसने स्टेशन के पासवाली दुकान से एक नई किताब, दो पिन और एक डाइरी करी दी।"
+real,C_hi_03.wav,C,hi,0.9530342221260071,0.041666666666666664,hi,9.621333333333334,ok,आज आफिस में बहुत काम था इसलिए गर पहुंचने में रोज से दो घंटे ज्यादा लग गए।
+real,C_hi_04.wav,C,hi,0.9721545577049255,0.043478260869565216,hi,8.938666666666666,ok,गर्मी में दूप से आकर तुरंत बहुत तंडा पानी पीने से गला कराब हो सकता है।
+real,C_hi_05.wav,C,hi,0.9774669408798218,0.09090909090909091,hi,7.808,ok,इस रविवार हम सब नानी के गर काने काने जाएंगे और शाम तक वही रुकेंगे।
+real,C_hi_06.wav,C,hi,0.9757267236709595,0.05555555555555555,hi,8.448,ok,सडक पर इतना जादा ट्राफिक था कि हमारी बस आधे गंटे तक एक ही जगह रुकी रही।
+real,C_hi_07.wav,C,hi,0.9508747458457947,0.12,hi,9.386666666666667,ok,माने आज नास्ते में आलू के पराटे बनाये और साथ में गर का बना आम का अच्छार दिया।
+real,C_hi_08.wav,C,hi,0.9600551724433899,0.0945945945945946,hi,9.258666666666667,ok,"बजार से लाये फल हमेशा अच्छे से दो कर काने चाहिए, नहीं तो पेट कराब हो सकता है।"
+real,C_hi_09.wav,C,hi,0.9547864198684692,0.12345679012345678,hi,9.536,ok,यात्रा के दोरन कृपया अपना सामन ध्यान से रखे और टिकेट सांज होने तक संबाल कर रखे।
+real,C_hi_10.wav,C,hi,0.9851733446121216,0.1044776119402985,hi,7.68,ok,पेट से एक सुका पत्ता गिरा तो नीचे बैटी बिल्ली डर कर दिवार पर कुद गए।
+real,C_ta_01.wav,C,ta,0.9684399366378784,0.009433962264150943,ta,8.256,ok,அளுவலகத்திலிருந்து வீட்டுக்கு திரும்பும் வழியில் பால் வாங்க மறந்து விட்டேன் அதனால் மீண்டும் கடைக்கு போனேன்
+real,C_ta_02.wav,C,ta,0.9748010635375977,0.03125,ta,7.722666666666667,ok,இந்த மாம்பழம் மிகவும் இனிப்பாகும் சாரு நிறைந்ததாகும் இருக்கிறது. இதை எந்த கடையில் வாங்கினீர்கள்?
+real,C_ta_03.wav,C,ta,0.9747691750526428,0.08256880733944955,ta,8.938666666666666,ok,காலையில் சாலையில் பயங்கரமான போக்கு வருத்தின் எரிசல் இருந்ததால் நான் அளுவலகத்துக்கு அறை மணி நேரம் தாமதமாக வந்தேன்.
+real,C_ta_04.wav,C,ta,0.9763298034667969,0.011627906976744186,ta,6.592,ok,மருத்தவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்.
+real,C_ta_05.wav,C,ta,0.9708050489425659,0.03260869565217391,ta,7.466666666666667,ok,இரவு முழுவதும் வலத்த மழை பெய்ததால் இன்று காலையிலும் மெங்கள் தெருவில் தண்ணீர் தேங்கி நிற்கிறது.
+real,C_ta_06.wav,C,ta,0.9790821671485901,0.011904761904761904,ta,6.762666666666667,ok,அம்மா இன்று காலை சூடான இட்லியும் தேங்காய் சட்டியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+real,C_ta_07.wav,C,ta,0.9747633337974548,0.01098901098901099,ta,7.402666666666667,ok,பக்கத்து வீட்டு நாய் யாராவது வாசல் மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குறைக்கும்.
+real,C_ta_08.wav,C,ta,0.9777993559837341,0.009900990099009901,ta,7.8933333333333335,ok,"நூலகம் இன்று மிகவும் அமைதியாக இருந்தது, ஆனால் ஏசி குளிர் அதிகமாக இருந்ததால் சிக்கிரம் கிளம்பி விட்டேன்."
+real,C_ta_09.wav,C,ta,0.9678153991699219,0.010638297872340425,ta,7.722666666666667,ok,அவன் கடைசி பேருந்தை இரண்டு நிமிடத்தில் தவற விட்டதால் அல்வலகம் வரை நடந்து செல்ல வேண்டியிருந்தது.
+real,C_ta_10.wav,C,ta,0.9736588597297668,0.021052631578947368,ta,7.232,ok,இன்ற அளுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.
+baseline,A_en_01.wav,A,en,0.9812597632408142,0.0,en,7.52,ok,I forgot my umbrella at home this morning. So I was completely wet by the time I reached college.
+baseline,A_en_02.wav,A,en,0.9809780716896057,0.0,en,6.8,ok,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+baseline,A_en_03.wav,A,en,0.9764061570167542,0.0,en,5.52,ok,Please remember to switch off the fan and the lights before you leave the room for the day.
+baseline,A_en_04.wav,A,en,0.9611421227455139,0.0,en,5.68,ok,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+baseline,A_en_05.wav,A,en,0.9799994826316833,0.0,en,7.84,ok,The morning train was late by almost an hour because of the heavy fog. So many passengers missed work.
+baseline,A_en_06.wav,A,en,0.9764147400856018,0.0,en,7.2,ok,My phone battery drains very quickly whenever I use the camera. So I always carry a charger with me.
+baseline,A_en_07.wav,A,en,0.9771133661270142,0.0,en,6.64,ok,"Could you please pass me the salt and if there is some rice left, I would like a little more."
+baseline,A_en_08.wav,A,en,0.9813559651374817,0.0,en,7.28,ok,The children were playing cricket in the park for hours and only came home when it got completely dark.
+baseline,A_en_09.wav,A,en,0.9714288711547852,0.0,en,7.04,ok,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+baseline,A_en_10.wav,A,en,0.9729030132293701,0.0,en,6.32,ok,"The grocery shop near the bus stop closes early on Sundays, so let us go there before noon."
+baseline,A_ta_01.wav,A,ta,0.990273118019104,0.009433962264150943,ta,9.52,ok,இன்று காலை திடீரென்று வலத்த மழை பெய்ததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+baseline,A_ta_02.wav,A,ta,0.98671555519104,0.03125,ta,7.6,ok,"இன்று சந்தையில் தக்காளி, வெங்காயம் போன்ற காய்கிரிகளின் விளை வழக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+baseline,A_ta_03.wav,A,ta,0.9632238149642944,0.019417475728155338,ta,6.72,ok,"குழந்தைகள் மாலை முழுவதும் பூங்காவில் விளையாடி வெட்டு, இருட்டிய பிறகுதான் வீட்டுக்கு திரும்பி வந்தார்கள்."
+baseline,A_ta_04.wav,A,ta,0.9795584082603455,0.030612244897959183,ta,7.92,ok,அரையை விட்டு வெளியே போகும்போது தயவு செய்து மின் விசிரியையும் விளக்குகளையும் அனைத்து விட்டு போங்கள்.
+baseline,A_ta_05.wav,A,ta,0.9832674264907837,0.0,ta,6.64,ok,நேற்று இரவு நாங்கள் எல்லோரும் சேர்ந்து ஒரு புதிய படம் பார்த்து விட்டு வெளியே சாப்பிடப் போனோம்.
+baseline,A_ta_06.wav,A,ta,0.9883483052253723,0.06766917293233082,ta,9.52,ok,நான் காமிராவை பயன்படுத்தும்போதல்லாம் என் கைபேசியின் பாட்டிரி மிக விரைவாக தீர்ந்து விடிகிறது. அதனால் சார்ஜரை எப்போதும் எடுத்துச் செல்வேன்.
+baseline,A_ta_07.wav,A,ta,0.9824954271316528,0.0,ta,6.48,ok,மதிய சாப்பாட்டுக்கு பிறகு ஒரு கப் சூடான காபி குடித்தால் தான் எனக்கு தூக்கம் வராமல் இருக்கும்.
+baseline,A_ta_08.wav,A,ta,0.9765090942382812,0.011627906976744186,ta,6.64,ok,இன்று பண்டிகே என்பதால் பேருந்து நிலையத்தில் வழக்கத்தை விட மிக அதிகமான கூட்டம் இருந்தது.
+baseline,A_ta_09.wav,A,ta,0.9877815842628479,0.0,ta,6.24,ok,தினமும் ஒரு வாழைப்பழம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லது என்று என் பாட்டி எப்போதும் சொல்வார்.
+baseline,A_ta_10.wav,A,ta,0.9798034429550171,0.05263157894736842,ta,7.52,ok,நாயிற்று கிழம்ம அந்த கடை மதியமே மூடிவிடும். அதனால் நாம் காலையிலேயே போய் பொருட்களை வாங்கி விடலாம்.
+baseline,B_en_01.wav,B,en,0.9776676893234253,0.030303030303030304,en,5.68,ok,The traffic on the road was terrible during the evening rush and it took me 2 hours to reach home.
+baseline,B_en_02.wav,B,en,0.9445728063583374,0.0,en,5.12,ok,She bought a new pair of shoes and a matching bag for her cousin's wedding next month.
+baseline,B_en_03.wav,B,en,0.9563599824905396,0.0,en,6.8,ok,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+baseline,B_en_04.wav,B,en,0.9758234024047852,0.053763440860215055,en,6.4,ok,"The doctor told me to drink more water, eat on time and sleep at least 7 hours every night."
+baseline,B_en_05.wav,B,en,0.9733635187149048,0.010416666666666666,en,6.48,ok,Our neighbor's dog starts barking loudly whenever someone rings the doorbell even late at night.
+baseline,B_en_06.wav,B,en,0.966766893863678,0.0,en,3.76,ok,"I am cooking dinner right now, so I will call you back in about half an hour."
+baseline,B_en_07.wav,B,en,0.9718694686889648,0.0,en,6.32,ok,The library was nice and quiet today but the air conditioner was so cold that I had to leave early.
+baseline,B_en_08.wav,B,en,0.9549415111541748,0.0,en,5.68,ok,He missed the last bus by just two minutes and had to walk all the way to the office.
+baseline,B_en_09.wav,B,en,0.9397550821304321,0.0,en,4.48,ok,"The mango is really sweet and juicy, so please tell me which shop you bought it from."
+baseline,B_en_10.wav,B,en,0.9509108066558838,0.0,en,5.2,ok,It rained heavily the whole night and many streets in our area are still flooded this morning.
+baseline,B_hi_01.wav,B,hi,0.977185845375061,0.015151515151515152,hi,6.08,ok,आज सुबह बहुत ठंड थी इसलिए मैंने कमबल से निकलते ही एक कप गरम चाय पी
+baseline,B_hi_02.wav,B,hi,0.9744136333465576,0.0273972602739726,hi,6.16,ok,"आज शाम को बाजार जाओ तो थोड़ी हरी सबजी, दो किलो आलू और एक दरजन केले ले आना।"
+baseline,B_hi_03.wav,B,hi,0.9785605072975159,0.056338028169014086,hi,4.88,ok,बच्चे शाम को पार्क में फुटबॉल खेल रहते और अंधेरा होने तक घर नहीं लोटे।
+baseline,B_hi_04.wav,B,hi,0.9690549373626709,0.0379746835443038,hi,5.76,ok,"मेरा फोन राजबर चार्ज पर लगा रखा है, फिर भी बैटरी पूरी नहीं हुई, शायद तार खराब है."
+baseline,B_hi_05.wav,B,hi,0.9712756872177124,0.06944444444444445,hi,5.6,ok,कल रात तेज बारिश और आंधी की वज़े से हमारे पूरे महले की बिजली चली गई थी।
+baseline,B_hi_06.wav,B,hi,0.9709629416465759,0.014705882352941176,hi,4.8,ok,आज खाना बहुत स्वादिष्ट बनाया है अगर दाल बची हो तो मुझे थुड़ी और दे दो
+baseline,B_hi_07.wav,B,hi,0.9772599935531616,0.0759493670886076,hi,6.72,ok,ट्रेन प्लैटफॉर्म पर 10 मिनित देर से पहुंची इसलिए स्टेशन पर बहुत भीड जमा हो गई थी
+baseline,B_hi_08.wav,B,hi,0.9733149409294128,0.05405405405405406,hi,6.08,ok,नुकड़ वाली इस दुकान पर हमेशा ताजा फल मिलते हैं और दाम भी जादा नहीं होता
+baseline,B_hi_09.wav,B,hi,0.9696208238601685,0.014925373134328358,hi,5.12,ok,पढ़ाई खत्म करने के बाद हम सब छट पर टहलने गए और देर तक बातें करते रहे।
+baseline,B_hi_10.wav,B,hi,0.9824373722076416,0.012987012987012988,hi,6.16,ok,जरा दरवाजा और खिड़कियां बंद कर दो बहुत तेज हवा चल रही है और बहुत धूल उड़ रही है
+baseline,C_hi_01.wav,C,hi,0.9888533353805542,0.025,hi,5.92,ok,मुझे सुबह जल्दी उठना बिलकुल पसंद नहीं है लेकिन कॉलेज की वज़े से रोज उठना पड़ता है
+baseline,C_hi_02.wav,C,hi,0.9864771962165833,0.028985507246376812,hi,6.08,ok,"उसने स्टेशन के पास वाली दुकान से एक नई किताब, दो पैन और एक डाइरी खरीदी।"
+baseline,C_hi_03.wav,C,hi,0.9705960750579834,0.06944444444444445,hi,5.92,ok,आज ओफिस में बहुत काम था इसलिए घर पहुचने में रोज से दो गंटे जादा लग गए
+baseline,C_hi_04.wav,C,hi,0.9857857823371887,0.028985507246376812,hi,5.04,ok,गर्मी में धूप से आकर तुरंद बहुत थंडा पानी पीने से गला खराब हो सकता है
+baseline,C_hi_05.wav,C,hi,0.9665546417236328,0.015151515151515152,hi,5.92,ok,इस रविवार हम सब नानी के घर खाना खाने जाएंगे और शाम तक वहीं रुकेंगे
+baseline,C_hi_06.wav,C,hi,0.9850167632102966,0.06944444444444445,hi,5.36,ok,सड़क पे इतना जादा ट्रैफिक था कि हमारी बस आदे घंटे तक एक ही जगा रुकी रही
+baseline,C_hi_07.wav,C,hi,0.9775400757789612,0.02666666666666667,hi,7.2,ok,मा ने आज नास्ते में आलू के पराठे बनाए और साथ में घर का बना आम का अचार दिया।
+baseline,C_hi_08.wav,C,hi,0.9750418663024902,0.02702702702702703,hi,5.52,ok,बाजार से लाए फल हमेशा अच्छे से दो कर खाने चाहिए नहीं तो पेट खराब हो सकता है
+baseline,C_hi_09.wav,C,hi,0.9689563512802124,0.04938271604938271,hi,5.76,ok,यात्रा के दोरान कृपया अपना सामान ध्यान से रखें और टिकेट जांच होने तक समभाल कर रखें
+baseline,C_hi_10.wav,C,hi,0.9809823036193848,0.04477611940298507,hi,5.76,ok,पेट से एक सुखा पत्ता गिरा तो नीचे बैठी बिल्ली डर कर दिवार पर कूद गई
+baseline,C_ta_01.wav,C,ta,0.9647096991539001,0.009433962264150943,ta,6.96,ok,அலுவலகத்திலிருந்து வீட்டுக்கு திரும்பும் வழியில் பால் வங்க மறந்து விட்டேன். அதனால் மீண்டும் கடைக்கு போனேன்.
+baseline,C_ta_02.wav,C,ta,0.9678575992584229,0.010416666666666666,ta,6.72,ok,இந்த மாம்பழம் மிகவும் இனிப்பாகவும் சாரு நிறைந்ததாகவும் இருக்கிறது. இதை எந்த கடையில் வாங்கினீர்கள்?
+baseline,C_ta_03.wav,C,ta,0.9831869006156921,0.01834862385321101,ta,7.84,ok,காலையில் சாலையில் பயங்கரமான போக்குவரத்து நெரிசல் இருந்ததால் நான் அளுவலகத்துக்கு அறை மணி நேரம் தாமதமாக வந்தேன்.
+baseline,C_ta_04.wav,C,ta,0.953909158706665,0.011627906976744186,ta,4.88,ok,மருத்தவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்.
+baseline,C_ta_05.wav,C,ta,0.9675040245056152,0.05434782608695652,ta,6.88,ok,இரவு முழுவதும் பலத்த மழை பேததால் இன்று காலையிலும் எங்கள் தெருவில் தன்னீர் தேங்கி நிற்கிறது.
+baseline,C_ta_06.wav,C,ta,0.9803187251091003,0.03571428571428571,ta,5.28,ok,அம்மா இன்று காலை சூடான இட்லியும் தேங்கா சட்டியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+baseline,C_ta_07.wav,C,ta,0.9620833396911621,0.01098901098901099,ta,6.0,ok,பக்கத்து வீட்டு நாய் யாராவது வாசல் மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குறைக்கும்.
+baseline,C_ta_08.wav,C,ta,0.9725754261016846,0.009900990099009901,ta,7.28,ok,நோலகம் இன்று மிகவும் அமைதியாக இருந்தது ஆனால் ஏசி குளிர் அதிகமாக இருந்ததால் சீக்கிரம் கிளம்பி விட்டேன்
+baseline,C_ta_09.wav,C,ta,0.9677927494049072,0.02127659574468085,ta,7.12,ok,அவன் கடைசி பேருந்தை இரண்டு நிமிடத்தில் தவற விட்டதால் அலுவலகம் வரை நடந்து செல்ல வேண்டி இருந்தது.
+baseline,C_ta_10.wav,C,ta,0.985025942325592,0.010526315789473684,ta,6.4,ok,இன்று அளுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.
+icl,A_en_01.wav,A,en,0.9586254954338074,0.0,en,5.6,ok,I forgot my umbrella at home this morning so I was completely wet by the time I reached college.
+icl,A_en_02.wav,A,en,0.942190408706665,0.0,en,8.16,ok,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+icl,A_en_03.wav,A,en,0.9569180607795715,0.0,en,4.64,ok,Please remember to switch off the fan and the lights before you leave the room for the day.
+icl,A_en_04.wav,A,en,0.9569851160049438,0.0,en,6.24,ok,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+icl,A_en_05.wav,A,en,0.9419832229614258,0.0,en,6.88,ok,The morning train was late by almost an hour because of the heavy fog. So many passengers missed work.
+icl,A_en_06.wav,A,en,0.9480955004692078,0.0,en,5.6,ok,"My phone battery drains very quickly whenever I use the camera, so I always carry a charger with me."
+icl,A_en_07.wav,A,en,0.9555277824401855,0.0,en,5.12,ok,"Could you please pass me the salt? And if there is some rice left, I would like a little more."
+icl,A_en_08.wav,A,en,0.9700425267219543,0.0,en,6.72,ok,The children were playing cricket in the park for hours and only came home when it got completely dark.
+icl,A_en_09.wav,A,en,0.9470940828323364,0.0,en,6.24,ok,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+icl,A_en_10.wav,A,en,0.9459084272384644,0.0,en,5.84,ok,"The grocery shop near the bus stop closes early on Sundays, so let us go there before noon."
+icl,A_ta_01.wav,A,ta,0.9738114476203918,0.0,ta,8.0,ok,இன்று காலை திடீரென்று பலத்த மழை பெய்ததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+icl,A_ta_02.wav,A,ta,0.9620595574378967,0.020833333333333332,ta,7.68,ok,"இன்று சந்தையில் தக்காளி, வெங்காயம் போன்ற காய்கரிகளின் விளை வழக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+icl,A_ta_03.wav,A,ta,0.9575119018554688,0.009708737864077669,ta,6.64,ok,குழந்தைகள் மாலை முழுவதும் பூங்காவில் விளையாடி விட்டு இருட்டிய பிறகுதான் வீட்டுக்கு திரும்பி வந்தார்கள்.
+icl,A_ta_04.wav,A,ta,0.9705264568328857,0.030612244897959183,ta,6.88,ok,"அரையை விட்டு வெளியே போகும்போது, தயவு செய்து மின் விசிரியையும் விளக்குகளையும் அனைத்து விட்டு போங்கள்."
+icl,A_ta_05.wav,A,ta,0.9636502265930176,0.0,ta,6.8,ok,நேற்று இரவு நாங்கள் எல்லோரும் சேர்ந்து ஒரு புதிய படம் பார்த்து விட்டு வெளியே சாப்பிடப் போனோம்.
+icl,A_ta_06.wav,A,ta,0.9669460654258728,0.045112781954887216,ta,9.6,ok,நான் கேமராவை பயன்படுத்தும் போது எல்லாம் என் கைபேசியின் பேட்டரி மிக விரைவாக தீர்ந்து விடிகிறது. அதனால் சார்ஜரை எப்போதும் எடுத்துச் செல்வேன்.
+icl,A_ta_07.wav,A,ta,0.9878978729248047,0.0,ta,6.48,ok,மதிய சாப்பாட்டுக்கு பிறகு ஒரு கப் சூடான காபி குடித்தால் தான் எனக்கு தூக்கம் வராமல் இருக்கும்.
+icl,A_ta_08.wav,A,ta,0.966265082359314,0.0,ta,6.72,ok,இன்று பண்டிகை என்பதால் பேருந்து நிலையத்தில் வழக்கத்தை விட மிக அதிகமான கூட்டம் இருந்தது.
+icl,A_ta_09.wav,A,ta,0.9745762944221497,0.0,ta,6.8,ok,தினமும் ஒரு வாழைப்பழம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லது என்று என் பாட்டி எப்போதும் சொல்வார்.
+icl,A_ta_10.wav,A,ta,0.9580312967300415,0.042105263157894736,ta,7.2,ok,நாயிற்று கிழமை அந்த கடை மதியமே மூறிவிடும். அதனால் நாம் காலையிலேயே போய் பொருட்களை வாங்கி விடலாம்.
+icl,B_en_01.wav,B,en,0.9792037010192871,0.0,en,7.04,ok,The traffic on the road was terrible during the evening rush and it took me two hours to reach home.
+icl,B_en_02.wav,B,en,0.9710854887962341,0.0,en,4.72,ok,She bought a new pair of shoes and a matching bag for her cousin's wedding next month.
+icl,B_en_03.wav,B,en,0.9419414401054382,0.0,en,7.04,ok,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+icl,B_en_04.wav,B,en,0.9719847440719604,0.053763440860215055,en,5.92,ok,"The doctor told me to drink more water, eat on time and sleep at least 7 hours every night."
+icl,B_en_05.wav,B,en,0.9503723382949829,0.0,en,6.08,ok,Our neighbour's dog starts barking loudly whenever someone rings the doorbell even late at night.
+icl,B_en_06.wav,B,en,0.9686340093612671,0.013333333333333334,en,4.16,ok,"I'm cooking dinner right now, so I will call you back in about half an hour."
+icl,B_en_07.wav,B,en,0.9520483016967773,0.0,en,6.48,ok,The library was nice and quiet today but the air conditioner was so cold that I had to leave early.
+icl,B_en_08.wav,B,en,0.9503242373466492,0.0,en,6.16,ok,He missed the last bus by just two minutes and had to walk all the way to the office.
+icl,B_en_09.wav,B,en,0.9473947882652283,0.0,en,5.04,ok,"The mango is really sweet and juicy, so please tell me which shop you bought it from."
+icl,B_en_10.wav,B,en,0.9517863392829895,0.0,en,5.52,ok,It rained heavily the whole night and many streets in our area are still flooded this morning.
+icl,B_hi_01.wav,B,hi,0.971312403678894,0.0,hi,5.12,ok,आज सुबह बहुत ठंड थी इसलिए मैंने कंबल से निकलते ही एक कप गरम चाय पी।
+icl,B_hi_02.wav,B,hi,0.9313498735427856,0.0273972602739726,hi,6.48,ok,"आज शाम को बाजार जाओ तो थोड़ी हरी सबजी, दो किलो आलू और एक दरजन केले ले आना."
+icl,B_hi_03.wav,B,hi,0.9702712297439575,0.014084507042253521,hi,5.28,ok,बच्चे शाम को पार्क में फुटबॉल खेल रहे थे और अंधेरा होने तक घर नहीं लोटे।
+icl,B_hi_04.wav,B,hi,0.9425111413002014,0.0,hi,5.92,ok,मेरा फोन रात भर चार्ज पर लगा रखा है फिर भी बैटरी पूरी नहीं हुई शायद तार खराब है
+icl,B_hi_05.wav,B,hi,0.9411101341247559,0.05555555555555555,hi,5.84,ok,कल रात तेज बारिश और आंधी की वज़े से हमारे पूरे मोहले की बिजली चली गई थी।
+icl,B_hi_06.wav,B,hi,0.9773377180099487,0.0,hi,4.72,ok,आज खाना बहुत स्वादिष्ट बनाया है अगर दाल बची हो तो मुझे थोड़ी और दे दो
+icl,B_hi_07.wav,B,hi,0.9572360515594482,0.0379746835443038,hi,5.76,ok,"ट्रेन प्लाटफॉर्म पर 10 मिनट देर से पहुँची, इसलिए स्टेशन पर बहुत भीड जमा हो गई थी।"
+icl,B_hi_08.wav,B,hi,0.9702494144439697,0.0,hi,5.12,ok,नुक्कड वाली इस दुकान पर हमेशा ताजा फल मिलते हैं और दाम भी ज्यादा नहीं होता
+icl,B_hi_09.wav,B,hi,0.9798862934112549,0.05970149253731343,hi,5.52,ok,पढ़ाई खत्म करने के बाद हम सब छट पर तहलने गए और देर तक बाते करते रहें।
+icl,B_hi_10.wav,B,hi,0.9637045860290527,0.012987012987012988,hi,6.0,ok,जरा दरवाजा और खिड़कियां बंद कर दो बहुत तेज हवा चल रही है और बहुत धूल उड़ रही है
+icl,C_hi_01.wav,C,hi,0.9824376106262207,0.025,hi,5.84,ok,"मुझे सुबह जल्दी उठना बिलकुल पसंद नहीं है, लेकिन कॉलेज की वज़े से रोज उठना पड़ता है।"
+icl,C_hi_02.wav,C,hi,0.97597736120224,0.028985507246376812,hi,5.12,ok,"उसने स्टेशन के पास वाली दुकान से एक नई किताब, दो पिन और एक डाइरी खरीदी।"
+icl,C_hi_03.wav,C,hi,0.9695286750793457,0.05555555555555555,hi,5.84,ok,आज आफिस में बहुत काम था इसलिए घर पहुचने में रोज से दो घंटे जादा लग गए।
+icl,C_hi_04.wav,C,hi,0.9634717702865601,0.028985507246376812,hi,4.56,ok,गर्मी में धूप से आकर तुरंद बहुत थंडा पानी पीने से गला खराब हो सकता है
+icl,C_hi_05.wav,C,hi,0.9705036878585815,0.015151515151515152,hi,4.88,ok,इस रविवार हम सब नानी के घर खाना खाने जाएंगे और शाम तक वहीं रुकेंगे
+icl,C_hi_06.wav,C,hi,0.9854483008384705,0.06944444444444445,hi,6.08,ok,सड़क पर इतना जादा ट्राफिक था कि हमारी बस आदे घंटे तक एक ही जगा रुकी रही
+icl,C_hi_07.wav,C,hi,0.9672460556030273,0.04,hi,6.32,ok,मा ने आज नाश्ते में आलू के पराठे बनाये और साथ में घर का बना आम का अचार दिया।
+icl,C_hi_08.wav,C,hi,0.970266580581665,0.0,hi,5.12,ok,बाजार से लाए फल हमेशा अच्छे से धोकर खाने चाहिए नहीं तो पेट खराब हो सकता है
+icl,C_hi_09.wav,C,hi,0.9259769916534424,0.024691358024691357,hi,5.52,ok,यात्रा के दोरान कृपया अपना सामान ध्यान से रखें और टिकेट जाँच होने तक संभाल कर रखें
+icl,C_hi_10.wav,C,hi,0.9595059752464294,0.029850746268656716,hi,4.8,ok,पेट से एक सूखा पत्ता गिरा तो नीचे बैठी बिल्ली डर कर दिवार पर कूद गई।
+icl,C_ta_01.wav,C,ta,0.9618457555770874,0.018867924528301886,ta,6.32,ok,அலுவலகத்திலிருந்து வீட்டுக்குத் திரும்பும் வழியில் பால் வாங்க மறந்து விட்டேன். அதனால் மீண்டும் கடைக்கு போனேன்.
+icl,C_ta_02.wav,C,ta,0.9448059797286987,0.010416666666666666,ta,6.72,ok,இந்த மாம்பழம் மிகவும் இனிப்பாகவும் சாரு நிறைந்ததாகவும் இருக்கிறது. இதை எந்த கடையில் வாங்கினீர்கள்?
+icl,C_ta_03.wav,C,ta,0.9814775586128235,0.009174311926605505,ta,7.6,ok,காலையில் சாலையில் பயங்கரமான போக்குவரத்து நெரிசல் இருந்ததால் நான் அளுவலகத்துக்கு அரை மணி நேரம் தாமதமாக வந்தேன்.
+icl,C_ta_04.wav,C,ta,0.9719025492668152,0.0,ta,5.68,ok,மருத்துவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்
+icl,C_ta_05.wav,C,ta,0.9341329336166382,0.05434782608695652,ta,5.6,ok,இறவு முழுவதும் பலத்த மழை பேததால் இன்று காலையிலும் எங்கள் தெரிவில் தண்ணீர் தேங்கி நிற்கிறது.
+icl,C_ta_06.wav,C,ta,0.9734970927238464,0.011904761904761904,ta,5.76,ok,அம்மா இன்று காலை சூடான இட்லியும் தேங்காய் சட்டியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+icl,C_ta_07.wav,C,ta,0.982982873916626,0.01098901098901099,ta,5.52,ok,பக்கத்து வீட்டு நாய் யாராவது வாசல் மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குறைக்கும்.
+icl,C_ta_08.wav,C,ta,0.9778324961662292,0.0594059405940594,ta,7.12,ok,"நோலகம் இன்று மிகவும் அமைதியாக இருந்தது, ஆனால் A.C. குளிர் அதிகமாக இருந்ததால் சீக்ரம் கிளம்பி விட்டேன்."
+icl,C_ta_09.wav,C,ta,0.9782648086547852,0.0425531914893617,ta,6.48,ok,அவன் கடைசி பேருந்தே இரண்டு நிமிடத்தில் தவற விட்டதால் அளுவலகம் வரை நடந்து செல்ல வேண்டிய இருந்தது.
+icl,C_ta_10.wav,C,ta,0.9681767225265503,0.010526315789473684,ta,6.48,ok,இன்ற அலுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.
+spk,A_en_01.wav,A,en,0.9555572867393494,0.0,en,6.8,ok,I forgot my umbrella at home this morning so I was completely wet by the time I reached college.
+spk,A_en_02.wav,A,en,0.9647955894470215,0.0,en,8.0,ok,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+spk,A_en_03.wav,A,en,0.9676094055175781,0.0,en,5.76,ok,Please remember to switch off the fan and the lights before you leave the room for the day.
+spk,A_en_04.wav,A,en,0.9601482152938843,0.0,en,9.04,ok,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+spk,A_en_05.wav,A,en,0.9529885053634644,0.0,en,6.72,ok,"The morning train was late by almost an hour. Because of the heavy fog, so many passengers missed work."
+spk,A_en_06.wav,A,en,0.9779716730117798,0.0,en,7.12,ok,My phone battery drains very quickly whenever I use the camera. So I always carry a charger with me.
+spk,A_en_07.wav,A,en,0.9717768430709839,0.0,en,5.44,ok,"Could you please pass me the salt and if there is some rice left, I would like a little more."
+spk,A_en_08.wav,A,en,0.9531252384185791,0.0,en,7.28,ok,The children were playing cricket in the park for hours and only came home when it got completely dark.
+spk,A_en_09.wav,A,en,0.9733248353004456,0.0,sa,8.4,wrong_language,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+spk,A_en_10.wav,A,en,0.9579243659973145,0.0,en,5.68,ok,The grocery shop near the bus stop closes early on Sundays. So let us go there before noon.
+spk,A_ta_01.wav,A,ta,0.9728291034698486,0.0,ta,8.32,ok,இன்று காலை திடீரென்று பலத்த மழை பெய்ததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+spk,A_ta_02.wav,A,ta,0.9868086576461792,0.03125,ta,7.28,ok,"இன்று சந்தையில் தக்காளி, வெங்காயம் போன்ற காய்கரிகளின் விளை வளக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+spk,A_ta_03.wav,A,ta,0.9665989279747009,0.02912621359223301,ta,6.88,ok,குழந்தைகள் மாலை முடுவதும் பூங்காவில் விளையாடி விட்டி இருட்டிய பிறகுதான் வீட்டுக்கு திரும்பி வந்தார்கள்.
+spk,A_ta_04.wav,A,ta,0.9755024313926697,0.030612244897959183,ta,7.04,ok,அறையை விட்டு வெளியே போகும்போது தயவு செய்து மின் விசரியையும் விளக்குகளையும் அனைத்து விட்டு போங்கள்.
+spk,A_ta_05.wav,A,ta,0.9449522495269775,0.010752688172043012,ta,5.12,ok,நேற்று இரவு நாங்கள் எல்லோரும் சேர்ந்து ஒரு புதிய படம் பார்த்துவிட்டு வெளியே சாப்பிடப் போனோம்.
+spk,A_ta_06.wav,A,ta,0.9763922095298767,0.11278195488721804,ta,9.76,ok,நான் கேமராவைப் பயன்படுத்தும்போது எல்லாம் என் கைபேசியின் பேர்ட்ரி மிகவும் விரைவாக தீர்ந்து விடிகிறது. அதனால் சார்ஜரை எப்போதும் எடுத்துச் செல்வேன்.
+spk,A_ta_07.wav,A,ta,0.9692724347114563,0.021739130434782608,ta,7.36,ok,மதிய சாப்பாட்டுக்குப் பிறகு ஒரு கப் சூடான காபி குடித்தால் தான் எனக்கு தூக்கம் வராமல் இருக்கும்.
+spk,A_ta_08.wav,A,ta,0.9695899486541748,0.011627906976744186,ta,6.64,ok,இன்று பண்டிகை என்பதால் பேருந்து நிலையத்தில் வழக்கத்தை விட மிக அதிகமான கோட்டம் இருந்தது.
+spk,A_ta_09.wav,A,ta,0.9772498607635498,0.0,ta,7.36,ok,தினமும் ஒரு வாழைப்பழம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லது என்று என் பாட்டி எப்போதும் சொல்வார்.
+spk,A_ta_10.wav,A,ta,0.9774413704872131,0.05263157894736842,ta,7.28,ok,நியாயித்துக்கிழமை அந்த கடை மதியமே மூடிவிடும் அதனால் நாம் காலையிலேயே போய் பொருட்களை வாங்கி விடலாம்
+spk,B_en_01.wav,B,en,0.9613164663314819,0.0,en,6.24,ok,The traffic on the road was terrible during the evening rush and it took me two hours to reach home.
+spk,B_en_02.wav,B,en,0.9817720055580139,0.0,en,4.96,ok,She bought a new pair of shoes and a matching bag for her cousin's wedding next month.
+spk,B_en_03.wav,B,en,0.9630962014198303,0.0,en,6.72,ok,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+spk,B_en_04.wav,B,en,0.9547883868217468,0.053763440860215055,en,6.72,ok,"The doctor told me to drink more water, eat on time and sleep at least 7 hours every night."
+spk,B_en_05.wav,B,en,0.9553255438804626,0.0,en,5.6,ok,"Our neighbour's dog starts barking loudly whenever someone rings the doorbell, even late at night."
+spk,B_en_06.wav,B,en,0.9793782830238342,0.0,en,3.84,ok,I am cooking dinner right now so I will call you back in about half an hour.
+spk,B_en_07.wav,B,en,0.9732204079627991,0.0,en,7.84,ok,The library was nice and quiet today but the air conditioner was so cold that I had to leave early.
+spk,B_en_08.wav,B,en,0.948593020439148,0.0,en,5.28,ok,He missed the last bus by just two minutes and had to walk all the way to the office.
+spk,B_en_09.wav,B,en,0.9514548778533936,0.0,en,4.8,ok,The mango is really sweet and juicy. So please tell me which shop you bought it from.
+spk,B_en_10.wav,B,en,0.960708498954773,0.0,en,5.36,ok,It rained heavily the whole night and many streets in our area are still flooded this morning.
+spk,B_hi_01.wav,B,hi,0.9587539434432983,0.015151515151515152,hi,5.52,ok,"आज सुबह बहुत ठंड थी, इसलिए मैंने कमबल से निकलते ही एक कप गरम चाय पी."
+spk,B_hi_02.wav,B,hi,0.9687710404396057,0.0273972602739726,hi,5.44,ok,"आज शाम को बाजार जाओ तो थोड़ी हरी सबजी, दो किलो आलू और एक दरजन केले ले आना।"
+spk,B_hi_03.wav,B,hi,0.9610254168510437,0.04225352112676056,hi,5.44,ok,वच्चे शाम को पार्क में फूटबॉल खेल रहे थे और अंधेरा होने तक घर नहीं लोटे।
+spk,B_hi_04.wav,B,hi,0.9714323282241821,0.05063291139240506,hi,5.76,ok,"मेरा फोन रात भर चार्ज पर लगा रखा है, पर भी बैटरी पूरी नहीं हुई, साइद तार खराब है."
+spk,B_hi_05.wav,B,hi,0.9552271366119385,0.06944444444444445,hi,5.28,ok,कल रात तेज बारिश और आंधी की वज़े से हमारे पूरे महले की बिजली चली गई थी।
+spk,B_hi_06.wav,B,hi,0.9707565307617188,0.0,hi,4.8,ok,आज खाना बहुत स्वादिष्ट बनाया है अगर दाल बची हो तो मुझे थोड़ी और दे दो
+spk,B_hi_07.wav,B,hi,0.9693344831466675,0.0379746835443038,hi,6.0,ok,ट्रेन प्लैटफॉर्म पर 10 मिनट देर से पहुँची इसलिए स्टेशन पर बहुत भीड जमा हो गई थी
+spk,B_hi_08.wav,B,hi,0.9700785875320435,0.02702702702702703,hi,5.36,ok,नुक्कड वाली इस दुकान पर हमेशा ताजा फल मिलते हैं और दाम भी जादा नहीं होता
+spk,B_hi_09.wav,B,hi,0.9593770503997803,0.13432835820895522,hi,4.48,ok,पढ़ाई खतन करने के बाद हम सब छट पर टहने गए और देर तक बाते करते रहे हैं।
+spk,B_hi_10.wav,B,hi,0.9733402132987976,0.012987012987012988,hi,6.16,ok,जरा दरवाजा और खिड़कियां बंद कर दो बहुत तेज हवा चल रही है और बहुत धूल उड़ रही है
+spk,C_hi_01.wav,C,hi,0.9854419231414795,0.0125,hi,5.68,ok,मुझे सुबह जल्दी उठना बिलकुल पसंद नहीं है। लेकिन कॉलेज की वजह से रोज उठना पड़ता है।
+spk,C_hi_02.wav,C,hi,0.9843705892562866,0.0,hi,6.72,ok,"उसने स्टेशन के पास वाली दुकान से एक नई किताब, दो पेन और एक डायरी खरीदी।"
+spk,C_hi_03.wav,C,hi,0.9708529710769653,0.08333333333333333,hi,9.12,ok,आज जो ऑफिस में बहुत काम था इसलिए घर पहुँचने में रोज से दो गंटे जादा लग गए।
+spk,C_hi_04.wav,C,hi,0.9646060466766357,0.028985507246376812,hi,4.56,ok,गर्मी में धूप से आकर तुरंद बहुत थंडा पानी पीने से गला खराब हो सकता है
+spk,C_hi_05.wav,C,hi,0.966029942035675,0.015151515151515152,hi,5.2,ok,इस रविवार हम सब नानी के घर खाना खाने जाएंगे और शाम तक वहीं रुकेंगे।
+spk,C_hi_06.wav,C,hi,0.9729515910148621,0.08333333333333333,hi,7.12,ok,सड़क पर इतना जादा ट्राफिक था कि हमारी बस आदे घंटे तक एकी जगह रुकी रही।
+spk,C_hi_07.wav,C,hi,0.9464620351791382,0.05333333333333334,hi,7.84,ok,माने आज नाश्ते में आलू के पराठे बनाये और साथ में घर का बना आम का अचार दिया।
+spk,C_hi_08.wav,C,hi,0.974420428276062,0.04054054054054054,hi,7.12,ok,बाजार से लाए फल हमेशा अच्छे से धोकर खाने चीए नहीं तो पेट खराब हो सकता है
+spk,C_hi_09.wav,C,hi,0.950236439704895,0.012345679012345678,hi,6.48,ok,यात्रा के दोरान कृपया अपना सामान ध्यान से रखें और टिकट जाँच होने तक संभाल कर रखें।
+spk,C_hi_10.wav,C,hi,0.9723317623138428,0.029850746268656716,hi,5.52,ok,पेट से एक सूखा पत्ता गिरा तो नीचे बैठी बिल्ली डर कर दिवार पर कूद गई
+spk,C_ta_01.wav,C,ta,0.9707229733467102,0.0,ta,7.36,ok,அலுவலகத்திலிருந்து வீட்டுக்கு திரும்பும் வழியில் பால் வாங்க மறந்து விட்டேன் அதனால் மீண்டும் கடைக்கு போனேன்
+spk,C_ta_02.wav,C,ta,0.9789465069770813,0.052083333333333336,ta,7.2,ok,இந்த மாம்பளம் மிகவும் இனிப்பாகும் சார் நிறைந்ததாகும் இருக்கிறது. இதை எந்த கடையில் வாங்கினீர்கள்?
+spk,C_ta_03.wav,C,ta,0.9756906032562256,0.01834862385321101,ta,8.88,ok,காலையில் சாலையில் பயங்கரமான போக்குவரத்து நெரிசல் இருந்ததால் நான் அழுவலகத்துக்கு அறை மணி நேரம் தாமதமாக வந்தேன்.
+spk,C_ta_04.wav,C,ta,0.9752545356750488,0.0,ta,6.48,ok,மருத்துவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்.
+spk,C_ta_05.wav,C,ta,0.9779837131500244,0.0,ta,7.68,ok,இரவு முழுவதும் பலத்த மழை பெய்ததால் இன்று காலையிலும் எங்கள் தெருவில் தண்ணீர் தேங்கி நிற்கிறது.
+spk,C_ta_06.wav,C,ta,0.9754369258880615,0.05952380952380952,ta,6.0,ok,அம்மா இன்று காலை சூடான இட்லியும் தெங்கை சட்டியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+spk,C_ta_07.wav,C,ta,0.9852039217948914,0.01098901098901099,ta,6.96,ok,பக்கத்து வீட்டு நாய் யாராவது வாசல் மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குறைக்கும்.
+spk,C_ta_08.wav,C,ta,0.9802041053771973,0.0594059405940594,ta,7.52,ok,நூலகம் இன்று மிகவும் அமைதியாக இருந்தது. ஆனால் A.C. குலேர் அதிகமாக இருந்ததால் சீக்கரம் கிளம்பி விட்டேன்.
+spk,C_ta_09.wav,C,ta,0.9811229705810547,0.031914893617021274,ta,6.8,ok,அவன் கடைசி பேருந்த இரண்டு நிமிடத்தில் தவற விட்டதால் அலுவலகம் மறை நடந்து செல்ல வேண்டியிருந்தது.
+spk,C_ta_10.wav,C,ta,0.9874399900436401,0.010526315789473684,ta,6.96,ok,இன்று அளுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.
+pool_k0,A_en_01.wav,A,en,0.9766072034835815,0.0,en,8.32,ok,"I forgot my umbrella at home this morning, so I was completely wet by the time I reached college."
+pool_k0,A_en_02.wav,A,en,0.9747481346130371,0.0,en,7.68,ok,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+pool_k0,A_en_03.wav,A,en,0.9769957065582275,0.0,en,5.52,ok,Please remember to switch off the fan and the lights before you leave the room for the day.
+pool_k0,A_en_04.wav,A,en,0.9770795106887817,0.0,en,6.08,ok,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+pool_k0,A_en_05.wav,A,en,0.9766238927841187,0.0,en,7.68,ok,The morning train was late by almost an hour because of the heavy fog. So many passengers missed work.
+pool_k0,A_en_06.wav,A,en,0.9826861023902893,0.0,en,7.68,ok,My phone battery drains very quickly whenever I use the camera. So I always carry a charger with me.
+pool_k0,A_en_07.wav,A,en,0.9716725945472717,0.0,en,5.92,ok,"Could you please pass me the salt and if there is some rice left, I would like a little more."
+pool_k0,A_en_08.wav,A,en,0.9809989929199219,0.0,en,7.6,ok,The children were playing cricket in the park for hours and only came home when it got completely dark.
+pool_k0,A_en_09.wav,A,en,0.9626021981239319,0.0,en,6.0,ok,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+pool_k0,A_en_10.wav,A,en,0.9709927439689636,0.0,en,8.0,ok,The grocery shop near the bus stop closes early on Sundays. So let us go there before noon.
+pool_k0,A_ta_01.wav,A,ta,0.9698124527931213,0.02830188679245283,ta,8.64,ok,இன்று காலை திடீரென்று பலத்த மழை பேததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+pool_k0,A_ta_02.wav,A,ta,0.9758892059326172,0.03125,ta,9.12,ok,"இன்று சந்தையில் தக்காளி, வெங்காயம் போன்ற காய்கிரிகளின் விளை வழக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+pool_k0,A_ta_03.wav,A,ta,0.9673048853874207,0.009708737864077669,ta,7.28,ok,"குழந்தைகள் மாலை முழுவதும் பூங்காவில் விளையாடி விட்டி இருட்டிய பிறகு, தான் வீட்டுக்கு திரும்பி வந்தார்கள்."
+pool_k0,A_ta_04.wav,A,ta,0.9755694270133972,0.02040816326530612,ta,7.12,ok,"அரையை விட்டு வெளியே போகும்போது, தயவு செய்து மின் விசிரியையும், விளக்குகளையும் அணைத்து விட்டு போங்கள்."
+pool_k0,A_ta_05.wav,A,ta,0.9654400944709778,0.021505376344086023,ta,7.04,ok,நேற்று இரவு நாங்கள் எல்லோரும் சேருந்து ஒரு புதிய படம் பார்த்துவிட்டு வெளியே சாப்பிடப் போனோம்.
+pool_k0,A_ta_06.wav,A,ta,0.9811067581176758,0.045112781954887216,ta,10.8,ok,நான் கேமராவைப் பயன்படுத்தும் போது எல்லாம் என் கைபேசியின் பேட்டரி மிக விரைவாக தீர்ந்து விடிகிறது. அதனால் சார்ஜரை எப்போதும் எடுத்து செல்வேன்.
+pool_k0,A_ta_07.wav,A,ta,0.9695284366607666,0.010869565217391304,ta,6.8,ok,மதிய சாப்பாட்டுக்கு பிறகு ஒரு கப் சூடான காபி குடித்தால் தான் எனக்கு தூக்கம் வராமல இருக்கும்.
+pool_k0,A_ta_08.wav,A,ta,0.9574161767959595,0.0,ta,7.68,ok,இன்று பண்டிகை என்பதால் பேருந்து நிலையத்தில் வழக்கத்தை விட மிக அதிகமான கூட்டம் இருந்தது.
+pool_k0,A_ta_09.wav,A,ta,0.9781074523925781,0.0,ta,7.36,ok,தினமும் ஒரு வாழைப்பழம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லது என்று என் பாட்டி எப்போதும் சொல்வார்.
+pool_k0,A_ta_10.wav,A,ta,0.9651734232902527,0.07368421052631578,ta,7.92,ok,நியாயிற்றுக்கிழமை அந்தக் கடை மதியமே மோடிவிடும். அதனால் நாம் காலையிலேயே போய் பொருட்கடை வாங்கி விடலாம்.
+pool_k0,B_en_01.wav,B,en,0.9782917499542236,0.030303030303030304,en,5.76,ok,The traffic on the road was terrible during the evening rush and it took me 2 hours to reach home.
+pool_k0,B_en_02.wav,B,en,0.9621808528900146,0.0,en,4.96,ok,She bought a new pair of shoes and a matching bag for her cousin's wedding next month.
+pool_k0,B_en_03.wav,B,en,0.9693580865859985,0.0,en,5.68,ok,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+pool_k0,B_en_04.wav,B,en,0.9715378284454346,0.053763440860215055,en,6.32,ok,"The doctor told me to drink more water, eat on time and sleep at least 7 hours every night."
+pool_k0,B_en_05.wav,B,en,0.9743338227272034,0.0,en,5.84,ok,Our neighbour's dog starts barking loudly whenever someone rings the doorbell even late at night.
+pool_k0,B_en_06.wav,B,en,0.9532680511474609,0.0,en,4.32,ok,I am cooking dinner right now so I will call you back in about half an hour.
+pool_k0,B_en_07.wav,B,en,0.9702205061912537,0.0,en,6.48,ok,The library was nice and quiet today but the air conditioner was so cold that I had to leave early.
+pool_k0,B_en_08.wav,B,en,0.9770187139511108,0.03571428571428571,en,5.84,ok,He missed the last bus by just 2 minutes and had to walk all the way to the office.
+pool_k0,B_en_09.wav,B,en,0.9603179097175598,0.0,en,5.04,ok,"The mango is really sweet and juicy, so please tell me which shop you bought it from."
+pool_k0,B_en_10.wav,B,en,0.9663252830505371,0.0,en,5.28,ok,It rained heavily the whole night and many streets in our area are still flooded this morning.
+pool_k0,B_hi_01.wav,B,hi,0.9743027687072754,0.0,hi,5.6,ok,"आज सुबह बहुत ठंड थी, इसलिए मैंने कंबल से निकलते ही एक कप गरम चाय पी।"
+pool_k0,B_hi_02.wav,B,hi,0.9817232489585876,0.0273972602739726,hi,7.04,ok,"आज शाम को बाजार जाओ तो थोड़ी हरी सबजी, दो किलो आलू और एक दरजन केले ले आना।"
+pool_k0,B_hi_03.wav,B,hi,0.9761919975280762,0.014084507042253521,hi,5.2,ok,बच्चे शाम को पार्क में फुटबॉल खेल रहे थे और अंधेरा होने तक घर नहीं लोटे।
+pool_k0,B_hi_04.wav,B,hi,0.9752140045166016,0.0,hi,5.6,ok,"मेरा फोन रात भर चार्ज पर लगा रखा है, फिर भी बैटरी पूरी नहीं हुई, शायद तार खराब है।"
+pool_k0,B_hi_05.wav,B,hi,0.9756999015808105,0.06944444444444445,hi,5.68,ok,कल रात तेज बारिश और आंधी की वज़े से हमारे पूरे महले की बिजली चली गई थी।
+pool_k0,B_hi_06.wav,B,hi,0.970127522945404,0.014705882352941176,hi,4.8,ok,आज खाना बहुत स्वादिस्ट बनाया है अगर दाल बची हो तो मुझे थोड़ी और दे दो
+pool_k0,B_hi_07.wav,B,hi,0.9713716506958008,0.06329113924050633,hi,5.92,ok,प्रेन प्लैटफॉर्म पर 10 मिनट देर से पहुँची इसलिए स्टेशन पर बहुत बीड जमा हो गई थी
+pool_k0,B_hi_08.wav,B,hi,0.9859142303466797,0.06756756756756757,hi,5.04,ok,नुपकड़ वाली इस दुकान पर अमेशा ताजा फल मिलते हैं और दाम भी जादा नहीं होता
+pool_k0,B_hi_09.wav,B,hi,0.9842997193336487,0.029850746268656716,hi,5.36,ok,पढ़ाई खतम करने के बाद हम सब छत पर टहलने गए और देर तक बाते करते रहे।
+pool_k0,B_hi_10.wav,B,hi,0.9686886668205261,0.025974025974025976,hi,5.44,ok,जरा दरवाजा और खिड़कियां बंद कर दो बहुत तेज हवा चल रही है और बहुत धूल उट रही है
+pool_k0,C_hi_01.wav,C,hi,0.9846020936965942,0.025,hi,5.76,ok,मुझे सुबह जल्दी उठना बिलकुल पसंद नहीं है लेकिन कॉलेज की वज़े से रोज उठना पड़ता है
+pool_k0,C_hi_02.wav,C,hi,0.986655592918396,0.014492753623188406,hi,5.68,ok,"उसने स्टेशन के पास वाली दुकान से एक नई किताब, दो पेन और एक डाइरी खरीदी"
+pool_k0,C_hi_03.wav,C,hi,0.9773467779159546,0.05555555555555555,hi,5.12,ok,आज आफिस में बहुत काम था इसलिए घर पहुँचने में रोज से दो गंटे जादा लग गए।
+pool_k0,C_hi_04.wav,C,hi,0.9601723551750183,0.014492753623188406,hi,4.88,ok,गर्मी में धूप से आकर तुरंत बहुत थंडा पानी पीने से गला खराब हो सकता है
+pool_k0,C_hi_05.wav,C,hi,0.9766446352005005,0.09090909090909091,hi,4.88,ok,इसरविया और हम सब नानी के घर खाना खाने जाएंगे और शाम तक वही रुकेंगे
+pool_k0,C_hi_06.wav,C,hi,0.9846243262290955,0.05555555555555555,hi,6.8,ok,सड़क पर इतना जादा ट्राफिक था कि हमारी बस आदे घंटे तक एक ही जगह रुकी रही
+pool_k0,C_hi_07.wav,C,hi,0.9677379727363586,0.013333333333333334,hi,5.52,ok,मा ने आज नाश्ते में आलू के पराठे बनाए और साथ में घर का बना आम का अचार दिया।
+pool_k0,C_hi_08.wav,C,hi,0.9858797192573547,0.0,hi,5.92,ok,बाजार से लाए फल हमेशा अच्छे से धोकर खाने चाहिए नहीं तो पेट खराब हो सकता है
+pool_k0,C_hi_09.wav,C,hi,0.9578680992126465,0.04938271604938271,hi,5.76,ok,यात्रा के दोरान कृपया अपना सामान ध्यान से रखें और टिकेट जाच होने तक समभाल कर रखें
+pool_k0,C_hi_10.wav,C,hi,0.9785158038139343,0.014925373134328358,hi,6.16,ok,पेट से एक सूखा पत्ता गिरा तो नीचे बैठी बिल्ली डर कर दीवार पर कूद गई
+pool_k0,C_ta_01.wav,C,ta,0.970447838306427,0.03773584905660377,ta,7.28,ok,அலுவலகத்திலிருந்து வீட்டுக்குத் திரும்பம் மழியில் பால் வாங்க மறந்து விட்டேன். அதனால் மீண்டும் கடைக்கு போனேன்.
+pool_k0,C_ta_02.wav,C,ta,0.9740809202194214,0.07291666666666667,ta,6.4,ok,இந்த மாம்பள்ளம் மிகவும் இனிப்பாகும் சார் நிறைந்ததாகும் இருக்கிறது. இதை எந்த கடையில் வாங்கினீர்கள்?
+pool_k0,C_ta_03.wav,C,ta,0.966773509979248,0.08256880733944955,ta,7.36,ok,காலையில் சாலையில் பயங்கரமான போக்கு வருத்துன் எரிசுல் இருந்ததால் நான் அளுவலகத்துக்கு அறை மணி நேரம் தாமதமாக வந்தேன்.
+pool_k0,C_ta_04.wav,C,ta,0.9514017105102539,0.011627906976744186,ta,5.44,ok,மருத்தவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்.
+pool_k0,C_ta_05.wav,C,ta,0.9548007845878601,0.07608695652173914,ta,6.0,ok,இரவு முழுவதும் பலத்த மழை பீததால் இன்று காலையிலும் எங்கள் தெருவில் தன்னீர் தேங்கி நுக்கிறது.
+pool_k0,C_ta_06.wav,C,ta,0.9423172473907471,0.011904761904761904,ta,5.44,ok,அம்மா இன்று காலை சூடான இட்லியும் தேங்காய் சட்மியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+pool_k0,C_ta_07.wav,C,ta,0.9857594966888428,0.03296703296703297,ta,6.08,ok,அக்கத்து வீட்டு நாய் யாராவது வாசல்மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குறைக்கும்.
+pool_k0,C_ta_08.wav,C,ta,0.9814428091049194,0.039603960396039604,ta,7.6,ok,நோலகம் இன்று மிகவும் அமீதியாக இருந்தது. ஆனால் ஏசி குளிர் அதிகமாக இருந்ததால் சீக்ரம் கிளம்பி விட்டேன்.
+pool_k0,C_ta_09.wav,C,ta,0.9829797148704529,0.06382978723404255,ta,5.52,ok,அவன் கடைசி பேருந்த இரண்டு நிமிடத்தில் தவற விட்டதால் அள்ளுவலகம் வரை நடந்து செல்ல வேண்டிய இருந்தது.
+pool_k0,C_ta_10.wav,C,ta,0.9643083214759827,0.010526315789473684,ta,6.4,ok,இன்று அளுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.
+current,A_en_01.wav,A,en,0.9766072034835815,0.0,en,8.32,ok,"I forgot my umbrella at home this morning, so I was completely wet by the time I reached college."
+current,A_en_02.wav,A,en,0.978058934211731,0.0,en,9.68,ok,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+current,A_en_03.wav,A,en,0.96015864610672,0.0,en,5.92,ok,Please remember to switch off the fan and the lights before you leave the room for the day.
+current,A_en_04.wav,A,en,0.9689803719520569,0.0,hi,6.72,wrong_language,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+current,A_en_05.wav,A,en,0.979280412197113,0.0,en,7.6,ok,The morning train was late by almost an hour because of the heavy fog. So many passengers missed work.
+current,A_en_06.wav,A,en,0.9748156070709229,0.0,en,6.64,ok,My phone battery drains very quickly whenever I use the camera. So I always carry a charger with me.
+current,A_en_07.wav,A,en,0.963341236114502,0.0,en,5.36,ok,"Could you please pass me the salt and if there is some rice left, I would like a little more."
+current,A_en_08.wav,A,en,0.9699939489364624,0.0,en,6.48,ok,The children were playing cricket in the park for hours and only came home when it got completely dark.
+current,A_en_09.wav,A,en,0.9697377681732178,0.0,en,6.96,ok,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+current,A_en_10.wav,A,en,0.9709927439689636,0.0,en,8.0,ok,The grocery shop near the bus stop closes early on Sundays. So let us go there before noon.
+current,A_ta_01.wav,A,ta,0.9680405855178833,0.0660377358490566,ta,7.68,ok,இன்று காலை திடீரென்று பலத்தம் அழைப்பேததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+current,A_ta_02.wav,A,ta,0.9758892059326172,0.03125,ta,9.12,ok,"இன்று சந்தையில் தக்காளி, வெங்காயம் போன்ற காய்கிரிகளின் விளை வழக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+current,A_ta_03.wav,A,ta,0.9615062475204468,0.038834951456310676,ta,7.04,ok,"குழந்தைகள் மாலை முழுவதும் பூங்காவில் விளையாடி விட்டு, இருட்டிய பிறகுதான் வீட்டிக்குத் திரும்பி வந்தார்கள்."
+current,A_ta_04.wav,A,ta,0.976449728012085,0.04081632653061224,ta,9.28,ok,"அரையை விட்டு வெளிய போகும்போது, தயவு செய்து மின் விசிரியையும் விளக்குகளையும் அனைத்து விட்டு போங்கள்."
+current,A_ta_05.wav,A,ta,0.9656963348388672,0.0,ta,6.96,ok,நேற்று இரவு நாங்கள் எல்லோரும் சேர்ந்து ஒரு புதிய படம் பார்த்து விட்டு வெளியே சாப்பிடப் போனோம்.
+current,A_ta_06.wav,A,ta,0.9767975807189941,0.022556390977443608,ta,11.92,ok,நான் கேமராவைப் பயன்படுத்தும் போதெல்லாம் என் கைபேசியின் பேட்டரி மிக விரைவாக தீர்ந்து விடிகிறது. அதனால் சார்ஜரை எப்போதும் எடுத்து செல்வேன்.
+current,A_ta_07.wav,A,ta,0.9780644774436951,0.010869565217391304,ta,6.72,ok,மதிய சாப்பாட்டுக்கு பிறகு ஒரு கப் சூடான காபி குடித்தால் தான் எனக்கு தூக்கம் வராமல இருக்கும்.
+current,A_ta_08.wav,A,ta,0.9574161767959595,0.0,ta,7.68,ok,இன்று பண்டிகை என்பதால் பேருந்து நிலையத்தில் வழக்கத்தை விட மிக அதிகமான கூட்டம் இருந்தது.
+current,A_ta_09.wav,A,ta,0.9781074523925781,0.0,ta,7.36,ok,தினமும் ஒரு வாழைப்பழம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லது என்று என் பாட்டி எப்போதும் சொல்வார்.
+current,A_ta_10.wav,A,ta,0.9701429605484009,0.031578947368421054,ta,7.68,ok,"நாயிற்று கிழமை, அந்த கடை மதியமே மூடிவிடும். அதனால், நாம் காலையிலேயே போய் பொருட்களை வாங்கி விடலாம்."
+current,B_en_01.wav,B,en,0.9782917499542236,0.030303030303030304,en,5.76,ok,The traffic on the road was terrible during the evening rush and it took me 2 hours to reach home.
+current,B_en_02.wav,B,en,0.9724025130271912,0.0,en,5.2,ok,She bought a new pair of shoes and a matching bag for her cousin's wedding next month.
+current,B_en_03.wav,B,en,0.9722510576248169,0.0,en,6.72,ok,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+current,B_en_04.wav,B,en,0.9821498394012451,0.053763440860215055,en,6.24,ok,"The doctor told me to drink more water, eat on time and sleep at least 7 hours every night."
+current,B_en_05.wav,B,en,0.965319812297821,0.010416666666666666,en,6.16,ok,Our neighbor's dog starts barking loudly whenever someone rings the doorbell even late at night.
+current,B_en_06.wav,B,en,0.9532680511474609,0.0,en,4.32,ok,I am cooking dinner right now so I will call you back in about half an hour.
+current,B_en_07.wav,B,en,0.9672561883926392,0.0,en,6.0,ok,The library was nice and quiet today but the air conditioner was so cold that I had to leave early.
+current,B_en_08.wav,B,en,0.9674052000045776,0.0,en,5.2,ok,He missed the last bus by just two minutes and had to walk all the way to the office.
+current,B_en_09.wav,B,en,0.9677436351776123,0.0,en,5.04,ok,The mango is really sweet and juicy so please tell me which shop you bought it from.
+current,B_en_10.wav,B,en,0.965043306350708,0.0,en,6.16,ok,It rained heavily the whole night and many streets in our area are still flooded this morning.
+current,B_hi_01.wav,B,hi,0.9656643271446228,0.030303030303030304,hi,5.12,ok,आज सुबह बहुत थंड थी इसलिए मैंने कमबल से निकलते ही एक कप गरम चाय पी
+current,B_hi_02.wav,B,hi,0.9817232489585876,0.0273972602739726,hi,7.04,ok,"आज शाम को बाजार जाओ तो थोड़ी हरी सबजी, दो किलो आलू और एक दरजन केले ले आना।"
+current,B_hi_03.wav,B,hi,0.9835466742515564,0.028169014084507043,hi,5.36,ok,बच्चे शाम को पार्क में फूटबॉल खेल रहे थे और अंधेरा होने तक घर नहीं लोटे
+current,B_hi_04.wav,B,hi,0.9752140045166016,0.0,hi,5.6,ok,"मेरा फोन रात भर चार्ज पर लगा रखा है, फिर भी बैटरी पूरी नहीं हुई, शायद तार खराब है।"
+current,B_hi_05.wav,B,hi,0.9736630320549011,0.08333333333333333,hi,6.48,ok,कल राग तेज बारिश और आंधी की वज़े से हमारे पूरे मुहले की बिजली चली गई थी
+current,B_hi_06.wav,B,hi,0.9751653671264648,0.0,hi,4.72,ok,आज खाना बहुत स्वादिष्ट बनाया है अगर दाल बची हो तो मुझे थोड़ी और दे दो
+current,B_hi_07.wav,B,hi,0.9628406763076782,0.0379746835443038,hi,6.16,ok,ट्रेन प्लैटफॉर्म पर 10 मिनट देर से पहुँची इसलिए स्टेशन पर बहुत भीड जमा हो गई थी
+current,B_hi_08.wav,B,hi,0.9781906604766846,0.02702702702702703,hi,5.44,ok,नुक्कड़ वाली इस दुकान पर हमेशा ताजा फल मिलते हैं और दाम भी जादा नहीं होता
+current,B_hi_09.wav,B,hi,0.9780580997467041,0.04477611940298507,hi,5.68,ok,पढ़ाई खतम करने के बाद हम सब छट पर टहलने गए और देर तक बाते करते रहे।
+current,B_hi_10.wav,B,hi,0.9686886668205261,0.025974025974025976,hi,5.44,ok,जरा दरवाजा और खिड़कियां बंद कर दो बहुत तेज हवा चल रही है और बहुत धूल उट रही है
+current,C_hi_01.wav,C,hi,0.9846020936965942,0.025,hi,5.76,ok,मुझे सुबह जल्दी उठना बिलकुल पसंद नहीं है लेकिन कॉलेज की वज़े से रोज उठना पड़ता है
+current,C_hi_02.wav,C,hi,0.969495415687561,0.0,hi,6.32,ok,"उसने स्टेशन के पास वाली दुकान से एक नई किताब, दो पेन और एक डायरी खरीदी।"
+current,C_hi_03.wav,C,hi,0.9773467779159546,0.05555555555555555,hi,5.12,ok,आज आफिस में बहुत काम था इसलिए घर पहुँचने में रोज से दो गंटे जादा लग गए।
+current,C_hi_04.wav,C,hi,0.9699800610542297,0.028985507246376812,hi,4.48,ok,गर्मी में धूप से आकर तुरंद बहुत थंडा पानी पीने से गला खराब हो सकता है
+current,C_hi_05.wav,C,hi,0.9775041937828064,0.015151515151515152,hi,5.28,ok,इस रविवार हम सब नानी के घर खाना खाने जाएंगे और शाम तक वहीं रुकेंगे।
+current,C_hi_06.wav,C,hi,0.9846243262290955,0.05555555555555555,hi,6.8,ok,सड़क पर इतना जादा ट्राफिक था कि हमारी बस आदे घंटे तक एक ही जगह रुकी रही
+current,C_hi_07.wav,C,hi,0.968262255191803,0.013333333333333334,hi,5.28,ok,मा ने आज नाश्ते में आलू के पराठे बनाए और साथ में घर का बना आम का अचार दिया।
+current,C_hi_08.wav,C,hi,0.9764289855957031,0.02702702702702703,hi,6.8,ok,बाजार से लाए फल हमेशा अच्छे से दो कर खाने चाहिए नहीं तो पेट खराब हो सकता है
+current,C_hi_09.wav,C,hi,0.9578680992126465,0.04938271604938271,hi,5.76,ok,यात्रा के दोरान कृपया अपना सामान ध्यान से रखें और टिकेट जाच होने तक समभाल कर रखें
+current,C_hi_10.wav,C,hi,0.9713552594184875,0.029850746268656716,hi,6.0,ok,पेड़ से एक सूखा पत्ता गिरा तो नीचे बैठी बिल्ली दर कर दिवार पर कूद गई
+current,C_ta_01.wav,C,ta,0.970447838306427,0.03773584905660377,ta,7.28,ok,அலுவலகத்திலிருந்து வீட்டுக்குத் திரும்பம் மழியில் பால் வாங்க மறந்து விட்டேன். அதனால் மீண்டும் கடைக்கு போனேன்.
+current,C_ta_02.wav,C,ta,0.9590281248092651,0.010416666666666666,ta,6.4,ok,இந்த மாம்பழம் மிகவும் இனிப்பாகவும் சாரு நிறைந்ததாகவும் இருக்கிறது இதை எந்த கடையில் வாங்கினீர்கள்
+current,C_ta_03.wav,C,ta,0.9711134433746338,0.045871559633027525,ta,8.48,ok,"காலையில, சாலையில, பயங்கரமான போக்குவரத்து நிரிசல் இருந்ததால் நான் அளுவலகத்துக்கு அறை மணி நேரம் தாமதமாக வந்தேன்."
+current,C_ta_04.wav,C,ta,0.9776866436004639,0.0,ta,5.92,ok,மருத்துவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்.
+current,C_ta_05.wav,C,ta,0.9775453209877014,0.03260869565217391,ta,7.6,ok,இரவு முழுவதும் பலத்த மழை பேததால் இன்று காலையிலும் எங்கள் தெருவில் தண்ணீர் தேங்கி நிற்கிறது.
+current,C_ta_06.wav,C,ta,0.9704811573028564,0.03571428571428571,ta,5.68,ok,அம்மா இன்று காலை சூடான இட்லியும் தேங்கா சட்ணியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+current,C_ta_07.wav,C,ta,0.9857594966888428,0.03296703296703297,ta,6.08,ok,அக்கத்து வீட்டு நாய் யாராவது வாசல்மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குறைக்கும்.
+current,C_ta_08.wav,C,ta,0.9719738960266113,0.009900990099009901,ta,7.2,ok,"நோலகம் இன்று மிகவும் அமைதியாக இருந்தது, ஆனால் ஏசி குளிர் அதிகமாக இருந்ததால் சீக்கிரம் கிளம்பி விட்டேன்."
+current,C_ta_09.wav,C,ta,0.9827209115028381,0.031914893617021274,ta,6.48,ok,அவன் கடைசி பேருந்தை இரண்டு நிமிடத்தில் தவற விட்டதால் அளுவலகம் வரை நடந்து செல்ல வேண்டிய இருந்தது.
+current,C_ta_10.wav,C,ta,0.9810047745704651,0.042105263157894736,ta,7.6,ok,இந்த அழுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.
+preset,A_en_01.wav,A,en,0.8801782131195068,0.0,en,5.92,identity_drop,I forgot my umbrella at home this morning so I was completely wet by the time I reached college.
+preset,A_en_02.wav,A,en,0.878269374370575,0.0,en,6.24,identity_drop,The vegetable seller near our market brings fresh tomatoes and green chillies every evening at a very fair price.
+preset,A_en_03.wav,A,en,0.8743031024932861,0.0,en,4.4,identity_drop,Please remember to switch off the fan and the lights before you leave the room for the day.
+preset,A_en_04.wav,A,en,0.9121696949005127,0.0,en,5.12,identity_drop,We are planning to watch a new movie together this weekend and then have dinner somewhere nearby.
+preset,A_en_05.wav,A,en,0.9317957162857056,0.0,en,5.6,ok,The morning train was late by almost an hour because of the heavy fog. So many passengers missed work.
+preset,A_en_06.wav,A,en,0.9090812802314758,0.0,en,5.84,identity_drop,My phone battery drains very quickly whenever I use the camera. So I always carry a charger with me.
+preset,A_en_07.wav,A,en,0.889234721660614,0.0,en,4.96,identity_drop,"Could you please pass me the salt and if there is some rice left, I would like a little more."
+preset,A_en_08.wav,A,en,0.8915865421295166,0.0,en,5.44,identity_drop,The children were playing cricket in the park for hours and only came home when it got completely dark.
+preset,A_en_09.wav,A,en,0.8789198994636536,0.0,en,5.52,identity_drop,I usually drink a strong cup of tea after lunch because otherwise I start feeling sleepy in the afternoon.
+preset,A_en_10.wav,A,en,0.890125036239624,0.0,en,6.0,identity_drop,"The grocery shop near the bus stop closes early on Sundays, so let us go there before noon."
+preset,A_ta_01.wav,A,ta,0.9199272394180298,0.0,ta,6.88,identity_drop,இன்று காலை திடீரென்று பலத்த மழை பெய்ததால் நான் குடையை எடுத்துக்கொண்டு கொஞ்சம் தாமதமாக கல்லூரிக்கு சென்றேன்.
+preset,A_ta_02.wav,A,ta,0.8738673329353333,0.020833333333333332,ta,6.32,identity_drop,"இன்று சந்தையில் தக்காளி, வெங்காயம் போன்ற காய்கரிகளின் விளை வழக்கத்தை விட மிகவும் அதிகமாக இருந்தது."
+preset,A_ta_03.wav,A,ta,0.8934723138809204,0.019417475728155338,ta,5.44,identity_drop,குழந்தைகள் மாலை முழுவதும் பூங்காவில் விளையாடி விட்டி இருட்டிய பிறகுதான் வீட்டுக்கு திரும்பி வந்தார்கள்.
+preset,A_ta_04.wav,A,ta,0.935644268989563,0.030612244897959183,ta,5.92,ok,"அரையை விட்டு வெளியே போகும்போது, தயவு செய்து மின் விசிரியையும் விளக்குகளையும் அனைத்து விட்டு போங்கள்."
+preset,A_ta_05.wav,A,ta,0.8672190308570862,0.0,ta,5.28,identity_drop,நேற்று இரவு நாங்கள் எல்லோரும் சேர்ந்து ஒரு புதிய படம் பார்த்து விட்டு வெளியே சாப்பிடப் போனோம்.
+preset,A_ta_06.wav,A,ta,0.8980115652084351,0.07518796992481203,ta,8.16,identity_drop,நான் கேமராவைப் பயன்படுத்தும்போதெல்லாம் என் கைபேசியின் பேர்ட்ரி மிக விரைவாக தீர்ந்து விடிக்கிறது. அதனால் சார்ஜரை எப்போதும் எடுத்துச் செல்வேன்.
+preset,A_ta_07.wav,A,ta,0.9104793667793274,0.010869565217391304,ta,5.6,identity_drop,மதிய சாப்பாட்டுக்கு பிறகு ஒரு கப் சூடான காபி குடித்தால்தான் எனக்கு தூக்கம் வராமல் இருக்கும்.
+preset,A_ta_08.wav,A,ta,0.909351110458374,0.0,ta,5.44,identity_drop,இன்று பண்டிகை என்பதால் பேருந்து நிலையத்தில் வழக்கத்தை விட மிக அதிகமான கூட்டம் இருந்தது.
+preset,A_ta_09.wav,A,ta,0.8990556001663208,0.0,ta,6.24,identity_drop,தினமும் ஒரு வாழைப்பழம் சாப்பிடுவது உடலுக்கு மிகவும் நல்லது என்று என் பாட்டி எப்போதும் சொல்வார்.
+preset,A_ta_10.wav,A,ta,0.9146637320518494,0.06315789473684211,ta,5.92,identity_drop,நியாயற்றிக்கழமை அந்த கடை மதியமே மூடிவிடும். அதனால் நாம் காலையிலேயே போய் பொருட்களை வாங்கி விடலாம்.
+preset,B_en_01.wav,B,en,0.9308849573135376,0.0,en,5.36,ok,The traffic on the road was terrible during the evening rush and it took me two hours to reach home.
+preset,B_en_02.wav,B,en,0.9585214257240295,0.0,en,4.4,ok,She bought a new pair of shoes and a matching bag for her cousin's wedding next month.
+preset,B_en_03.wav,B,en,0.9016451835632324,0.0,en,5.6,identity_drop,Please don't forget to water the plants on the balcony tomorrow because the soil gets dry very quickly.
+preset,B_en_04.wav,B,en,0.9128734469413757,0.053763440860215055,en,5.28,identity_drop,"The doctor told me to drink more water, eat on time and sleep at least 7 hours every night."
+preset,B_en_05.wav,B,en,0.9135938882827759,0.0,en,5.84,identity_drop,our neighbour's dog starts barking loudly whenever someone rings the doorbell even late at night.
+preset,B_en_06.wav,B,en,0.9121036529541016,0.0,hi,3.68,wrong_language;identity_drop,"I am cooking dinner right now, so I will call you back in about half an hour."
+preset,B_en_07.wav,B,en,0.943436324596405,0.0,en,5.52,ok,"The library was nice and quiet today, but the air conditioner was so cold that I had to leave early."
+preset,B_en_08.wav,B,en,0.9285606741905212,0.0,en,4.56,ok,He missed the last bus by just two minutes and had to walk all the way to the office.
+preset,B_en_09.wav,B,en,0.9419348239898682,0.0,en,4.56,ok,The mango is really sweet and juicy. So please tell me which shop you bought it from.
+preset,B_en_10.wav,B,en,0.932762861251831,0.0,hi,5.76,wrong_language,It rained heavily the whole night and many streets in our area are still flooded this morning.
+preset,B_hi_01.wav,B,hi,0.918560266494751,0.030303030303030304,hi,4.88,ok,आज सुबह बहुत ठंड थी इसलिए मैंने कंबल से निकलती ही एक कब गरम चाय पी।
+preset,B_hi_02.wav,B,hi,0.9481543302536011,0.0821917808219178,hi,5.36,ok,"आज चाम को बाजार जाओ तो थोड़ी हरी सबजी, दो किलो आलू और एक दरजन के लिए ले आना।"
+preset,B_hi_03.wav,B,hi,0.9342314600944519,0.014084507042253521,hi,4.8,ok,बच्चे शाम को पार्क में फुटबॉल खेल रहे थे और अंधेरा होने तक घर नहीं लोटे।
+preset,B_hi_04.wav,B,hi,0.9452791810035706,0.012658227848101266,hi,5.12,ok,मेरा फोन रात भर चार्ज पे लगा रखा है फिर भी बैटरी पूरी नहीं हुई शायद तार खराब है
+preset,B_hi_05.wav,B,hi,0.9294599890708923,0.06944444444444445,hi,4.64,ok,कल रात तेज बारिश और आंधी की वज़े से हमारे पूरे महले की बिजली चली गई थी।
+preset,B_hi_06.wav,B,hi,0.8990598917007446,0.0,hi,4.64,identity_drop,आज खाना बहुत स्वादिष्ट बनाया है। अगर दाल बची हो तो मुझे थोड़ी और दे दो।
+preset,B_hi_07.wav,B,hi,0.9466185569763184,0.05063291139240506,hi,4.8,ok,प्रेन प्लाटफॉर्म पर 10 मिनट देर से पहुँची इसलिए स्टेशन पर बहुत भीड जमा हो गई थी।
+preset,B_hi_08.wav,B,hi,0.9348533749580383,0.02702702702702703,hi,4.4,ok,नुक्कड वाली इस दुकान पर हमेशा ताजा फल मिलते हैं और दाम भी जादा नहीं होता
+preset,B_hi_09.wav,B,hi,0.9596335291862488,0.029850746268656716,hi,4.08,ok,पढ़ाई खत्म करने के बाद हम सब छट पर टहलने गए और देर तक बाते करते रहे।
+preset,B_hi_10.wav,B,hi,0.9156100749969482,0.012987012987012988,hi,5.52,ok,"जरा दरवाजा और खिड़कियां बंद कर दो, बहुत तेज हवा चल रही है और बहुत धूल उड़ रही है।"
+preset,C_hi_01.wav,C,hi,0.9436631202697754,0.05,hi,4.96,ok,मुझे सुभा जल्दी उठना बिलकुल पसंद नहीं है लेकिन कॉलेज की वज़ा से रोज उठना पड़ता है
+preset,C_hi_02.wav,C,hi,0.8808313608169556,0.028985507246376812,hi,5.76,identity_drop,"उसने स्टेशन के पास वाली दुकान से एक नई किताब, दो पैन और एक डाइरी खरीदी।"
+preset,C_hi_03.wav,C,hi,0.914208173751831,0.013888888888888888,hi,4.88,ok,आज ओफिस में बहुत काम था इसलिए घर पहुँचने में रोज से दो घंटे ज्यादा लग गए।
+preset,C_hi_04.wav,C,hi,0.9166589975357056,0.014492753623188406,hi,4.48,ok,गर्मी में धूप से आकर तुरंद बहुत ठंडा पानी पीने से गला खराब हो सकता है।
+preset,C_hi_05.wav,C,hi,0.9177899956703186,0.030303030303030304,hi,4.8,ok,इस रवीवार हम सब नानी के घर खाना खाने जाएंगे और शाम तक वहीं रुकेंगे।
+preset,C_hi_06.wav,C,hi,0.9124870896339417,0.08333333333333333,hi,5.04,identity_drop,सड़क पर इतना ज्यादा ट्राफिक था कि हमारी बस आधे घंटे तक एकी जगर उकी रही
+preset,C_hi_07.wav,C,hi,0.9314472079277039,0.04,hi,5.68,ok,माने आज नाश्ते में आलू के पराठे बनाएं और साथ में घर का बना आम का अचार दिया।
+preset,C_hi_08.wav,C,hi,0.9144914746284485,0.02702702702702703,hi,5.2,ok,बाजार से लाए फल हमेशा अच्छे से दो कर खाने चाहिए नहीं तो पेट खराब हो सकता है
+preset,C_hi_09.wav,C,hi,0.9377228021621704,0.037037037037037035,hi,5.68,ok,यात्रा के दोरान कृपया अपना सामान ध्यान से रखें और टिकेट जाच होने तक संभाल कर रखें।
+preset,C_hi_10.wav,C,hi,0.9580329656600952,0.014925373134328358,hi,4.72,ok,पेड से एक सूखा पत्ता गिरा तो नीचे बैठी बिल्ली डर कर दिवार पर कूद गई।
+preset,C_ta_01.wav,C,ta,0.9475154876708984,0.009433962264150943,ta,6.08,ok,அலுவலகத்திலிருந்து வீட்டுக்கு திரும்பும் வடியில் பால் வாங்க மறந்து விட்டேன். அதனால் மீண்டும் கடைக்கு போனேன்.
+preset,C_ta_02.wav,C,ta,0.8991120457649231,0.010416666666666666,ta,6.0,identity_drop,இந்த மாம்பழம் மிகவும் இனிப்பாகவும் சாரு நிறைந்ததாகவும் இருக்கிறது. இதை எந்த கடையில் வாங்கினீர்கள்?
+preset,C_ta_03.wav,C,ta,0.9338002800941467,0.03669724770642202,ta,7.44,ok,காலையில் சாலையில் பயங்கரமான போக்குவரத்து நெரிசல் இருந்ததால் நா அளுவலகத்துக்கு அறை மணி நேரம் தாமதமாக வந்தேன்.
+preset,C_ta_04.wav,C,ta,0.8864431381225586,0.0,ta,5.76,identity_drop,மருத்துவர் என்னை அதிகமாக தண்ணீர் குடிக்கவும் நேரத்துக்கு சாப்பிட்டு தூங்கவும் சொன்னார்
+preset,C_ta_05.wav,C,ta,0.9459627866744995,0.021739130434782608,ta,5.44,ok,இறவு முழுவதும் பலத்த மழை பெயிததால் இன்று காலையிலும் எங்கள் தெருவில் தண்ணீர் தேங்கி நிற்கிறது.
+preset,C_ta_06.wav,C,ta,0.9259051084518433,0.023809523809523808,ta,6.16,ok,அம்மா இன்று காலை சூடான இட்ளியும் தேங்காய் சட்டியும் செய்து எல்லோருக்கும் பரிமாறினார்.
+preset,C_ta_07.wav,C,ta,0.9347885251045227,0.01098901098901099,ta,5.36,ok,பக்கத்து வீட்டு நாய் யாராவது வாசல் மணியை அடித்தால் இரவு நேரத்திலும் உடனே சத்தமாக குறைக்கும்.
+preset,C_ta_08.wav,C,ta,0.9321367144584656,0.0,ta,6.72,ok,நூலகம் இன்று மிகவும் அமைதியாக இருந்தது. ஆனால் ஏசி குளிர் அதிகமாக இருந்ததால் சீக்கிரம் கிளம்பி விட்டேன்.
+preset,C_ta_09.wav,C,ta,0.924852192401886,0.0,ta,5.92,ok,அவன் கடைசி பேருந்தை இரண்டு நிமிடத்தில் தவற விட்டதால் அலுவலகம் வரை நடந்து செல்ல வேண்டியிருந்தது.
+preset,C_ta_10.wav,C,ta,0.9614824652671814,0.010526315789473684,ta,6.0,ok,இன்று அளுவலகத்தில் மிகவும் அதிகமாக வேலை இருந்ததால் வீட்டிற்கு இரண்டு மணி நேரம் தாமதமாக சென்றேன்.
