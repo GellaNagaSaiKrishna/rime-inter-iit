@@ -1,0 +1,106 @@
+commit e9eda38b3ec14ee5c775de0ce37b0064fd12bc2c
+Author: GellaNagaSaiKrishna <saikrishg888@gmail.com>
+Date:   Wed Nov 11 18:18:18 2026 +0000
+
+    docs(report): add part 2 baselines, ablations and plan
+    
+    Maya3 zero-shot clone baseline, four controlled variants and a
+    same-gender preset control on 60 dev items; part 2 rows in
+    results.csv and the summary tables.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/midterm-report/references.bib b/midterm-report/references.bib
+index dc1cb52..418e7bf 100644
+--- a/midterm-report/references.bib
++++ b/midterm-report/references.bib
+@@ -225,3 +225,32 @@
+   url          = {https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual},
+   year         = {2025}
+ }
++
++@inproceedings{yourtts,
++  author    = {Casanova, Edresson and Weber, Julian and Shulby, Christopher D. and Junior, Arnaldo Candido and G{\"o}lge, Eren and Ponti, Moacir A.},
++  title     = {{YourTTS}: Towards Zero-Shot Multi-Speaker {TTS} and Zero-Shot Voice Conversion for Everyone},
++  booktitle = {Proceedings of the 39th International Conference on Machine Learning (ICML)},
++  series    = {Proceedings of Machine Learning Research},
++  volume    = {162},
++  pages     = {2709--2720},
++  year      = {2022},
++  url       = {https://proceedings.mlr.press/v162/casanova22a.html}
++}
++
++@misc{vallex,
++  author        = {Zhang, Ziqiang and Zhou, Long and Wang, Chengyi and Chen, Sanyuan and Wu, Yu and Liu, Shujie and Chen, Zhuo and Liu, Yanqing and Wang, Huaming and Li, Jinyu and He, Lei and Zhao, Sheng and Wei, Furu},
++  title         = {Speak Foreign Languages with Your Own Voice: Cross-Lingual Neural Codec Language Modeling},
++  year          = {2023},
++  eprint        = {2303.03926},
++  archivePrefix = {arXiv},
++  url           = {https://arxiv.org/abs/2303.03926}
++}
++
++@inproceedings{inlp,
++  author    = {Ravfogel, Shauli and Elazar, Yanai and Gonen, Hila and Twiton, Michael and Goldberg, Yoav},
++  title     = {Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection},
++  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL)},
++  pages     = {7237--7256},
++  year      = {2020},
++  doi       = {10.18653/v1/2020.acl-main.647}
++}
+diff --git a/midterm-report/results.csv b/midterm-report/results.csv
+index 69e3713..9e91cc1 100644
+--- a/midterm-report/results.csv
++++ b/midterm-report/results.csv
+@@ -1,3 +1,15 @@
+ track,part,language,system,measure,value,n_items
++1,2,hi,baseline,speaker_similarity,0.977,20
++1,2,hi,current,speaker_similarity,0.974,20
++1,2,ta,baseline,speaker_similarity,0.976,20
++1,2,ta,current,speaker_similarity,0.973,20
++1,2,en,baseline,speaker_similarity,0.969,20
++1,2,en,current,speaker_similarity,0.970,20
++1,2,hi,baseline,intelligibility,0.038,20
++1,2,hi,current,intelligibility,0.030,20
++1,2,ta,baseline,intelligibility,0.021,20
++1,2,ta,current,intelligibility,0.026,20
++1,2,en,baseline,intelligibility,0.005,20
++1,2,en,current,intelligibility,0.005,20
+ 1,3,hi-en,baseline,facts_and_names,0.746,20
+ 1,3,ta-en,baseline,facts_and_names,0.363,20
+diff --git a/midterm-report/sections/01_introduction.tex b/midterm-report/sections/01_introduction.tex
+index 402fd81..3beec2f 100644
+--- a/midterm-report/sections/01_introduction.tex
++++ b/midterm-report/sections/01_introduction.tex
+@@ -14,7 +14,7 @@ State the shared goal across the four parts and the overall contribution. Table~
+     Part & Gap in prior work & Testable hypothesis and why it should work & Baseline \\
+     \midrule
+     1 & -- & -- & -- \\
+-    2 & -- & -- & -- \\
++    2 & Cross-lingual clones are untested on Indian language pairs, and no study separates what the audio prompt and the speaker embedding each add & The audio prompt leaks source-language sounds, so a speaker-embedding-only clone lowers target CER (rejected; the trade-off sits in the speaker embedding) & Maya3 zero-shot clone (audio prompt + ECAPA) \\
+     4 & -- & -- & -- \\
+     \bottomrule
+   \end{tabular}
+diff --git a/midterm-report/sections/06_revised_plan.tex b/midterm-report/sections/06_revised_plan.tex
+index f3e7211..589a017 100644
+--- a/midterm-report/sections/06_revised_plan.tex
++++ b/midterm-report/sections/06_revised_plan.tex
+@@ -8,12 +8,18 @@
+   \caption{Baseline and current results on development data.}
+   \label{tab:results}
+   \centering
++  \small
+   \begin{tabular}{lllrrr}
+     \toprule
+     Part & Lang. & Measure & Baseline & Current & $n$ \\
+     \midrule
+     1 & -- & -- & -- & -- & -- \\
+-    2 & -- & -- & -- & -- & -- \\
++    2 & hi & speaker\_similarity & 0.977 & 0.974 & 20 \\
++    2 & ta & speaker\_similarity & 0.976 & 0.973 & 20 \\
++    2 & en & speaker\_similarity & 0.969 & 0.970 & 20 \\
++    2 & hi & intelligibility & 0.038 & 0.030 & 20 \\
++    2 & ta & intelligibility & 0.021 & 0.026 & 20 \\
++    2 & en & intelligibility & 0.005 & 0.005 & 20 \\
+     3 & hi-en & facts\_and\_names & 0.746 & -- & 20 \\
+     3 & ta-en & facts\_and\_names & 0.363 & -- & 20 \\
+     4 & -- & -- & -- & -- & -- \\
