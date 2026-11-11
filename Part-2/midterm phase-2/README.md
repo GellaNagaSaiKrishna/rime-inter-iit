@@ -1,6 +1,6 @@
 # Part 2, midterm phase 2: language-neutral speaker embedding
 
-**Report:** [`report/main.pdf`](report/main.pdf) (4 pages, covering every mid-term rubric item). The LaTeX source is in `report/`.
+**Report:** [`report/main.pdf`](report/main.pdf) is the Part 2 section for the team report: no title block, about 1 page of content plus references (budget 1.5 pages), covering every mid-term rubric item. The section source is `report/part2.tex`. A longer 4-page version with more detail is in `report_full_4p/`.
 
 ## What changed since phase 1, and why
 
@@ -35,7 +35,7 @@ Remaining failures:
 - Hindi -> English drift, which comes from the audio prompt;
 - Hindi aspiration, which selection made worse.
 
-The plan is in the report, section 5.
+The plan is in the report.
 
 ## Files
 
