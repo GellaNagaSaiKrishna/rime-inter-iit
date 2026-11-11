@@ -1,0 +1,27 @@
+% Inter IIT Tech Meet 15.0, Rime, Track 1, Part 2 mid-term report (phase 2). Team 3089.
+% Compile with LuaLaTeX. Never reveal the IIT name.
+\documentclass[cameraready]{Interspeech}
+
+\usepackage[english,bidi=default]{babel}
+\babelfont{rm}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]{texgyretermes}
+\babelprovide[import]{hindi}
+\babelprovide[import]{tamil}
+\babelfont[hindi]{rm}[Path=fonts/, Extension=.ttf, BoldFont=NotoSerifDevanagari-Bold]{NotoSerifDevanagari-Regular}
+\babelfont[tamil]{rm}[Path=fonts/, Extension=.ttf, BoldFont=NotoSerifTamil-Bold]{NotoSerifTamil-Regular}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{microtype}
+
+\title{Multilingual Indian Voice System: Mid-Term Report (Part 2)}
+
+\author[affiliation={1}]{Team}{3089}
+\address{$^1$Inter IIT Tech Meet 15.0, Rime Problem Statement, Track 1}
+\email{team3089@example.com}
+\keywords{cross-lingual voice cloning, speaker embedding, nullspace projection, Indian languages}
+
+\begin{document}
+
+\input{part2}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

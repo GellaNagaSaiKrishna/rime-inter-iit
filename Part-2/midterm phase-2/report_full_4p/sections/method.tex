@@ -1,0 +1,29 @@
+% Method, both routes, and Your Choices.
+\section{Method}
+\label{sec:method}
+
+\textbf{Baseline.} Maya3~\cite{maya2native} zero-shot clone exactly as documented: mode \texttt{icl\_spk}, i.e. a 5--10\,s window of the enrollment clip and its transcript as an in-context audio prompt, plus the ECAPA embedding $e$ of that window as speaker memory. One sample per item.
+
+\textbf{Route 1, Architecture: language-neutral speaker conditioning.} We extract ECAPA embeddings (the encoder Maya3 itself uses) for 1{,}010 real utterances of the FLEURS~\cite{fleurs} dev split in Hindi, Tamil and English, hold out 20\%, and run INLP: train a multinomial linear language classifier, project the embeddings onto the nullspace of all classifiers so far, and repeat. After $k$ iterations this gives a projection $P_k$; at inference we replace the speaker memory with
+\begin{equation}
+  e' = \frac{P_k(e-\mu)+\mu}{\lVert P_k(e-\mu)+\mu\rVert},
+  \label{eq:proj}
+\end{equation}
+where $\mu$ is the training mean. Everything else (audio prompt, transcript, checkpoint, sampler, seed) is unchanged, so the comparison with the baseline isolates the speaker memory. $k$ is chosen by a rule fixed before synthesis: the fewest iterations that bring held-out language-ID accuracy within 5 points of chance. We also run $k{=}1$ (light projection) and the ICL-only system (no speaker memory) to trace the similarity--CER trade-off.
+
+\textbf{Route 2, Post-processing: refine after generation.} We draw 4 samples (4 seeds) and keep the one maximising ECAPA cosine to the original enrollment embedding minus MMS-1b~\cite{mms} CER. Both judges differ from the official scorers (WavLM-SV, Whisper), and the weight was fixed in phase 1, so selection cannot fit the scoring models. We apply it to the baseline and to the projected system, giving a $2\times2$ design (projection on/off $\times$ selection on/off).
+
+\textbf{Control.} A built-in Maya3 voice of the speaker's gender with no cloning. It shows how much of WavLM-SV similarity is just gender match.
+
+\subsection{Our Choices}
+\label{sec:choices}
+Where the problem statement is silent:
+(i)~the baseline is Maya3, the strongest public model we found that clones from audio \emph{and} speaks Hindi, Tamil and English (XTTS lacks Indian languages in its paper and Tamil in its release; IndicF5 lacks English; Kokoro and Indic Parler-TTS do not clone);
+(ii)~the system sees only enrollment audio, so the prompt transcript comes from Whisper, errors included;
+(iii)~the projection is learned on FLEURS \emph{dev} and evaluated on FLEURS \emph{test} speakers and our own speakers, so no evaluation speaker is used for training;
+(iv)~Whisper's language is forced to the target, and unforced language ID is used only to flag wrong-language outputs;
+(v)~CER uses the team-wide normaliser (NFC, punctuation and nukta removed, Latin lower-cased);
+(vi)~our sentence texts write numbers as words, and FLEURS targets with digits are excluded, so CER does not depend on digit formatting;
+(vii)~we add ECAPA similarity as a second speaker measure, so a gain cannot come only from the official scorer;
+(viii)~speaker A's 34\,s enrollment was cut at a sentence boundary to 24.1\,s;
+(ix)~no synthetic or generated data is used as training or test data: all data is real recorded speech.

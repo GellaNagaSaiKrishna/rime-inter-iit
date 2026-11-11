@@ -1,0 +1,19 @@
+% Rubric: Revised plan (part of 10 points): failure analysis and a plan that follows from it.
+\section{Failure Analysis and Revised Plan}
+\label{sec:plan}
+
+\textbf{Failure analysis.}
+F1, \emph{identity cost}: the projection costs 0.027 WavLM-SV on FLEURS (0.888 vs 0.915) and lowers ECAPA similarity before selection (0.560 vs 0.599), so the 6 removed directions carry some identity, not only language. A linear method cannot separate the two when they share directions.
+F2, \emph{residual wrong language}: Hindi-enrolled speakers cloned into English still drift to Hindi in 3 of 40 items, almost unchanged from the baseline's 4, and even ICL-only keeps 2. For this direction the leak is in the audio prompt, not the speaker memory.
+F3, \emph{accent not fixed by selection}: best-of-4 raised Hindi aspiration losses (18 to 25 of 200) because its MMS-CER judge does not penalise a lost aspiration that still decodes to a plausible word.
+F4, \emph{measurement limits}: our own set is saturated (baseline at the real-recording ceiling), FLEURS has no same-speaker ceiling, and listener measures (naturalness, pronunciation; 1.5 of 5 points) are not yet estimated.
+F5, \emph{confound}: each FLEURS language was recorded under different conditions, so the probe may partly learn channel, not language; the projection could remove channel cues too.
+F6, \emph{coverage}: Maya3 has no Maithili, which the Part 1 voice-gain test needs.
+
+\textbf{Plan, in priority order, each item following from a failure.}
+(1)~F1: replace the linear projection with a small trained adapter on the speaker path (frozen after training, allowed by the rules), trained with a language-adversarial loss through gradient reversal~\cite{zhang2019fluent} and an ECAPA consistency loss~\cite{yourtts}. Target: FLEURS WavLM-SV $\geq$ 0.91 at CER $\leq$ 0.06, i.e. close the identity gap while keeping the intelligibility gain.
+(2)~F5: retrain the projection and the adapter on IndicVoices-R~\cite{indicvoicesr} (10{,}496 speakers, 22 languages, varied channels; Maithili excluded, since Vaani is the only allowed Maithili source), and report language-ID accuracy within a single channel to separate language from channel.
+(3)~F2: control the prompt for into-English cases: test a target-language-tag emphasis and a prompt window chosen for low source-language specificity, following VALL-E~X~\cite{vallex}.
+(4)~F3: make selection accent-aware by adding the Part 4 minimal-pair pronunciation scorer to the best-of-N judge, and keep best-of-N only where it pays.
+(5)~F4: record 5 or more additional team speakers, at least 3 female, and score all systems with the Part 4 naturalness and pronunciation evaluator as a listener proxy.
+(6)~F6: LoRA-fine-tune~\cite{lora} Maya3 on the Part 1 Maithili manifest, twice with an identical recipe (our pipeline vs the baseline manifest) for the voice-gain test, and check that Hindi, Tamil and English do not degrade.

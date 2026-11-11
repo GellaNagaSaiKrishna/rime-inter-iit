@@ -1,0 +1,15 @@
+% Rubric: Baselines and evaluation setup (5 points).
+\section{Baselines and Evaluation Setup}
+\label{sec:setup}
+
+\textbf{Baseline running for every part.} This report covers Part 2, our lead part; Parts 1, 3 and 4 have their own baselines in the team report. The Part 2 baseline above runs end to end on both dev sets. The same Maya3 voice is the voice system behind the Part 3 baseline.
+
+\textbf{Development data (all real recordings).}
+\emph{Own}: 3 consenting adult speakers not in any public dataset, enrolled in Hindi (A, 24.1\,s), Tamil (B, 28.5\,s) and English (C, 25.3\,s). Each reads 10 sentences (9--20 words) in each other language, giving 60 items with same-speaker real references. These are also our contributed test set.
+\emph{FLEURS}: 12 public speakers from the FLEURS~\cite{fleurs} test split (CC-BY-4.0), 4 per enrollment language, 2 female and 2 male; each enrollment is one real 21--25\,s utterance. Each speaker is cloned into 10 parallel sentences in each other language: 240 items, 80 per target language. This set adds what our own set lacks: female voices, more speakers and a different recording channel. It has no same-speaker target-language reference, so it ranks systems but gives no ceiling.
+
+\textbf{Measures.} Official: speaker similarity, the WavLM-base-plus-sv~\cite{wavlm} cosine between the whole enrollment clip and the output; intelligibility, the Whisper-large-v3~\cite{whisper} CER. Both are computed per target language and averaged over Hindi, Tamil and English with equal weight. The ceiling is the same measure on real recordings (own set). Extra: ECAPA cosine as an independent speaker check, and held-out language-ID and gender-ID accuracy of a fresh linear probe on the (projected) embeddings, to verify what INLP removes.
+
+\textbf{Controlled comparisons.} All systems share the checkpoint, sampler, text normaliser, prompt window, prompt transcript and per-item seeds. The INLP systems differ from the baseline \emph{only} in the speaker-memory vector; ICL-only differs only by dropping it; best-of-4 differs only by selection. We report 95\% bootstrap confidence intervals and paired bootstrap tests against the baseline on identical items.
+
+\textbf{Errors divided by category.} Each output is tagged: \emph{wrong language} (Whisper language ID differs from the target); \emph{content failure} (CER$>$0.5); \emph{mispronunciation} (0.15$<$CER$\leq$0.5); \emph{accent error}, a native contrast lost: a Hindi aspirated word heard with the plain stop (\foreignlanguage{hindi}{घंटे}, \textit{ghaṇṭe}, ``hours'', heard as \textit{gaṇṭe}) or a Tamil \foreignlanguage{tamil}{ழ} word heard with \foreignlanguage{tamil}{ல}/\foreignlanguage{tamil}{ள} (\foreignlanguage{tamil}{மழை}, \textit{mazhai}, ``rain'', heard as \foreignlanguage{tamil}{மலை}, \textit{malai}, ``hill'').
