@@ -2,28 +2,96 @@
 \section{Part 2: My Voice, My Languages (Lead Part)}
 \label{sec:part2}
 
-State the task, why it is hard, how it is scored, and what this part contributes, in 3 to 5 sentences.
+From at most 30\,s of a person speaking Hindi, Tamil or English, the system must speak Hindi, Tamil, English and Maithili in that voice, with native-like pronunciation. It is hard because each speaker's recordings are in one language, so identity and language are entangled: Tamil has no aspirated stops, and Hindi lacks \foreignlanguage{tamil}{ழ} (\textit{zha}). Outputs are scored per target language by WavLM-SV~\cite{wavlm} similarity to the enrollment clip, Whisper-large-v3~\cite{whisper} CER and listener ratings of naturalness and pronunciation, each relative to the speaker's real recordings. We contribute a language-neutral speaker embedding for a frozen Indic cloner, which halves CER on unseen speakers, together with a two-part dev set and an accent-error measure.
 
 % Rubric: Problem Framing and Prior Work (10 points).
 \subsection{Prior Work, Gap, and Hypothesis}
 \label{sec:part2_framing}
-
-Summarize prior work and name the precise gap. State the contribution, the testable hypothesis, and the reason it should work.
+Zero-shot cloners condition on a speaker embedding, on an in-context audio prompt (VALL-E~X~\cite{vallex}), or on both, as in Maya3~\cite{maya2native}, an open Indic codec language model whose speaker memory is an ECAPA-TDNN~\cite{ecapa} embedding. VALL-E~X found that the prompt's language leaks a foreign accent and added a language-ID token against it. Zhang et al.~\cite{zhang2019fluent} disentangled speaker from language by adversarial training inside the TTS model. Iterative nullspace projection (INLP)~\cite{inlp} removes a chosen attribute from fixed vectors by repeatedly projecting out the directions a linear classifier uses to predict it.
+\textbf{Gap:} no work measures whether the speaker embedding of an Indic cloner encodes language, or removes it without retraining the model; prior cross-lingual cloning studies also do not cover Hindi--Tamil--English. Our phase-1 ablation on our own speakers showed that dropping Maya3's speaker memory lowered Hindi CER from 0.038 to 0.026 ($p{=}0.009$) at a 0.011 similarity cost, while dropping the audio prompt changed nothing, so the problem sits in the speaker memory.
+\textbf{H1:} the ECAPA embedding of an enrollment clip predicts its language far above chance.
+\textbf{H2:} projecting language out of it lowers target-language CER at a smaller similarity cost than removing the speaker memory.
+\textbf{Why it should work:} a language cue in the speaker memory pulls every generated frame toward the source language's sounds. INLP removes only the few directions that predict language, so identity cues that vary within a language (pitch range, timbre, gender) survive.
 
 % Rubric: Your Choices. Where the problem statement is silent, state the choice and the reason.
 \subsection{Method and Choices}
 \label{sec:part2_method}
-
-Describe the method. List each choice the problem statement leaves open, and the reason for it.
+\emph{Baseline:} the Maya3 zero-shot clone as documented (mode \texttt{icl\_spk}: a 5--10\,s enrollment window with its transcript as an audio prompt, plus that window's ECAPA embedding as speaker memory), one sample per item.
+\emph{Architecture route (language-neutral speaker conditioning):} we extract ECAPA embeddings of 1{,}010 real FLEURS~\cite{fleurs} dev utterances (hi, ta, en), hold out 20\%, and run INLP. At inference the speaker memory is replaced by its projected, renormalised version; the audio prompt, transcript, checkpoint and seed are unchanged, so the comparison isolates the speaker memory. The number of iterations $k$ is fixed by a rule set before synthesis: the fewest iterations bringing held-out language-ID accuracy within 5 points of chance.
+\emph{Post-processing route (refine after generation):} 4 samples with different seeds; we keep the one with the highest ECAPA cosine to the enrollment minus the CER of a second ASR model (MMS-1b~\cite{mms}). Both judges differ from the official scorers, so selection cannot fit them.
+\emph{Current system} = INLP + best-of-4.
+\textbf{Our choices:} (i)~Maya3 as baseline, the strongest public model we found that both clones from audio and speaks hi, ta and en; (ii)~the prompt transcript comes from Whisper, since the system sees only audio; (iii)~the projection is learned on FLEURS dev and tested on FLEURS test and our speakers, so no speaker overlaps; (iv)~Whisper's language is forced to the target, and unforced language ID only flags wrong-language outputs, with Urdu counted as Hindi; (v)~numbers in texts are written as words; (vi)~ECAPA similarity is reported as an independent speaker check; (vii)~speaker A's 34\,s enrollment was cut at a sentence boundary to 24.1\,s; (viii)~only real recorded speech is used.
 
 % Rubric: Baselines and Evaluation Setup (5 points). Test set quality is scored separately (5 points).
 \subsection{Baselines and Evaluation}
 \label{sec:part2_eval}
-
-Describe the baseline and how each measure is computed. Describe the controlled comparisons, the error categories, and the contributed test set.
+\emph{Own set} (our contributed test set): 3 consenting adult speakers enrolled in Hindi, Tamil and English (24--29\,s), each reading 10 sentences in each other language, with same-speaker references (60 items). \emph{FLEURS set}: 12 public speakers (6 female, 6 male; 4 per enrollment language), one 21--25\,s enrollment each, cloned into 10 parallel sentences in each other language (240 items). It adds female voices and more speakers, but has no ceiling.
+\emph{Measures:} the official ones, per target language and averaged over hi, ta and en, with 95\% bootstrap confidence intervals and one-sided paired bootstrap tests on identical items. All systems share checkpoint, prompt, transcript and seeds, so each differs from the baseline in exactly one factor.
+\emph{Error categories:} wrong language (Whisper language ID differs from the target); content failure (CER$>$0.5); mispronunciation (0.15$<$CER$\leq$0.5); accent error (a Hindi aspirated word or a Tamil \foreignlanguage{tamil}{ழ} word heard with the merged sound).
 
 % Rubric: Early Results and Revised Plan (10 points). Numbers must match results.csv.
 \subsection{Results, Failures, and Plan}
 \label{sec:part2_results}
+\begin{table}[t]
+  \caption{Part 2 on dev data. Sim.\ = WavLM-SV, CER = Whisper; averages over hi, ta, en. WL = wrong-language outputs of 240. $^{*}$: paired $p<0.05$ vs baseline.}
+  \label{tab:p2}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{lccccc}
+    \toprule
+    & \multicolumn{3}{c}{FLEURS (240)} & \multicolumn{2}{c}{Own (60)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-6}
+    System & Sim.\,$\uparrow$ & CER\,$\downarrow$ & WL\,$\downarrow$ & Sim.\,$\uparrow$ & CER\,$\downarrow$ \\
+    \midrule
+    Real (ceiling) & -- & -- & -- & 0.970 & 0.039 \\
+    Baseline (Maya3) & 0.915 & 0.119 & 38 & 0.973 & 0.022 \\
+    No speaker memory & 0.842$^{*}$ & 0.047$^{*}$ & 2 & 0.960$^{*}$ & 0.022 \\
+    INLP-3 & 0.882$^{*}$ & 0.073$^{*}$ & 8 & 0.973 & 0.020 \\
+    Baseline + best-of-4 & 0.920$^{*}$ & 0.082$^{*}$ & 33 & 0.972 & 0.021 \\
+    \textbf{Current} & 0.888$^{*}$ & \textbf{0.059}$^{*}$ & \textbf{5} & 0.972 & \textbf{0.018}$^{*}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-Report results against the baseline on development data and give error counts by category. State the failures and the plan that follows from them.
+\begin{table}[t]
+  \caption{Baseline vs current per target language, pooled over both dev sets (100 items each); the rows submitted in results.csv.}
+  \label{tab:p2lang}
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Similarity\,$\uparrow$} & \multicolumn{2}{c}{CER\,$\downarrow$} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Target & Baseline & Current & Baseline & Current \\
+    \midrule
+    Hindi & 0.917 & 0.890 & 0.107 & \textbf{0.067} \\
+    Tamil & 0.906 & 0.868 & 0.178 & \textbf{0.073} \\
+    English & 0.958 & 0.957 & 0.014 & 0.013 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Errors by category on FLEURS (outputs of 240): wrong language, content failure, mispronunciation, accent error.}
+  \label{tab:p2err}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    System & Wrong & Content & Mispr. & Accent \\
+    \midrule
+    Baseline & 38 & 6 & 45 & 17 \\
+    INLP-3 & 8 & 1 & 23 & 15 \\
+    Current & 5 & 0 & 15 & 22 \\
+    No speaker memory & 2 & 0 & 6 & 16 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{H1 holds.} A linear probe predicts the enrollment language from ECAPA with 99.5\% held-out accuracy (chance 39\%). INLP lowers it to 63.5\%, 53.5\% and 42.5\% after 1, 2 and 3 iterations (2, 4 and 6 of 192 dimensions removed), while gender stays 100\% predictable, so the rule selects $k{=}3$.
+\textbf{H2 holds} (Table~\ref{tab:p2}). On FLEURS, INLP-3 alone cuts CER by 39\% (0.119 to 0.073) and wrong-language outputs from 38 to 8, at 45\% of the similarity cost of removing the speaker memory entirely and 15\% of its ECAPA-similarity cost. Adding best-of-4 gives the current system: CER halves to 0.059, wrong-language outputs fall to 5, and ECAPA similarity equals the baseline's (0.594 vs 0.599, $p{=}0.87$), with a remaining WavLM-SV cost of 0.027. On our own speakers, where the baseline already meets the ceiling, similarity is unchanged and CER drops from 0.022 to 0.018, and Hindi CER from 0.038 to 0.026 ($p{=}0.002$). Table~\ref{tab:p2lang} gives the per-language rows: the gain is in Hindi and Tamil, and English is unchanged.
+\textbf{Where the gain comes from.} 29 of the baseline's 38 wrong-language outputs are English-enrolled speakers cloned into Tamil (18) or Hindi (11), who come out sounding English; the current system has none. Baseline errors also concentrate in female voices (CER 0.169 vs 0.070 for male), a failure our all-male own set could not show; the current system closes the gap (0.060 vs 0.058).
+\textbf{Failures} (Table~\ref{tab:p2err}): (F1)~a WavLM-SV cost of 0.027, since some removed directions carry identity; (F2)~Hindi-to-English drift persists (3 of 40 items), and since it remains without the speaker memory it comes from the audio prompt; (F3)~best-of-4 raised accent errors (Hindi aspiration losses 18 to 25 of 200 words) because its ASR judge does not penalise a lost aspiration; (F4)~our own set is saturated and FLEURS has no ceiling; (F5)~each FLEURS language has its own recording conditions, so language may be confounded with channel.
+\textbf{Plan}, each step following from a failure: (1)~F1: replace the linear projection with a small frozen adapter trained with a language-adversarial loss~\cite{zhang2019fluent} plus a speaker-consistency loss, aiming for WavLM-SV $\geq$0.91 at CER $\leq$0.06; (2)~F5: retrain on a larger multi-channel Indian corpus (IndicVoices-R~\cite{indicvoicesr}), excluding Maithili, and test language-ID within one channel; (3)~F2: target-language prompt control following VALL-E~X~\cite{vallex}; (4)~F3: accent-aware selection with the Part~4 minimal-pair scorer; (5)~F4: record more speakers, at least 3 female; (6)~LoRA~\cite{lora} fine-tuning of Maya3 on the Part~1 Maithili manifest for the voice-gain test.
