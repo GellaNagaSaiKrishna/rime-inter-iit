@@ -266,3 +266,21 @@ All dev and test data is our own recorded speech. No generated or synthetic data
 | Old Kokoro trial (not used) | `Part-2/kokoro_trial_oct27/` |
 | Test set | `Rime/part2_test_set.zip` (goes under `part2/` in the team `test_set.zip`) |
 | GPU outputs (audio) | server `/mnt/HDD/rime/saikrishna/out/gen/` |
+
+---
+
+## Part 2 submission files (`Part-2/part-2 submissions/`)
+
+These follow the mid-term submission guidelines (sections 1.1-1.3 and 2.1). The folder holds only the files that go
+into the submission, because extra files are penalised.
+
+| File | Rule it follows |
+|---|---|
+| `report.pdf` | the Part 2 report (`midterm phase-2/report/main.pdf`). It is 4 pages, so it fits the 6-page limit once merged into the team report. It covers problem framing, baselines and evaluation, early results, revised plan and our choices. It names only team code 3089, and its PDF metadata has no IIT name. |
+| `results.csv` | UTF-8 with a header; one row per number; columns `track,part,language,system,measure,value,n_items`. Rows: Part 2 baseline vs current, for hi/ta/en, for `speaker_similarity` and `intelligibility`, on the pooled dev data (100 items per language). |
+| `test_set.zip` | **kept outside git** (it holds the speakers' voice recordings). Location: `Rime/part-2 submissions/test_set.zip` on the team laptop, a copy of `part2_test_set.zip`. Layout: `part2/inputs/` (3 enrollment clips of 10-30 s, `enrollment.csv`, `sentences.csv`) and `part2/answers/` (60 reference WAVs, `references.csv`). No consent forms. |
+
+For the final upload, merge these into the team package `3089_midterm.zip`, which must contain only these three items:
+- `report.pdf`: the team report, with this Part 2 section inside it;
+- `results.csv`: the team file, with these 12 Part 2 rows added;
+- `test_set.zip`: with `part2/` at its top level, next to `part1/`, `part3/` and `part4/`.
