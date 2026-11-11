@@ -74,7 +74,8 @@ def lid(p):
 
 
 for r in rows:
-    r["detected_lang"] = lid(path(r["system"], r))
+    # Whisper often labels spoken Hindi as Urdu (near-identical speech); count ur as hi.
+    r["detected_lang"] = {"ur": "hi"}.get(lid(path(r["system"], r)), lid(path(r["system"], r)))
 
 ASP = {"ख": "क", "घ": "ग", "छ": "च", "झ": "ज", "ठ": "ट", "ढ": "ड", "थ": "त", "ध": "द", "फ": "प", "भ": "ब"}
 ZHA = {"ழ": ("ல", "ள")}

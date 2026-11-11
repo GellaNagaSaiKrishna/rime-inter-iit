@@ -1,0 +1,62 @@
+{
+ "n_train": 810,
+ "n_test": 200,
+ "chance_lang": 0.39,
+ "chance_gender": 0.58,
+ "iters": [
+  {
+   "k": 0,
+   "dims_removed": 0,
+   "lang_acc": 0.995,
+   "gender_acc": 1.0
+  },
+  {
+   "k": 1,
+   "dims_removed": 2,
+   "lang_acc": 0.635,
+   "gender_acc": 1.0
+  },
+  {
+   "k": 2,
+   "dims_removed": 4,
+   "lang_acc": 0.535,
+   "gender_acc": 1.0
+  },
+  {
+   "k": 3,
+   "dims_removed": 6,
+   "lang_acc": 0.425,
+   "gender_acc": 1.0
+  },
+  {
+   "k": 4,
+   "dims_removed": 8,
+   "lang_acc": 0.34,
+   "gender_acc": 1.0
+  },
+  {
+   "k": 5,
+   "dims_removed": 10,
+   "lang_acc": 0.37,
+   "gender_acc": 0.99
+  },
+  {
+   "k": 6,
+   "dims_removed": 12,
+   "lang_acc": 0.345,
+   "gender_acc": 0.975
+  },
+  {
+   "k": 7,
+   "dims_removed": 14,
+   "lang_acc": 0.325,
+   "gender_acc": 0.895
+  },
+  {
+   "k": 8,
+   "dims_removed": 16,
+   "lang_acc": 0.39,
+   "gender_acc": 0.8
+  }
+ ]
+}

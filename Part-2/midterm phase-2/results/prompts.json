@@ -1,0 +1,167 @@
+{
+ "Fhi1": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fhi1.wav",
+  "lang": "hi",
+  "gender": "female",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "हालांकि डाइनासोर के पंखों के शाफ्ट पूरी तरह से विकसित नहीं होते हैं और उन्हें रैचिक कहा जाता है।",
+  "preset": "Vaidehi"
+ },
+ "Fhi2": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fhi2.wav",
+  "lang": "hi",
+  "gender": "female",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "समाजी करण के महत्व को सपश्ट करने के लिए इस्तेमाल किये जाने वाले सबसे आम तरीकों में से कुछ बच्चों के दुरभाग्यादार",
+  "preset": "Vaidehi"
+ },
+ "Fhi3": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fhi3.wav",
+  "lang": "hi",
+  "gender": "male",
+  "window": [
+   4.61,
+   11.35
+  ],
+  "text": "श्वाजनेगर ने कानून में एक बील पर हत्ता क्या किये जो",
+  "preset": "Anirban"
+ },
+ "Fhi4": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fhi4.wav",
+  "lang": "hi",
+  "gender": "male",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "उन्ने इस्तपा दे दिया है मंत्रिमंडल में उनकी जगह सांसत एड डेवी लेंगे",
+  "preset": "Anirban"
+ },
+ "Fta1": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fta1.wav",
+  "lang": "ta",
+  "gender": "female",
+  "window": [
+   0.0,
+   7.58
+  ],
+  "text": "மிகவும் எழுதில் பிறக்கூடிய தாவர வளங்களானது, இளைகளிலும் பயரு வகைகளிலும் கிடைக்கும் புரதங்கள்தான்.",
+  "preset": "Vaidehi"
+ },
+ "Fta2": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fta2.wav",
+  "lang": "ta",
+  "gender": "female",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "பெரி இன்றிரவு காகசின் முடிவுகளை மதிப்பிடுவதற்காக டெக்சாக்ஸ்குக்கு திரும்புவேன் இந்த பந்தையத்தில் எனக்கு ஒரு பாதை இருக்கிறது.",
+  "preset": "Vaidehi"
+ },
+ "Fta3": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fta3.wav",
+  "lang": "ta",
+  "gender": "male",
+  "window": [
+   0.0,
+   8.22
+  ],
+  "text": "வலைப் பதிவுகளின் சரியான பயன்பாடு மானவர்களை மேலும் விமர்சகர்களாகவும் பகுத்தாய்பவர்களாகவும் ஆக்கும்",
+  "preset": "Anirban"
+ },
+ "Fta4": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fta4.wav",
+  "lang": "ta",
+  "gender": "male",
+  "window": [
+   15.93,
+   22.2
+  ],
+  "text": "ப்ளாக்ஸ்டோப் அரிசோனாவில் இருக்கும் வட அரிசோன பல்களை கலகத்தின் கிலென் குஜிங்",
+  "preset": "Anirban"
+ },
+ "Fen1": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fen1.wav",
+  "lang": "en",
+  "gender": "female",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "However, these plans were rendered obsolete nearly overnight when over 80,000 soldiers from the Soviet Union Red Army entered and created the Bolshevik",
+  "preset": "Vaidehi"
+ },
+ "Fen2": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fen2.wav",
+  "lang": "en",
+  "gender": "female",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "Dr. Mella Balasubramanian, 29, was found in Blue Ash, Ohio,",
+  "preset": "Vaidehi"
+ },
+ "Fen3": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fen3.wav",
+  "lang": "en",
+  "gender": "male",
+  "window": [
+   0.0,
+   7.83
+  ],
+  "text": "Entertainment news website TMZ understands the photographer stopped his vehicle on the other side of",
+  "preset": "Anirban"
+ },
+ "Fen4": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/Fen4.wav",
+  "lang": "en",
+  "gender": "male",
+  "window": [
+   0.0,
+   7.76
+  ],
+  "text": "The word civilization comes from the Latin civilis meaning civil.",
+  "preset": "Anirban"
+ },
+ "A": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/A.wav",
+  "lang": "hi",
+  "gender": "male",
+  "window": [
+   0.0,
+   6.94
+  ],
+  "text": "रविवार को मैं आम तोर पर देर से उठता हूँ फिर आराम से चाय पीता हूँ और अकबार पढ़ता हूँ",
+  "preset": "Anirban"
+ },
+ "B": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/B.wav",
+  "lang": "ta",
+  "gender": "male",
+  "window": [
+   0.0,
+   9.33
+  ],
+  "text": "நாயற்றுக்குழமை நான் புதுவாக கொஞ்சம் தாமதமாகத்தான் நிறுந்திருப்பேன் பிறகு நிதானமாக ஒரு காபி குடித்துக் கொண்டே செய்துத்தால் படிப்பேன்",
+  "preset": "Anirban"
+ },
+ "C": {
+  "path": "/mnt/HDD/rime/saikrishna/p2/gen/prompts/C.wav",
+  "lang": "en",
+  "gender": "male",
+  "window": [
+   15.37,
+   25.3
+  ],
+  "text": "There are always kids playing there and someone selling roasted corn. At night, I watch a bit of TV and try to sleep early because the week starts again the next day.",
+  "preset": "Anirban"
+ }
+}
