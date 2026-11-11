@@ -8,12 +8,18 @@
   \caption{Baseline and current results on development data.}
   \label{tab:results}
   \centering
+  \small
   \begin{tabular}{lllrrr}
     \toprule
     Part & Lang. & Measure & Baseline & Current & $n$ \\
     \midrule
     1 & -- & -- & -- & -- & -- \\
-    2 & -- & -- & -- & -- & -- \\
+    2 & hi & speaker\_similarity & 0.977 & 0.974 & 20 \\
+    2 & ta & speaker\_similarity & 0.976 & 0.973 & 20 \\
+    2 & en & speaker\_similarity & 0.969 & 0.970 & 20 \\
+    2 & hi & intelligibility & 0.038 & 0.030 & 20 \\
+    2 & ta & intelligibility & 0.021 & 0.026 & 20 \\
+    2 & en & intelligibility & 0.005 & 0.005 & 20 \\
     3 & hi-en & facts\_and\_names & 0.746 & -- & 20 \\
     3 & ta-en & facts\_and\_names & 0.363 & -- & 20 \\
     4 & -- & -- & -- & -- & -- \\
