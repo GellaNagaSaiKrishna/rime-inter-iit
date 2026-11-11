@@ -19,8 +19,7 @@ The baseline rewrites each reply with \texttt{sarvam-m} (pinned revision, 4-bit 
 \subsection{Baselines and Evaluation}
 \textbf{Dev set.} 40 replies (20 Hindi--English, 20 Tamil--English) with 105 scored items: IDs 26, amounts 22, times 18, names 16, dates 12, numbers 11. Accepted readings follow Appendix~B; ID readings are generated (letters as letter names, digits singly or in pairs, \texttt{@} as ``at (the rate)''). The answer key was drafted with AI assistance and is being checked by native speakers.
 \textbf{Measures.} Facts and names (strict, lenient) on the rewrite text and on ASR transcripts of the audio; wrong-script rate (Tamil reply rewritten into Devanagari); trap-word accuracy for romanised Hindi words that look English; time to first audio. Raw text read without rewriting is the lower reference.
-\textbf{Controlled comparison.} Every system differs only in the frontend: same dev replies, voice, reference clip, ASR and scorer.
-\textbf{Test set.} 50+50 new replies across 11 domains, 193 facts with accepted readings, 14 name recordings, and reply recordings by native bilingual speakers with signed consent. % TODO: update recording status before submission
+\textbf{Controlled comparison.} Every system differs only in the frontend: same dev replies, voice, reference clip, ASR and scorer.\textbf{Test set.} 50 Hindi--English and 50 Tamil--English replies across 11 domains, with 193 amounts, dates, times and IDs and their accepted readings, 14 name recordings, and 100 reply recordings by five native bilingual speakers (four Hindi--English, one Tamil--English) with signed consent. Each recording was transcribed with the same ASR, and every mismatch with the answer key was resolved by listening: valid readings were added, and reply text was aligned with what was read.
 
 \subsection{Results, Failures, and Plan}
 \label{sec:p3res}
