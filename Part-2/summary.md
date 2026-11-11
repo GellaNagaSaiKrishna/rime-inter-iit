@@ -276,7 +276,7 @@ into the submission, because extra files are penalised.
 
 | File | Rule it follows |
 |---|---|
-| `report.pdf` | the Part 2 section (`midterm phase-2/report/main.pdf`): no title block, about 1 page plus references, so it fits the 1.5-page Part 2 budget of the 6-page team report. It covers problem framing, baselines and evaluation, early results, revised plan and our choices. It names only team code 3089, and its PDF metadata has no IIT name. |
+| `report.pdf` | the Part 2 section (`midterm phase-2/report/main.pdf`): no title block, about 1.5 pages of content plus 8 references (2 pages in total), the Part 2 budget of the 6-page team report. It covers problem framing, baselines and evaluation, early results, revised plan and our choices. It names only team code 3089, and its PDF metadata has no IIT name. |
 | `results.csv` | UTF-8 with a header; one row per number; columns `track,part,language,system,measure,value,n_items`. Rows: Part 2 baseline vs current, for hi/ta/en, for `speaker_similarity` and `intelligibility`, on the pooled dev data (100 items per language). |
 | `test_set.zip` | **kept outside git** (it holds the speakers' voice recordings). Location: `Rime/part-2 submissions/test_set.zip` on the team laptop, a copy of `part2_test_set.zip`. Layout: `part2/inputs/` (3 enrollment clips of 10-30 s, `enrollment.csv`, `sentences.csv`) and `part2/answers/` (60 reference WAVs, `references.csv`). No consent forms. |
 
