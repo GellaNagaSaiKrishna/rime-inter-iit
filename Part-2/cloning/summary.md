@@ -68,6 +68,48 @@ tests against the baseline.
 
 ## 3. Early results
 
+### 3.1 Current system vs baseline (the early results we submit)
+
+Current is the pooled whole-clip speaker embedding plus best-of-4 selection (section 2). Both systems were scored on
+the same 60 recorded items with the official measures. Diff = current - baseline. p is a paired bootstrap p-value
+that current is *not* better than the baseline, so a small p means current is better.
+
+| Language | Measure | Baseline | Current | Diff | p | Better? | Real (ceiling) |
+|---|---|---|---|---|---|---|---|
+| hi | speaker_similarity | 0.977 | 0.974 | -0.003 | 0.90 | no (n.s.) | 0.964 |
+| ta | speaker_similarity | 0.976 | 0.973 | -0.003 | 0.88 | no (n.s.) | 0.974 |
+| en | speaker_similarity | 0.969 | 0.970 | +0.002 | 0.29 | no (n.s.) | 0.973 |
+| **avg** | **speaker_similarity** | **0.974** | **0.972** | -0.001 | 0.86 | no (n.s.) | 0.970 |
+| hi | intelligibility (CER) | 0.038 | **0.030** | **-0.008** | **0.02** | **yes** | 0.083 |
+| ta | intelligibility (CER) | 0.021 | 0.026 | +0.005 | 0.85 | no (n.s.) | 0.026 |
+| en | intelligibility (CER) | 0.005 | 0.005 | 0.000 | 1.00 | no change | 0.009 |
+| **avg** | **intelligibility (CER)** | **0.021** | **0.020** | -0.001 | 0.33 | no (n.s.) | 0.039 |
+
+n = 20 items per language and 60 for avg. n.s. = not significant at p < 0.05.
+
+Rows submitted in `results.csv` (`results/results_part2.csv`):
+
+```
+track,part,language,system,measure,value,n_items
+1,2,hi,baseline,speaker_similarity,0.977,20
+1,2,hi,current,speaker_similarity,0.974,20
+1,2,ta,baseline,speaker_similarity,0.976,20
+1,2,ta,current,speaker_similarity,0.973,20
+1,2,en,baseline,speaker_similarity,0.969,20
+1,2,en,current,speaker_similarity,0.970,20
+1,2,hi,baseline,intelligibility,0.038,20
+1,2,hi,current,intelligibility,0.030,20
+1,2,ta,baseline,intelligibility,0.021,20
+1,2,ta,current,intelligibility,0.026,20
+1,2,en,baseline,intelligibility,0.005,20
+1,2,en,current,intelligibility,0.005,20
+```
+
+**In one line:** current matches the baseline on voice similarity and improves Hindi intelligibility by 21% relative
+(CER 0.038 -> 0.030). It is not better overall and costs 4x synthesis time.
+
+### 3.2 All systems (ablations and control)
+
 In the table, * marks a paired difference from the baseline with p < 0.05.
 
 | System | Sim. avg | Sim. hi | Sim. ta | Sim. en | CER avg | CER hi | CER ta | CER en | Hindi aspiration lost | Tamil ழ lost |
