@@ -128,3 +128,20 @@ This log records every important technical decision, rationale, alternatives con
 - **Rationale:** Eliminates ambiguity, prevents statistical bias, and respects native speaker authority.
 - **Alternatives Considered:** Collapsing mixed language into incorrect, or assuming rules are finalized without native speaker sign-off (rejected).
 - **Evidence:** Problem Statement guidelines and team technical alignment.
+
+---
+
+### DEC-009: Stage 4 Multi-Signal Model Feature Extraction & Human Calibration Architecture
+- **Date:** 2026-11-05
+- **Status:** Final
+- **Context:** Transitioning to Stage 4 required defining the multi-signal model stack (lexical markers, Text LID, Audio LID, orthogonal ASR, CTC alignment) and formalizing the data-driven calibration methodology using native speaker audit labels.
+- **Decision:**
+  - **Morpho-Syntactic Lexical Extraction:** Implemented closed-class Maithili marker dictionary (`MAITHILI_MARKERS`) and Hindi contrastive auxiliary dictionary (`HINDI_AUX_MARKERS`), explicitly detecting the Hindi ergative case marker ('ने') which is absent in Maithili.
+  - **Acoustic LID:** Adopted Meta MMS-LID (`facebook/mms-lid-4017`) as the acoustic language identification model, extracting target Maithili softmax probability (`audio_lid_mai_prob`), Hindi probability (`audio_lid_hin_prob`), and prediction entropy.
+  - **Orthogonal ASR & Alignment:** Adopted Meta MMS-1B-All (`facebook/mms-1b-all` with `mai` adapter) for independent transcript generation, Character Error Rate (CER) calculation on Devanagari NFC-normalized text, and CTC frame-to-token lattice confidence scoring.
+  - **Human Baseline Calibration:** Built empirical precision calculator applying 95% Wilson score confidence intervals across lower, upper, and resolved bounds, primary error taxonomy breakdown, and AUC-ROC discriminative power evaluation.
+  - **Candidate Operating Point Simulation:** Operating point exploration (OP1, OP2, OP3) is restricted exclusively to the Calibration partition. Voice Gain proxy is computed strictly as $(P_{\text{cand}} / P_{\text{base}}) \times \sqrt{Y_{\text{cand}} / Y_{\text{base}}}$.
+  - **Colab GPU Batching & Checkpointing:** Configured batch chunking (500 clips per chunk) with persistent parquet checkpoints on Google Drive to ensure seamless recovery across Colab session disconnections.
+- **Rationale:** Grounding candidate filtering criteria in empirical native speaker calibration and multi-signal model consensus prevents arbitrary or biased threshold selection.
+- **Alternatives Considered:** Relying solely on Whisper (rejected due to lack of native Maithili support) or applying uncalibrated hard acoustic cutoffs (strictly prohibited).
+- **Evidence:** Problem Statement p. 8–10; DEC-006; Stage 4 technical specification.

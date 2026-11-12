@@ -1,72 +1,58 @@
-# Handoff — Session 2026-11-05 (Stage 3.2: Correctness & Reporting Fixes)
+# Handoff — Session 2026-11-05 (Stage 4: Code Integrity Corrections & Calibration Readiness)
 
 ## 1. What was done in this session
-1. **Dynamic Integrity Audit & Zero Hardcoding:**
-   - In [`src/audio/analysis.py`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/src/audio/analysis.py), implemented `compute_integrity_audit(df)`:
-     - Directly computes exact counts for `file_exists` (missing files), `audio_sha256` vs `actual_audio_sha256` (hash mismatches), `decoding_success` (decode failures), `has_non_finite` (NaN/Inf samples), `is_empty` (0-sample clips), and distributions of `sample_rate`, `channels`, and `status`.
-     - Explicitly distinguishes between `[PASS]`, `[FAIL]`, and `[UNEVALUATED]` (for NaN/missing values).
-     - In `generate_markdown_report()`, every statement in Section 2 is generated directly from this computed audit, eliminating all hardcoded claims.
-2. **Evidence-Based Neutral Reporting:**
-   - Removed all unsupported qualitative assertions ("suitable for ASR fine-tuning", "comfortable digital recording range", "normal head-room", "negligible digital hard-clipping", "strong energy concentration", "correlate with listener difficulty").
-   - Replaced with strictly neutral statistical distribution descriptions (means, medians, IQRs, percentiles).
-   - Preserved explicit warning that `energy_spread_proxy_db` is a frame dynamic range proxy ($p_{90} - p_{10}$ frame dBFS), NOT a true SNR.
-3. **Robust Anomaly Ranking & Consolidated Review Table:**
-   - In `rank_exploratory_anomalies()`, missing values (NaN) are strictly excluded prior to ranking each dimension.
-   - Deterministic tie-breaking on `pair_id` ascending.
-   - Consolidated review table contains strictly unique `pair_id` entries with observational tags.
-   - No numerical composite score or defect rating column is created.
-4. **Backend Decoupling & Figure Lifecycle Safety:**
-   - In [`src/audio/plotting.py`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/src/audio/plotting.py), removed hardcoded `matplotlib.use("Agg")` so that Google Colab and Jupyter retain their native interactive/inline backend for rendering via `plt.show()`.
-   - In [`scripts/run_audio_diagnostic_analysis.py`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/scripts/run_audio_diagnostic_analysis.py), configured the headless `Agg` backend at the CLI entry point prior to importing plotting modules.
-   - Preserved clean figure lifecycle: plotting functions save and return open `Figure` objects; notebook callers display (`plt.show()`) and close them (`plt.close(fig)`); CLI callers close them immediately after saving to disk.
-5. **Markdown Report Statistical Consistency & Formatting:**
-   - In `generate_markdown_report()`, dynamically bound all Section 3 distribution table values to `stats_df` rows and columns. Replaced hardcoded ranges (e.g. `rms_dbfs` now shows empirical minimum `-48.27 dBFS` rather than `-120.0 dBFS`, and `silence_fraction` / `speech_frame_ratio` display actual data bounds rather than `[0.0, 1.0]`).
-   - Implemented adaptive formatting (`format_stat_val`) for `clipping_fraction` and other small metrics, rendering scientific notation for values `< 1e-4` and 4 decimals below `0.01`, preventing false zero-range display `[0.0, 0.00]`.
-   - Corrected Python string escape sequences for LaTeX `$r \approx 0.99$` and `$|r| \ge 0.85$` to eliminate ASCII bell `\x07` characters.
-   - Set human annotator calibration status to strictly `Pending`.
-6. **Comprehensive Unit Testing:**
-   - Added `test_report_statistics_consistency_and_escaping` and `test_correlation_reporting_and_anomaly_procedure_description`.
-   - Complete project test suite: **61 tests pass 100% OK** (19 tests in `test_audio_analysis.py`).
-7. **Final Verification & Stage 3.2 Closure:**
-   - All 28 qualifying collinear feature pairs ($|r| \ge 0.85$) explicitly reported in `audio_diagnostic_analysis_report.md`.
-   - All 145 unique anomaly clips across 7 directional extreme slices spanning 5 dimensions rigorously verified against `ranked_exploratory_review.csv` and documented.
-   - All 3 visualizations verified: `distribution_overview.png`, `correlation_heatmap.png`, `feature_scatter_plots.png`.
-   - Baseline manifest hash verified untouched: `a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d`.
-   - Updated [`docs/stage3_2_audio_diagnostic_analysis.md`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/docs/stage3_2_audio_diagnostic_analysis.md) and [`PROJECT_STATE.md`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/PROJECT_STATE.md).
+1. **Eliminated All Fabricated Data and Default Labels:**
+   - In [`notebooks/05_pipeline_development.ipynb`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/notebooks/05_pipeline_development.ipynb):
+     - Removed all logic assigning default positive human labels (`transcript_quality = Correct`, etc.). Missing annotations remain missing.
+     - Removed all logic creating fake MMS-LID predictions (`mai`, `0.90`, `0.05`). Unloaded/failed inference strictly stores `None` / `np.nan` with status `pending_gpu_inference` or explicit error.
+     - Removed all logic copying reference transcripts into ASR hypotheses or creating fake CER (`0.12`), WER (`0.20`), or CTC confidence (`0.88`).
+     - Removed arbitrary fallback baseline precision of 0.70.
+2. **Corrected CTC Metric Terminology & Documented Limitations ([`src/alignment/ctc_aligner.py`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/src/alignment/ctc_aligner.py)):**
+   - Renamed metric to `ctc_frame_max_posterior_mean`.
+   - Explicitly documented that it is the average maximum frame-level softmax posterior:
+     $$\frac{1}{T} \sum_{t=1}^T \max_c P(c \mid x_t)$$
+   - Documented blank-frame limitation (unvoiced frames emit blank token $\epsilon$ with near 1.0 probability, inflating this mean).
+   - Documented that it is NOT genuine reference-conditioned forced alignment; marked reference-trellis forced alignment as future work.
+3. **Hardened Precedence Logic & Statistical Reporting ([`src/evaluation/calibration.py`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/src/evaluation/calibration.py)):**
+   - `derive_annotation_correctness` now returns `MISSING_LABEL` when any required input is null/NaN/empty. Missing annotations are never converted into default or uncertain labels.
+   - Preserves 4 derived states for completed annotations: `CORRECT`, `INCORRECT`, `MIXED_LANGUAGE`, `UNCERTAIN`.
+   - `compute_baseline_precision_report` reports full sample breakdown (`total_sample_count`, `completed_count`, `positive_count`, `negative_count`, `mixed_count`, `uncertain_count`, `missing_label_count`). If no completed reviews exist, returns status `pending_annotations` and precision `None`.
+   - `compute_auc_roc`: returns `None` with status `insufficient_classes` when only one class is present (never returns artificial 0.50).
+   - `evaluate_signal_discriminative_power`: computes Spearman correlation via pure rank-based Pearson correlation without fragile scipy dependencies, and reports both raw and direction-adjusted correlations.
+4. **Linguistic Marker Refinement & Cautious Shared Handling ([`src/language_id/lexical_markers.py`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/src/language_id/lexical_markers.py)):**
+   - Divided markers into `MAITHILI_DISTINCTIVE_MARKERS` and `SHARED_EASTERN_INDO_ARYAN_MARKERS` (e.g. 'हम', 'अपने').
+   - Handled shared markers cautiously; documented that lexical scores are exploratory features, not automatic rejection gates.
+   - Refined Hindi ergative 'ने' handling in `score_text_lid` to avoid artificial confidence spikes.
+5. **Checkpoint Validation & Atomic Parquet Operations ([`src/utils/checkpoint.py`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/src/utils/checkpoint.py)):**
+   - Implemented `validate_checkpoint_chunk`: validates Parquet format, row count, sequence alignment, duplicate absence, and status non-nullness.
+   - Implemented `atomic_write_parquet`: writes to temporary file and renames via `os.replace` to prevent corrupted files on interrupted runs.
+   - Clarified that 500 clips is a checkpoint interval for sequential inference, not a model batch size.
+6. **Annotation Status & Partition Blocker Resolution:**
+   - Queried `app/data/annotation_lab.db`: found only 3 current completed reviews in the database out of 200 in Batch 1. Native speaker audit is incomplete.
+   - Inspected repository for partitions: confirmed NO authoritative 3-way partition currently exists.
+   - Proposed a reproducible Appendix A hash-based partition strategy (Calibration ~200, Dev ~300, Locked Holdout ~300) for user approval.
+   - Guarded `simulate_operating_point`: returns `pending_partition` until an approved partition is established.
+7. **Regression Tests:**
+   - Complete project test suite: **89 tests passing 100% OK** (`Ran 89 tests in 3.8s - OK`).
+   - Added `tests/test_checkpoint.py` and updated `tests/test_calibration.py`, `tests/test_lexical_markers.py`, and `tests/test_cer_and_alignment.py`.
+
+---
 
 ## 2. Current State
 - **Active Branch:** `daksh/rime-track1-part1-maithili`
-- **Head Commit:** `9b75298` (Pushed & tracking `origin/daksh/rime-track1-part1-maithili`)
-- **Baseline Manifest SHA-256:** `a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d` (Immutable)
-- **Git Status:** Clean, synchronized with remote upstream.
-- **Stage 3.2 Status:** COMPLETE & VERIFIED. Full dataset analysis reviewed, verified, and closed.
+- **Baseline Manifest SHA-256:** `a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d` (Immutable & Untouched)
+- **Unit Test Suite:** 89 tests passing (100% OK).
+- **Stage 4 Code Status:** Complete, verified, and hardened.
+- **Stage 4 Inference Status:** Ready for execution in Google Colab (GPU).
+- **Stage 4 Calibration Status:** PENDING human annotations and partition approval.
 
-## 3. How to Execute Stage 3.2 in Google Colab
+---
 
-### Option A: Interactive Notebook (Recommended)
-1. Mount Google Drive:
-   ```python
-   from google.colab import drive
-   drive.mount('/content/drive')
-   ```
-2. Open [`notebooks/04_audio_diagnostic_analysis.ipynb`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/notebooks/04_audio_diagnostic_analysis.ipynb) and run all cells.
+## 3. How to Execute Stage 4 Inference in Google Colab
 
-### Option B: Command Line Script
-```bash
-python scripts/run_audio_diagnostic_analysis.py \
-    --input-csv /content/drive/MyDrive/Rime_Track1_Part1/Maithili/outputs/audio_diagnostics/audio_diagnostics_baseline_full.csv \
-    --output-dir /content/drive/MyDrive/Rime_Track1_Part1/Maithili/outputs/audio_analysis
-```
-
-Expected outputs in `/content/drive/MyDrive/Rime_Track1_Part1/Maithili/outputs/audio_analysis/`:
-- `summary_statistics.csv`
-- `feature_correlations.csv`
-- `ranked_exploratory_review.csv`
-- `distribution_overview.png`
-- `correlation_heatmap.png`
-- `feature_scatter_plots.png`
-- `audio_diagnostic_analysis_report.md`
-- `distribution_overview.png`
-- `correlation_heatmap.png`
-- `feature_scatter_plots.png`
-- `audio_diagnostic_analysis_report.md`
+1. Open [`notebooks/05_pipeline_development.ipynb`](file:///Users/dakshdesai/Codes/rime-inter-iit/rime_track1_part1_maithili/notebooks/05_pipeline_development.ipynb) on Colab with a GPU runtime (T4, V100, or A100).
+2. Run Cells 1–3 to verify baseline manifest integrity and extract lexical markers across all 10,031 clips on CPU (~1-2 minutes).
+3. Run Cell 4 to execute MMS-LID sequential inference with verified atomic checkpoints every 500 clips.
+4. Run Cell 5 to execute MMS-1B-All ASR inference, CER, and CTC posterior extraction with atomic checkpoints.
+5. Run Cell 6 to compile and export `pair_diagnostics.parquet` and `pair_diagnostics.csv` to Google Drive.
+6. Cells 7–9 will inspect annotation status and partition status, transparently reporting `pending_annotations` and `pending_partition` without fabricating results.

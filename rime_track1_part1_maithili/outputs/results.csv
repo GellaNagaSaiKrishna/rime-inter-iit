@@ -1,0 +1,26 @@
+part,track,stage,category,metric_name,baseline_value,current_value,unit_or_format,status_or_notes
+Part 1,Track 1,Midterm,Dataset Integrity,total_pairs,10031,10031,count,Verified immutable (SHA-256: a5cee32e...)
+Part 1,Track 1,Midterm,Dataset Integrity,total_audio_duration_hours,18.06,18.06,hours,"Sum of verified durations (65,014.2s)"
+Part 1,Track 1,Midterm,Dataset Integrity,audio_decode_success_rate,100.0,100.0,percentage,"All 10,031 clips successfully decoded"
+Part 1,Track 1,Midterm,Dataset Integrity,audio_sha256_match_rate,100.0,100.0,percentage,0 physical hash mismatches
+Part 1,Track 1,Midterm,Dataset Integrity,non_finite_sample_rate,0.0,0.0,percentage,0 NaN or Inf audio samples
+Part 1,Track 1,Midterm,Acoustics,duration_mean_sec,6.48,6.48,seconds,Full population mean
+Part 1,Track 1,Midterm,Acoustics,duration_median_sec,5.72,5.72,seconds,IQR: 4.15s - 8.44s
+Part 1,Track 1,Midterm,Acoustics,rms_dbfs_median,-22.28,-22.28,dBFS,"Mean: -22.75 dBFS, IQR: [-25.56, -19.46]"
+Part 1,Track 1,Midterm,Acoustics,speech_frame_ratio_mean,0.763,0.763,ratio [0-1],"Median: 0.793, IQR: [0.688, 0.866]"
+Part 1,Track 1,Midterm,Acoustics,silence_fraction_median,0.141,0.141,ratio [0-1],Mean: 0.177 (< -40 dBFS threshold)
+Part 1,Track 1,Midterm,Acoustics,clipping_fraction_p99,0.0000,0.0000,ratio [0-1],Max: 0.0002; 99.8% clips have zero clipping
+Part 1,Track 1,Midterm,Acoustics,energy_spread_proxy_median_db,26.25,26.25,dB,Dynamic range proxy (p90 - p10 frame dBFS)
+Part 1,Track 1,Midterm,Linguistics,total_word_tokens,193268,193268,count,Average 19.27 words per transcript
+Part 1,Track 1,Midterm,Linguistics,maithili_marker_coverage,47.5,47.5,percentage,"4,768 clips with closed-class Maithili markers"
+Part 1,Track 1,Midterm,Linguistics,maithili_high_distinctive_rate,39.6,39.6,percentage,"3,976 clips with distinctive inflections (अछि, छथि, छल...)"
+Part 1,Track 1,Midterm,Linguistics,hindi_aux_marker_presence,23.1,23.1,percentage,"2,316 clips with Hindi copulas/auxiliaries (था, रहा...)"
+Part 1,Track 1,Midterm,Linguistics,hindi_ergative_ne_presence,3.56,3.56,percentage,357 clips with standalone Hindi ergative 'ने'
+Part 1,Track 1,Midterm,Linguistics,code_switched_transcripts,6.14,6.14,percentage,616 clips with both Maithili and Hindi markers
+Part 1,Track 1,Midterm,Linguistics,text_lid_pred_maithili_rate,41.9,41.9,percentage,"4,203 clips classified as 'mai' via lexical density"
+Part 1,Track 1,Midterm,Linguistics,text_lid_pred_undetermined_rate,35.5,35.5,percentage,"3,563 clips without distinctive closed-class markers"
+Part 1,Track 1,Midterm,Human Evaluation,audit_sample_size,200,200,clips,Deterministic Appendix A selection (seed=42)
+Part 1,Track 1,Midterm,Human Evaluation,audit_completed_reviews,3,3,reviews,Native Maithili audit actively in progress
+Part 1,Track 1,Midterm,Human Evaluation,empirical_precision_resolved_b,Pending,Pending,Wilson 95% CI,Requires completed native listener reviews; uncalibrated default prohibited
+Part 1,Track 1,Midterm,Human Evaluation,candidate_voice_gain_proxy,Pending,Pending,ratio,Pending native speaker calibration on Dev partition
+Part 1,Track 1,Midterm,Test Set,contributed_held_out_sentences,100,100,sentences,"Devanagari, 5-20 words, non-Vaani, packaged in test_set.zip"

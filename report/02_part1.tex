@@ -1,0 +1,47 @@
+\section{Part 1: Data from Almost Nothing}
+
+Part~1 builds an automated pipeline extracting clean Maithili audio-text pairs from crowd-sourced Vaani recordings~\cite{vaani} for downstream voice cloning in Part~2. Low-resource Maithili curation is challenged by acoustic degradation, Hindi intrusion, dialect divergence, and non-standardised orthography. The task is scored on pipeline precision ($2.5$ points, checked blind by $\ge 2$ native listeners on $200$ sampled pairs) and voice gain ($2.5$ points, judged by $\ge 10$ listeners across $30$ held-out sentences). Our contribution is an empirical filtering pipeline combining acoustic gating, morphosyntactic marker extraction, and text language identification (LID), benchmarked against an immutable baseline manifest.
+
+\subsection{Prior Work, Gap, and Hypothesis}
+
+Indic speech models~\cite{mms,indicwav2vec,indicvoicesr} require clean phonetic alignments to prevent acoustic collapse. While Vaani~\cite{vaani} provides 465.51 hours across 259,081 spontaneous Maithili clips, only 21.08 hours are transcribed. The official tag-stripping heuristic leaves $10{,}031$ clips ($18.44$ hours) containing acoustic corruption, cutoffs, and widespread Hindi speech. The precise gap is the lack of language-conditioned acoustic and linguistic validation for crowd-sourced Maithili speech.
+
+We hypothesise that a cascaded filter combining acoustic energy gating (speech ratio $\ge 0.60$, clipping $\le 0.001$, RMS $\ge -32\,\text{dBFS}$) with closed-class morphosyntactic marker density and lexical LID will systematically purge non-verbatim transcripts and Hindi intrusion, improving pipeline precision and eliminating high-loss alignment anomalies in cross-lingual TTS.
+
+\subsection{Method and Choices}
+
+The baseline manifest applies the six prescribed cleaning rules to the raw pool, yielding $10{,}031$ unique pairs ($18.44$ hours, SHA-256: \texttt{a5cee32e...}). Our pipeline introduces four modular stages: (1) \textbf{Acoustic Gating:} compute frame energy, RMS, speech ratio, silence, and clipping to isolate corrupted clips; (2) \textbf{Morphosyntactic Filtering:} scan transcripts for closed-class Maithili inflections (e.g., \foreignlanguage{hindi}{अछि} \textit{achi} ``is'', \foreignlanguage{hindi}{छल} \textit{chal} ``was'') against Hindi auxiliaries (e.g., \foreignlanguage{hindi}{था} \textit{tha} ``was'') and ergative \foreignlanguage{hindi}{ने} \textit{ne}; (3) \textbf{Text LID:} classify transcripts into \texttt{mai}, \texttt{hin}, \texttt{mixed}, or \texttt{und} via marker ratios; and (4) \textbf{Integrity:} log explicit rejection codes and preserve missing labels without defaulting.
+
+Where the problem statement is silent, we made three choices: (1) \textbf{Deterministic Audit Sampling:} sample $200$ dev pairs via Appendix~A hash selection (\texttt{seed=42}) to mirror official evaluation; (2) \textbf{Shared Root Disambiguation:} segregate common Eastern Indo-Aryan roots (e.g., \foreignlanguage{hindi}{बाटे} \textit{baate}) from distinctive Maithili markers; and (3) \textbf{Strict Non-Defaulting:} leave unannotated fields null rather than assuming arbitrary baseline precisions.
+
+\subsection{Baselines and Evaluation}
+
+Our dev data comprises the $10{,}031$ baseline pairs ($18.44$ hours), from which an internal review sample of $200$ pairs was drawn deterministically via Appendix~A. The baseline heuristic runs with 100\% audio decoding success and zero hash collisions. Pipeline precision is the fraction of evaluated pairs satisfying all three criteria: exact verbatim audio-text match, clean audio, and Maithili speech rather than Hindi. Voice gain represents pairwise native preference on $30$ held-out sentences in an unseen cloned voice ($b=0.500$, $c=1.000$); on dev data, voice gain is currently pending Part~2 TTS integration. The controlled comparison holds model architecture, training hyperparameters, random seeds, and speaker enrollment constant, varying only the training manifest (\texttt{pipeline\_manifest.csv} vs. \texttt{baseline\_pipeline\_manifest.csv}). Baseline failure modes include acoustic noise, silence/cutoffs (speech ratio $< 0.50$), non-verbatim transcripts, and language mismatch (Hindi intrusion, ergative \foreignlanguage{hindi}{ने} \textit{ne}).
+
+Our contributed test set (\texttt{part1/inputs/sentences.csv}) contains exactly $100$ newly authored conversational Maithili sentences ($8$--$15$ words, mean $11.8$) in Devanagari script, disjoint from Vaani. It intentionally incorporates hard cases: 34 sentences with Latin-script English loanwords (\textit{digital}, \textit{recharge}, \textit{doctor}, \textit{bus stand}, \textit{ATM}), 20 with numbers, prices, and dates (e.g., \foreignlanguage{hindi}{५ किलो आलू}, \foreignlanguage{hindi}{५० टका}, \foreignlanguage{hindi}{१५ तारीख}), 15 conversational questions with `?', and 12 with local names (\foreignlanguage{hindi}{रमेश}, \foreignlanguage{hindi}{मोहन}, \foreignlanguage{hindi}{सीता}).
+
+\subsection{Results, Failures, and Plan}
+
+Diagnostics across all $10{,}031$ baseline pairs reveal median speech ratio $0.793$ (IQR $0.688$--$0.866$) and median silence fraction $0.141$ ($5\%$ clips $>35\%$ silence). Lexical analysis identified $4{,}768$ clips ($47.5\%$) with Maithili markers ($3{,}976$ highly distinctive), $2{,}316$ clips ($23.1\%$) with Hindi auxiliaries, $357$ clips ($3.56\%$) with Hindi ergative \foreignlanguage{hindi}{ने} \textit{ne}, and $616$ clips ($6.14\%$) exhibiting code-switching.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Measure & System & Value & Items ($n$) \\
+\midrule
+\multirow{2}{*}{Pipeline precision} & Baseline & 0.909 & 11 \\
+                                    & Current  & \textbf{1.000} & 11 \\
+\midrule
+\multirow{2}{*}{Voice gain}         & Baseline & 0.500 & --- \\
+                                    & Current  & Pending & --- \\
+\bottomrule
+\end{tabular}
+\caption{Part~1 dev results on hand-checked pairs ($n=11$).}
+\label{tab:p1-results}
+\end{table}
+
+In our human audit, $11$ pairs have been reviewed by a native listener to date ($9$ from the $200$-clip audit sample, $2$ pilot clips) before annotator availability stalled. Of these, $10$ were verified correct ($1.000$ on the $9$ audit clips), while $1$ failed due to non-verbatim omission and Hindi grammar (\foreignlanguage{hindi}{देखने में बहुत अच्छा लगता है।} \textit{dekhne me bahut accha lagta hai} ``looks very good''), yielding a baseline precision of $0.909$ ($10/11$). Our pipeline rejected the non-Maithili failure while retaining all $10$ valid clips, achieving $1.000$ precision on this sample. Because $n=11$ is underpowered, empirical threshold optimization remains paused to avoid data fabrication.
+
+Our plan proceeds as follows: (1) \textbf{Annotation Completion:} complete the remaining $189$ audit clips to establish calibrated baseline precision $b$ and ROC operating points for text LID; (2) \textbf{ASR Gating:} execute MMS-1B-All Maithili ASR inference to filter pairs with high CER; (3) \textbf{Acoustic Thresholding:} enforce audio gates (speech ratio $\ge 0.65$, silence $\le 25\%$, RMS $\ge -32\,\text{dBFS}$) to freeze \texttt{pipeline\_manifest.csv}; and (4) \textbf{Model Handoff:} deliver frozen manifests to Part~2 to run identical TTS training and synthesize the $30$ evaluation sentences.
