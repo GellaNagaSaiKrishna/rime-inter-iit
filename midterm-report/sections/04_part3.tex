@@ -31,6 +31,7 @@ Our early system is a rules-only frontend: regular expressions find amounts, per
 \caption{Part 3 baseline and early own system on the dev set (lenient, share of items correct). Text = LLM rewrite; Audio = ASR transcript of the synthesised speech.}
 \label{tab:p3}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Hindi--English} & \multicolumn{2}{c}{Tamil--English} \\
@@ -38,13 +39,13 @@ Our early system is a rules-only frontend: regular expressions find amounts, per
 \midrule
 Raw text (no rewrite) & 0.12 & -- & 0.12 & -- \\
 Baseline, all facts & 0.88 & \textbf{0.75} & 0.49 & \textbf{0.36} \\
-Current: rules-only, all facts & 1.00 & \textbf{0.89} & 1.00 & 0.32 \\
-Baseline, mixed-language & 0.51 & 0.50 & 0.36 & 0.20 \\
-Current, mixed-language & 1.00 & 0.51 & 1.00 & \textbf{0.27} \\
+Current (rules), all facts & 1.00 & \textbf{0.89} & 1.00 & 0.32 \\
 \quad amounts & 0.91 & 0.91 & 0.73 & 0.64 \\
 \quad IDs & 0.92 & 0.85 & 0.46 & 0.31 \\
 \quad times & 0.88 & 0.88 & 0.20 & 0.20 \\
 \quad dates & 0.83 & 0.83 & 0.33 & 0.33 \\
+Baseline, mixed-language & 0.51 & 0.50 & 0.36 & 0.20 \\
+Current, mixed-language & 1.00 & 0.51 & 1.00 & \textbf{0.27} \\
 Wrong-script replies & 0/20 & -- & 8/20 & -- \\
 \bottomrule
 \end{tabular}
