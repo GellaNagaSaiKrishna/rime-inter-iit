@@ -11,7 +11,7 @@
     \toprule
     Part & Lang. & Measure & Baseline & Current & $n$ \\
     \midrule
-    1 & -- & -- & -- & -- & -- \\
+    1 & mai & pipeline\_precision & 0.909 & 1.000 & 11 / 10 \\
     2 & hi & speaker\_similarity & 0.917 & 0.890 & 100 \\
     2 & ta & speaker\_similarity & 0.906 & 0.868 & 100 \\
     2 & en & speaker\_similarity & 0.958 & 0.957 & 100 \\
@@ -24,40 +24,51 @@
     4 & ta & agreement\_with\_listeners & 0.495 & 0.770 & 75 \\
     4 & hi & pairwise\_ranking & 0.558 & 0.742 & 75 \\
     4 & ta & pairwise\_ranking & 0.734 & 0.895 & 75 \\
+    4 & hi & word\_identification & 0.825 & 0.975 & 80 \\
+    4 & ta & word\_identification & 0.525 & 0.700 & 80 \\
     \bottomrule
   \end{tabular}
 \end{table*}
 
 \section{Part 4: Judge Without a Jury}
 \label{sec:part4}
+% TBD marks numbers that come from runs not yet done. grep TBD before submission.
+\providecommand{\TBD}{\textbf{TBD}}
 
-Part 4 asks for an automatic evaluator that agrees with native listeners on the naturalness, pronunciation and speaker similarity of Hindi and Tamil TTS. Existing predictors were trained on non-Indian speech and listeners, and ASR round trips hide meaning-changing errors such as \foreignlanguage{hindi}{पल}/\foreignlanguage{hindi}{फल} (\textit{pal}/\textit{phal}, ``moment''/``fruit''). The evaluator is scored on other teams' test sets by Spearman agreement with two listeners per clip, word identification on minimal pairs, and pairwise ranking of systems. For naturalness we contribute a predictor calibrated on native Hindi and Tamil ratings.
-% TODO: add the pronunciation and speaker-similarity contributions and the test set.
+Part 4 asks for an automatic evaluator that agrees with native listeners on the naturalness, pronunciation and speaker similarity of Hindi and Tamil TTS. Existing predictors were trained on non-Indian speech and listeners, and ASR round trips hide meaning-changing errors such as \foreignlanguage{hindi}{पल}/\foreignlanguage{hindi}{फल} (\textit{pal}/\textit{phal}, ``moment''/``fruit''). The evaluator is scored on other teams' test sets by Spearman agreement with two listeners per clip, word identification on minimal pairs, and pairwise ranking of systems. We contribute a naturalness predictor calibrated on native Hindi and Tamil ratings and a pronunciation and minimal-pair scorer that uses no language model.
+% TODO: add the speaker-similarity contribution and the test set.
 
 \subsection{Prior Work, Gap, and Hypothesis}
 \label{sec:part4_framing}
 
 \textbf{Naturalness.} UTMOS and UTMOSv2~\cite{utmos,utmosv2} fine-tune a self-supervised (SSL) speech model~\cite{wav2vec2} on non-Indian ratings, and Cooper et al.~\cite{cooper2022generalization} showed that such predictors degrade out of domain unless given some in-domain data. IndicMOS~\cite{indicmos} excludes Tamil. The gap is that no predictor is validated against native Hindi and Tamil listeners: on MANGO~\cite{mango}, UTMOS reaches 0.087 agreement on Hindi, UTMOSv2 is below UTMOS and IndicMOS is near zero.
 \textbf{Hypothesis:} a linear head on frozen SSL features, fitted on MANGO's native ratings, agrees with held-out listeners better than UTMOS in both languages, because the features already carry quality cues and only the mapping to Indian listeners is missing.
-% TODO: pronunciation and speaker similarity.
+
+\textbf{Pronunciation.} Goodness of pronunciation (GOP) scores each phone by its acoustic posterior given the intended text~\cite{witt2000gop}. Later work replaced its acoustic model with DNNs~\cite{hu2015dnngop} and SSL models~\cite{peng2021wav2vec2mdd,kim2022ssl}, and logit-based GOP agrees best with human labels~\cite{parikh2025logitgop}. These methods and their benchmarks, such as speechocean762~\cite{speechocean762}, target non-native English learners. TTS evaluation instead uses ASR round trips with Whisper~\cite{whisper} or MMS~\cite{mms}, and minimal pairs are a standard probe of whether speech representations keep phone contrasts~\cite{schatz2013abx}.
+The gap is that no evaluator checks meaning-changing Hindi and Tamil contrasts in TTS output, and the ASR proxy hides them: on our perturbation set, Whisper CER scores a clip with one injected error above its clean version for 31\% of Hindi and 40\% of Tamil sentences.
+\textbf{Hypothesis:} scoring the audio against the intended text with a CTC model and no language model raises agreement and word identification over Whisper CER, because each character's score then depends only on its acoustic evidence, and no language model can repair a near-miss word.
+% TODO: speaker similarity.
 
 \subsection{Method and Choices}
 \label{sec:part4_method}
 
 \textbf{Naturalness.} Each clip passes once through frozen wav2vec2-base, each layer is averaged over time, and a ridge regressor maps one layer plus the UTMOS score to the mean MUSHRA rating. Grouped 5-fold cross-validation inside the training sentences picks the layer and the ridge strength. Choices: (i)~MANGO's 100 sentences per language are split 70/15/15 by sentence, so no sentence is both trained on and evaluated; (ii)~the SSL model stays frozen, as 350 training clips are too few to fine-tune it; (iii)~MANGO's 0--100 ratings are kept, with 25 points as one official point, and the two-listener measures are averaged over all of MANGO's rater pairs.
-% TODO: pronunciation and speaker similarity.
+
+\textbf{Pronunciation and minimal pairs.} MMS-1b-all~\cite{mms}, a CTC model~\cite{graves2006ctc} with Hindi and Tamil adapters, scores a clip by the mean per-character log-probability of its intended text. For a minimal-pair item we score the text with \texttt{target\_word} and with \texttt{contrast} in its place, output the likelier word, and output \textit{unclear} when the gap is below a threshold~$\tau$. Choices: (i)~text is converted to one standard Unicode form and the nukta is removed, since no tested contrast uses it; characters outside the MMS alphabet would be skipped, which happened for none of our dev items; (ii)~only the order of scores is measured, so the score is a monotone map of the log-probability to 1--5; (iii)~$\tau=0$ on our dev set, where every item has a known word, until listener labels with \textit{unclear} exist to tune it; (iv)~only the first occurrence of \texttt{target\_word} is replaced.
+% TODO: speaker similarity.
 
 \subsection{Baselines and Evaluation}
 \label{sec:part4_eval}
 
 \textbf{Naturalness.} The baseline is UTMOS, the best of UTMOS, UTMOSv2 and IndicMOS on dev. The measures are the official agreement with listeners and pairwise ranking, with their two-listener rules, and the ceiling is the agreement between the two listeners. Only the scorer changes between runs. We report all five MANGO systems (three TTS~\cite{fastspeech2,vits,styletts2}, the human recording REF and the anchor ANC) and the TTS systems alone. Ranking errors are divided by pair type: REF against TTS, ANC against TTS, and TTS against TTS.
-% TODO: pronunciation, minimal pairs, speaker similarity, contributed test set.
+
+\textbf{Pronunciation and minimal pairs.} The baselines are Whisper-large-v3 CER mapped to $1+4\max(0,1-\mathrm{CER})$ and, for minimal pairs, Whisper transcription with the nearest word chosen by edit distance, as the task notes suggest. Dev data: (a)~a perturbation set of 100 IndicVoices-R~\cite{indicvoicesr} sentences per language with 0--3 injected contrast errors, synthesised by MMS-TTS, used for the gap analysis; (b)~4 recorded minimal pairs per language, one per contrast category and held out from our test set, each rendered by the human speaker and the four test-set TTS voices (40 clips per language). We have no listener ratings yet, so every clip of (b) yields two items with known answers: its own sentence (the heard word is \texttt{target\_word}) and its partner's sentence (the heard word is \texttt{contrast}, a one-sound error). We report the official word identification over these 80 items per language and, in place of agreement, error detection: the share of clips scored higher for their own sentence than for the partner's. Only the scorer changes between runs. Errors are divided by contrast: aspiration, retroflex against dental, gemination, vowel length and nasalisation in Hindi, and the laterals \foreignlanguage{tamil}{ள}/\foreignlanguage{tamil}{ல} (\textit{\d{l}a}/\textit{la}), the nasals \foreignlanguage{tamil}{ண}/\foreignlanguage{tamil}{ன} (\textit{\d{n}a}/\textit{\b{n}a}), the rhotics \foreignlanguage{tamil}{ற}/\foreignlanguage{tamil}{ர} (\textit{\b{r}a}/\textit{ra}), \foreignlanguage{tamil}{ழ} (\textit{\b{l}a}), gemination and vowel length in Tamil.
+% TODO: speaker similarity; contributed test set.
 
 \subsubsection{TTS Systems in the Test Set}
 \label{sec:part4_systems}
 
-% TODO: name every TTS system in the Part 4 test set.
-Name every TTS system in the Part 4 test set.
+The same texts are rendered by one native human speaker per language and three TTS systems: MMS-TTS~\cite{mms}, open VITS models (\texttt{facebook/mms-tts-hin}, \texttt{facebook/mms-tts-tam}); Google Translate TTS through the gTTS library, a commercial service; and Microsoft Edge neural TTS, a commercial service, with a female and a male voice per language (\texttt{hi-IN-SwaraNeural}, \texttt{hi-IN-MadhurNeural}, \texttt{ta-IN-PallaviNeural}, \texttt{ta-IN-ValluvarNeural}). Ten minimal pairs per language, covering every contrast category, give 100 clips per language.
 
 \subsection{Results, Failures, and Plan}
 \label{sec:part4_results}
@@ -82,4 +93,23 @@ Name every TTS system in the Part 4 test set.
 
 \textbf{Naturalness.} Ours raises agreement with listeners on dev to near the ceiling (Table~\ref{tab:p4nat}) and pairwise ranking from 0.558 to 0.742 on Hindi and from 0.734 to 0.895 on Tamil; the test split agrees. Pairwise errors fall for REF (Hindi 20/60 to 0/60, Tamil 12/60 to 4/60) and ANC (34/45 to 13/45, 16/45 to 0/45) but not for TTS against TTS (16/45 to 15/45, 8/45 to 11/45). The failure is that the regressor mostly learns human against synthetic.
 \textbf{Plan.} Train with a ranking loss on within-sentence TTS pairs, add TTS systems beyond MANGO's three, pool Hindi and Tamil, then fine-tune on the organizers' ratings of our test set.
-% TODO: pronunciation, minimal pairs and speaker similarity results.
+\begin{table}[t]
+  \caption{Minimal-pair dev set (b), 80 items and 40 clips per language: word identification (Word) and error detection (Det.).}
+  \label{tab:p4pron}
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+     & \multicolumn{2}{c}{Hindi} & \multicolumn{2}{c}{Tamil} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+     & Word & Det. & Word & Det. \\
+    \midrule
+    Whisper (baseline) & 0.825 & 0.925 & 0.525 & 0.550 \\
+    CTC (ours) & \textbf{0.975} & \textbf{0.975} & \textbf{0.700} & \textbf{0.700} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Pronunciation and minimal pairs.} CTC scoring raises word identification from 0.825 to 0.975 on Hindi and from 0.525 to 0.700 on Tamil, and error detection from 0.925 to 0.975 and from 0.550 to 0.700 (Table~\ref{tab:p4pron}). Whisper answers \textit{unclear} on 13\% of Hindi and 20\% of Tamil items, when its transcript is no closer to one word of the pair than to the other. By contrast category (10 items each, so noisy), CTC fixes Hindi aspiration (6/10 to 10/10) and improves \foreignlanguage{tamil}{ழ} (3/10 to 7/10) and the Tamil nasals \foreignlanguage{tamil}{ண}/\foreignlanguage{tamil}{ன} (4/10 to 6/10). It fails on the Tamil rhotics \foreignlanguage{tamil}{ர}/\foreignlanguage{tamil}{ற}, at chance (5/10) for both methods. For CTC the two measures coincide, as both compare the likelihoods of the same two sentences.
+\textbf{Plan.} The failures are contrasts that a character-level model trained mostly on read speech barely separates. We will score phones with a cross-lingual phone recogniser~\cite{xu2022zeroshot}, add IndicConformer's CTC head, enlarge the dev set to every contrast with two-listener labels, and report per-word scores as explained scores.
+% TODO: speaker similarity results.

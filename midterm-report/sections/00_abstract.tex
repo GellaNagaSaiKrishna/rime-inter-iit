@@ -1,4 +1,4 @@
 % Plain ASCII, no citations, at most 1000 characters.
 \begin{abstract}
-State the problem, the contribution, the main baseline result, and the revised plan.
+We build a multilingual Indian voice system in four parts: curating Maithili speech from crowd-sourced recordings, cloning a voice across Hindi, Tamil, English and Maithili, speaking code-mixed amounts, dates and IDs correctly, and judging Hindi and Tamil TTS without listeners. Each part has a running baseline and a first system compared on our own development data. A cascaded acoustic and linguistic filter raises Maithili pair precision from 0.909 to 1.000 on 11 checked pairs. Removing language from the speaker embedding of a frozen Indic cloner halves CER on unseen speakers (0.119 to 0.059) at a similarity cost of 0.027. A rules-only text frontend raises facts heard correctly in Hindi-English replies from 0.746 to 0.888 but not in Tamil-English. A calibrated naturalness predictor raises Hindi agreement with listeners from 0.087 to 0.414. The revised plan targets Tamil-English speech, the similarity cost, ranking among TTS systems, and the measures that still need listeners.
 \end{abstract}
