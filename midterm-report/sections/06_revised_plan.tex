@@ -1,30 +1,9 @@
 % About 0.5 pages. Rubric: Early Results and Revised Plan (10 points).
-% The only combined results table. Numbers must match results.csv.
+% The only combined results table (Table~\ref{tab:results}). Numbers must match results.csv.
+% Its float source sits at the top of 05_part4.tex so the two-column table is not deferred past References.
 % The plan must follow from the failure analysis in each part.
 \section{Results Summary and Revised Plan}
 \label{sec:revised_plan}
 
-\begin{table}[t]
-  \caption{Baseline and current results on development data.}
-  \label{tab:results}
-  \centering
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{lllrrr}
-    \toprule
-    Part & Lang. & Measure & Baseline & Current & $n$ \\
-    \midrule
-    1 & -- & -- & -- & -- & -- \\
-    2 & hi & speaker\_similarity & 0.917 & 0.890 & 100 \\
-    2 & ta & speaker\_similarity & 0.906 & 0.868 & 100 \\
-    2 & en & speaker\_similarity & 0.958 & 0.957 & 100 \\
-    2 & hi & intelligibility & 0.107 & 0.067 & 100 \\
-    2 & ta & intelligibility & 0.178 & 0.073 & 100 \\
-    2 & en & intelligibility & 0.014 & 0.013 & 100 \\
-    3 & hi-en & facts\_and\_names & 0.746 & 0.888 & 20 \\
-    3 & ta-en & facts\_and\_names & 0.363 & 0.317 & 20 \\
-    4 & -- & -- & -- & -- & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 Summarize results against the baselines in Table~\ref{tab:results}. Rank the per-part plans by the failures they address and give the order of the remaining work.

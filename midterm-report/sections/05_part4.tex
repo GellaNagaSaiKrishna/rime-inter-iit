@@ -1,35 +1,85 @@
 % About 0.95 pages.
+% Naturalness paragraphs are written. Pronunciation, minimal pairs and speaker similarity
+% are still to be added in the marked places; keep the whole section within 0.95 pages.
+% Combined results table of Section 6. Kept here only so LaTeX places this two-column float before References.
+\begin{table*}[t]
+  \caption{Baseline and current results on development data.}
+  \label{tab:results}
+  \centering
+  \small
+  \begin{tabular}{lllrrr}
+    \toprule
+    Part & Lang. & Measure & Baseline & Current & $n$ \\
+    \midrule
+    1 & -- & -- & -- & -- & -- \\
+    2 & hi & speaker\_similarity & 0.917 & 0.890 & 100 \\
+    2 & ta & speaker\_similarity & 0.906 & 0.868 & 100 \\
+    2 & en & speaker\_similarity & 0.958 & 0.957 & 100 \\
+    2 & hi & intelligibility & 0.107 & 0.067 & 100 \\
+    2 & ta & intelligibility & 0.178 & 0.073 & 100 \\
+    2 & en & intelligibility & 0.014 & 0.013 & 100 \\
+    3 & hi-en & facts\_and\_names & 0.746 & 0.888 & 20 \\
+    3 & ta-en & facts\_and\_names & 0.363 & 0.317 & 20 \\
+    4 & hi & agreement\_with\_listeners & 0.087 & 0.414 & 75 \\
+    4 & ta & agreement\_with\_listeners & 0.495 & 0.770 & 75 \\
+    4 & hi & pairwise\_ranking & 0.558 & 0.742 & 75 \\
+    4 & ta & pairwise\_ranking & 0.734 & 0.895 & 75 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
 \section{Part 4: Judge Without a Jury}
 \label{sec:part4}
 
-State the task, why it is hard, how it is scored, and what this part contributes, in 3 to 5 sentences.
+Part 4 asks for an automatic evaluator that agrees with native listeners on the naturalness, pronunciation and speaker similarity of Hindi and Tamil TTS. Existing predictors were trained on non-Indian speech and listeners, and ASR round trips hide meaning-changing errors such as \foreignlanguage{hindi}{पल}/\foreignlanguage{hindi}{फल} (\textit{pal}/\textit{phal}, ``moment''/``fruit''). The evaluator is scored on other teams' test sets by Spearman agreement with two listeners per clip, word identification on minimal pairs, and pairwise ranking of systems. For naturalness we contribute a predictor calibrated on native Hindi and Tamil ratings.
+% TODO: add the pronunciation and speaker-similarity contributions and the test set.
 
-% Rubric: Problem Framing and Prior Work (10 points).
 \subsection{Prior Work, Gap, and Hypothesis}
 \label{sec:part4_framing}
 
-Summarize prior work and name the precise gap. State the contribution, the testable hypothesis, and the reason it should work.
+\textbf{Naturalness.} UTMOS and UTMOSv2~\cite{utmos,utmosv2} fine-tune a self-supervised (SSL) speech model~\cite{wav2vec2} on non-Indian ratings, and Cooper et al.~\cite{cooper2022generalization} showed that such predictors degrade out of domain unless given some in-domain data. IndicMOS~\cite{indicmos} excludes Tamil. The gap is that no predictor is validated against native Hindi and Tamil listeners: on MANGO~\cite{mango}, UTMOS reaches 0.087 agreement on Hindi, UTMOSv2 is below UTMOS and IndicMOS is near zero.
+\textbf{Hypothesis:} a linear head on frozen SSL features, fitted on MANGO's native ratings, agrees with held-out listeners better than UTMOS in both languages, because the features already carry quality cues and only the mapping to Indian listeners is missing.
+% TODO: pronunciation and speaker similarity.
 
-% Rubric: Your Choices. Where the problem statement is silent, state the choice and the reason.
 \subsection{Method and Choices}
 \label{sec:part4_method}
 
-Describe the method. List each choice the problem statement leaves open, and the reason for it.
+\textbf{Naturalness.} Each clip passes once through frozen wav2vec2-base, each layer is averaged over time, and a ridge regressor maps one layer plus the UTMOS score to the mean MUSHRA rating. Grouped 5-fold cross-validation inside the training sentences picks the layer and the ridge strength. Choices: (i)~MANGO's 100 sentences per language are split 70/15/15 by sentence, so no sentence is both trained on and evaluated; (ii)~the SSL model stays frozen, as 350 training clips are too few to fine-tune it; (iii)~MANGO's 0--100 ratings are kept, with 25 points as one official point, and the two-listener measures are averaged over all of MANGO's rater pairs.
+% TODO: pronunciation and speaker similarity.
 
-% Rubric: Baselines and Evaluation Setup (5 points). Test set quality is scored separately (5 points).
 \subsection{Baselines and Evaluation}
 \label{sec:part4_eval}
 
-Describe the baseline for each criterion and how each measure is computed. Describe the controlled comparisons, the error categories, and the contributed test set.
+\textbf{Naturalness.} The baseline is UTMOS, the best of UTMOS, UTMOSv2 and IndicMOS on dev. The measures are the official agreement with listeners and pairwise ranking, with their two-listener rules, and the ceiling is the agreement between the two listeners. Only the scorer changes between runs. We report all five MANGO systems (three TTS~\cite{fastspeech2,vits,styletts2}, the human recording REF and the anchor ANC) and the TTS systems alone. Ranking errors are divided by pair type: REF against TTS, ANC against TTS, and TTS against TTS.
+% TODO: pronunciation, minimal pairs, speaker similarity, contributed test set.
 
-% Required by the guidelines for Track 1.
 \subsubsection{TTS Systems in the Test Set}
 \label{sec:part4_systems}
 
+% TODO: name every TTS system in the Part 4 test set.
 Name every TTS system in the Part 4 test set.
 
-% Rubric: Early Results and Revised Plan (10 points). Numbers must match results.csv.
 \subsection{Results, Failures, and Plan}
 \label{sec:part4_results}
 
-Report results against the baseline on development data and give error counts by category. State the failures and the plan that follows from them.
+\begin{table}[t]
+  \caption{Naturalness agreement with listeners (Spearman) on the MANGO dev split, 75 clips (45 TTS only). Ceiling: listener against listener.}
+  \label{tab:p4nat}
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+     & \multicolumn{2}{c}{Hindi} & \multicolumn{2}{c}{Tamil} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+     & All & TTS & All & TTS \\
+    \midrule
+    UTMOS (baseline) & 0.087 & \textbf{0.199} & 0.495 & 0.301 \\
+    Ours & \textbf{0.414} & 0.102 & \textbf{0.770} & \textbf{0.369} \\
+    Ceiling & 0.467 & 0.322 & 0.805 & 0.489 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Naturalness.} Ours raises agreement with listeners on dev to near the ceiling (Table~\ref{tab:p4nat}) and pairwise ranking from 0.558 to 0.742 on Hindi and from 0.734 to 0.895 on Tamil; the test split agrees. Pairwise errors fall for REF (Hindi 20/60 to 0/60, Tamil 12/60 to 4/60) and ANC (34/45 to 13/45, 16/45 to 0/45) but not for TTS against TTS (16/45 to 15/45, 8/45 to 11/45). The failure is that the regressor mostly learns human against synthetic.
+\textbf{Plan.} Train with a ranking loss on within-sentence TTS pairs, add TTS systems beyond MANGO's three, pool Hindi and Tamil, then fine-tune on the organizers' ratings of our test set.
+% TODO: pronunciation, minimal pairs and speaker similarity results.
