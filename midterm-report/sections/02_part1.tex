@@ -7,9 +7,9 @@ Part~1 builds an automated pipeline extracting clean Maithili audio-text pairs f
 \subsection{Prior Work, Gap, and Hypothesis}
 \label{sec:part1_framing}
 
-Indic speech models~\cite{mms,indicwav2vec,indicvoicesr} require clean phonetic alignments to prevent acoustic collapse. While Vaani~\cite{vaani} provides 465.51 hours across 259,081 spontaneous Maithili clips, only 21.08 hours are transcribed. The official tag-stripping heuristic leaves $10{,}031$ clips ($18.44$ hours) containing acoustic corruption, cutoffs, and widespread Hindi speech. The precise gap is the lack of language-conditioned acoustic and linguistic validation for crowd-sourced Maithili speech.
+Large Indic and multilingual speech corpora filter found speech so that transcripts match the audio~\cite{mms,indicvoicesr}. While Vaani~\cite{vaani} provides 465.51 hours across 259,081 spontaneous Maithili clips, only 21.08 hours are transcribed. The official tag-stripping heuristic leaves $10{,}031$ clips ($18.44$ hours) containing acoustic corruption, cutoffs, and widespread Hindi speech. The precise gap is the lack of language-conditioned acoustic and linguistic validation for crowd-sourced Maithili speech.
 
-We hypothesise that a cascaded filter combining acoustic energy gating (speech ratio $\ge 0.60$, clipping $\le 0.001$, RMS $\ge -32\,\text{dBFS}$) with closed-class morphosyntactic marker density and lexical LID will systematically purge non-verbatim transcripts and Hindi intrusion, improving pipeline precision and eliminating high-loss alignment anomalies in cross-lingual TTS.
+We hypothesise that a cascaded filter combining acoustic energy gating (speech ratio $\ge 0.60$, clipping $\le 0.001$, RMS $\ge -32\,\text{dBFS}$) with closed-class morphosyntactic marker density and lexical LID will systematically purge non-verbatim transcripts and Hindi intrusion, improving pipeline precision.
 
 \subsection{Method and Choices}
 \label{sec:part1_method}
