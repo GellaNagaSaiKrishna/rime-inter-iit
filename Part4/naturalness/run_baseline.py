@@ -15,8 +15,12 @@ import pandas as pd
 from data import SYSTEMS, clip_level, get_split, load_mango
 from metrics import (clip_spearman, pairwise_acc, system_spearman, two_listener_pairwise_acc,
                      two_listener_spearman)
+from ridge import ridge_preds
 from scorers import SCORERS
 from volume import compare_with_original
+
+# Methods that train on MANGO's train split instead of scoring clips one by one
+TRAINED = {"ssl_ridge": ridge_preds}
 
 RESULTS = Path(__file__).parent / "results"
 # Each run gets its own folder33 here; the slow model scores stay cached in RESULTS
@@ -121,7 +125,8 @@ def start_run(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="utmosv2", choices=list(SCORERS))
+    ap.add_argument("--model", default="utmosv2", choices=list(SCORERS) + list(TRAINED),
+                    help="ssl_ridge is our method: wav2vec2 features + UTMOS, fitted on the train split")
     ap.add_argument("--langs", nargs="+", default=["hindi", "tamil"])
     ap.add_argument("--variants", nargs="+", default=["MUSHRA"],
                     help="MANGO protocol: MUSHRA, MUSHRA_DG, MUSHRA_NMR, MUSHRA_DG_NMR")
@@ -151,7 +156,11 @@ def main():
             split = get_split(clips["text_id"], lang)
 
             # Model scores; the cache is per language, so variants sharing audio reuse them
-            preds = predict_cached(args.model, lang, clips["clip_path"], args.limit, args.normalize_db)
+            if args.model in TRAINED:
+                # Fitted on this variant's train-split ratings, then scores every clip
+                preds = TRAINED[args.model](clips, split, lang)
+            else:
+                preds = predict_cached(args.model, lang, clips["clip_path"], args.limit, args.normalize_db)
 
             # One table with human score, split and model score for each clip.
             # merge keeps only matching rows, so clips skipped by --limit drop out here.

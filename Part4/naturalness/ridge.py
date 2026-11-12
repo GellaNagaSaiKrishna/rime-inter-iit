@@ -1,0 +1,133 @@
+"""Our naturalness method: a small regressor trained on MANGO's own (Indian) listener ratings.
+
+Run it with `python run_baseline.py --model ssl_ridge`.
+
+Why: UTMOS learned "what sounds natural" from English and Japanese listeners, so it misranks
+Indian speech (on Hindi it scores the human REF and the ANC anchor in the wrong order).
+Here we keep a pretrained "ear" (wav2vec2) frozen and learn only a weighted sum of its features
+on MANGO's train split, so the weights come from Indian listeners.
+
+Steps:
+  1. For every clip, average each wav2vec2 layer over time: 13 layers x 768 numbers (cached).
+  2. Features = one layer's 768 numbers, plus the UTMOS score as one extra number.
+  3. Ridge regression (a linear fit that keeps weights small) predicts the mean listener score.
+  4. The layer and the ridge strength are chosen by cross-validation inside train only,
+     with folds grouped by sentence, so dev and test are never looked at.
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+import torchaudio
+from scipy.stats import spearmanr
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from data import MANGO_REVISION
+from scorers import DEVICE
+from volume import load_audio
+
+RESULTS = Path(__file__).parent / "results"
+SSL_MODEL = "facebook/wav2vec2-base"
+SSL_REVISION = "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8"
+ALPHAS = [1, 10, 100, 1000, 10000]
+
+
+def clip_key(path):
+    """Path inside the MANGO snapshot, e.g. audios/Hindi/FS2/x.wav.
+
+    Older caches were made on a machine where MANGO lived under /root/.cache, so full
+    paths differ between caches; this part of the path is the same everywhere.
+    """
+    return str(path).split(MANGO_REVISION + "/")[-1]
+
+
+@torch.no_grad()  # We only extract features, so skip the bookkeeping that training needs
+def ssl_features(paths, lang):
+    """Time-averaged wav2vec2 hidden states for each clip: array of shape (clips, 13, 768).
+
+    Cached per language, because running the model is the slow part.
+    """
+    cache = RESULTS / f"feats_w2v2base_{lang}.npz"
+    feats = {}
+    if cache.exists():
+        saved = np.load(cache)
+        feats = dict(zip(saved["keys"], saved["feats"]))
+
+    missing = sorted({clip_key(p) for p in paths} - set(feats))
+    if missing:
+        from transformers import Wav2Vec2Model
+        model = Wav2Vec2Model.from_pretrained(SSL_MODEL, revision=SSL_REVISION).to(DEVICE).eval()
+        full_path = {clip_key(p): p for p in paths}
+        for key in missing:
+            wav, sr = load_audio(full_path[key])
+            # One channel at 16 kHz, as wav2vec2 was trained on
+            wav = torchaudio.functional.resample(wav.mean(0), sr, 16000)
+            # The base model expects each clip scaled to zero mean and unit variance
+            wav = (wav - wav.mean()) / (wav.std() + 1e-7)
+            out = model(wav[None].to(DEVICE), output_hidden_states=True)
+            # hidden_states: 13 tensors of shape (1, frames, 768); average each over time
+            feats[key] = torch.stack([h[0].mean(0) for h in out.hidden_states]).cpu().numpy()
+        RESULTS.mkdir(exist_ok=True)
+        keys = sorted(feats)
+        np.savez(cache, keys=np.array(keys), feats=np.stack([feats[k] for k in keys]))
+
+    return np.stack([feats[clip_key(p)] for p in paths])
+
+
+def utmos_scores(paths, lang):
+    """UTMOS score for each clip from the baseline's cache (run `--model utmos` first)."""
+    cache = RESULTS / f"preds_utmos_{lang}.csv"
+    if not cache.exists():
+        raise FileNotFoundError(f"{cache} is missing: run `python run_baseline.py --model utmos` first")
+    saved = pd.read_csv(cache)
+    by_key = dict(zip(saved["clip_path"].map(clip_key), saved["pred"]))
+    return np.array([by_key[clip_key(p)] for p in paths])
+
+
+def make_model(alpha):
+    # Standardise first, so the ridge penalty treats every feature the same
+    return make_pipeline(StandardScaler(), Ridge(alpha=alpha))
+
+
+def features(ssl, utmos, layer):
+    return np.column_stack([ssl[:, layer], utmos])
+
+
+def ridge_preds(clips, split, lang):
+    """Train on MANGO's train split, predict every clip. Returns columns clip_path, pred.
+
+    clips: one row per clip with clip_path, text_id and human (mean listener score).
+    split: text_id -> train/dev/test, from data.get_split.
+    """
+    df = clips.merge(split, on="text_id").reset_index(drop=True)
+    ssl = ssl_features(df["clip_path"].tolist(), lang)
+    utmos = utmos_scores(df["clip_path"], lang)
+    train = (df["split"] == "train").to_numpy()
+    y, groups = df["human"].to_numpy(), df["text_id"].to_numpy()
+
+    # Pick the layer and ridge strength with 5-fold CV inside train. Each fold holds out
+    # whole sentences, so the score measures generalisation to new sentences.
+    folds = list(GroupKFold(n_splits=5).split(np.zeros(train.sum()), groups=groups[train]))
+    best = None
+    for layer in range(ssl.shape[1]):
+        X = features(ssl[train], utmos[train], layer)
+        for alpha in ALPHAS:
+            fold_srcc = []
+            for fit_idx, val_idx in folds:
+                model = make_model(alpha).fit(X[fit_idx], y[train][fit_idx])
+                fold_srcc.append(spearmanr(model.predict(X[val_idx]), y[train][val_idx]).statistic)
+            cv = float(np.mean(fold_srcc))
+            if best is None or cv > best[0]:
+                best = (cv, layer, alpha)
+
+    cv, layer, alpha = best
+    print(f"{lang}: chose wav2vec2 layer {layer}, alpha {alpha} (train CV Spearman {cv:.3f})")
+
+    # Refit on all of train with the chosen settings, then score every clip
+    model = make_model(alpha).fit(features(ssl[train], utmos[train], layer), y[train])
+    pred = model.predict(features(ssl, utmos, layer))
+    return pd.DataFrame({"clip_path": df["clip_path"], "pred": pred})
