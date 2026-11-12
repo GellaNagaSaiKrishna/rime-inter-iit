@@ -16,6 +16,8 @@ The baseline rewrites each reply with \texttt{sarvam-m} (pinned revision, 4-bit 
 (iv)~Replies score the share of their facts that pass and are averaged with equal weight, as in the official measure.
 (v)~Durations and counts are not scored, as the problem statement does not list them.
 
+Our early system is a rules-only frontend: regular expressions find amounts, percentages, times, dates, IDs and numbers and replace each with its spoken form (Hindi number words for Hindi--English, English number words for Tamil--English, IDs as letter names and digits), leaving every other word unchanged; it uses no LLM, so it cannot translate a reply or invent a number.
+
 \subsection{Baselines and Evaluation}
 \textbf{Dev set.} 40 replies (20 Hindi--English, 20 Tamil--English) contain 105 scored items: 26 IDs, 22 amounts, 18 times, 16 names, 12 dates and 11 numbers. Accepted readings follow Appendix~B, and code generates the ID readings: letters as letter names, digits singly or in pairs, and \texttt{@} as ``at (the rate)''. The answer key was drafted with AI assistance and is being checked by native speakers.
 \textbf{Measures.} Facts and names (strict, lenient) on the rewrite and on ASR transcripts of the audio, wrong-script rate (Tamil replies rewritten into Devanagari), accuracy on romanised Hindi words that look English, and time to first audio.
@@ -37,6 +39,7 @@ The baseline rewrites each reply with \texttt{sarvam-m} (pinned revision, 4-bit 
 \midrule
 Raw text (no rewrite) & 0.12 & -- & 0.12 & -- \\
 Baseline, all facts & 0.88 & \textbf{0.75} & 0.49 & \textbf{0.36} \\
+Current: rules-only, all facts & 1.00 & \textbf{0.89} & 1.00 & 0.32 \\
 \quad amounts & 0.91 & 0.91 & 0.73 & 0.64 \\
 \quad IDs & 0.92 & 0.85 & 0.46 & 0.31 \\
 \quad times & 0.88 & 0.88 & 0.20 & 0.20 \\

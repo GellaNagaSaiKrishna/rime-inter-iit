@@ -11,5 +11,5 @@ track,part,language,system,measure,value,n_items
 1,2,ta,current,intelligibility,0.073,100
 1,2,en,baseline,intelligibility,0.014,100
 1,2,en,current,intelligibility,0.013,100
-1,3,hi-en,baseline,facts_and_names,0.746,20
-1,3,ta-en,baseline,facts_and_names,0.363,20
+1,3,hi-en,current,facts_and_names,0.8875,20
+1,3,ta-en,current,facts_and_names,0.3167,20
