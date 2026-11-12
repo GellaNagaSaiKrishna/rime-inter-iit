@@ -22,16 +22,11 @@ Zero-shot cloners condition on a speaker embedding, on an in-context audio promp
 \emph{Current system} = INLP + best-of-4.
 \textbf{Our choices:} (i)~Maya3 as baseline, the strongest public model we found that both clones from audio and speaks hi, ta and en; (ii)~the prompt transcript comes from Whisper, since the system sees only audio; (iii)~the projection is learned on FLEURS dev and tested on FLEURS test and our speakers, so no speaker overlaps; (iv)~Whisper's language is forced to the target, and unforced language ID only flags wrong-language outputs, with Urdu counted as Hindi; (v)~numbers in texts are written as words; (vi)~ECAPA similarity is reported as an independent speaker check; (vii)~speaker A's 34\,s enrollment was cut at a sentence boundary to 24.1\,s; (viii)~only real recorded speech is used.
 
-% TODO (remaining, must fix before submission): official Part 2 measures naturalness and
-% pronunciation are missing from results.csv, Tables 1-2 and the text. Either report dev proxies
-% (naturalness: Part 4 UTMOS baseline and ridge scorer on baseline/current outputs, real recordings
-% as ceiling; state they are proxies, not listener ratings) or state in X.3 that they need listener
-% ratings, were not collected before the mid-term, and how they will be measured.
 % Rubric: Baselines and Evaluation Setup (5 points). Test set quality is scored separately (5 points).
 \subsection{Baselines and Evaluation}
 \label{sec:part2_eval}
 \emph{Own set} (our contributed test set): 3 consenting adult speakers enrolled in Hindi, Tamil and English (24--29\,s), each reading 10 sentences in each other language, with same-speaker references (60 items). \emph{FLEURS set}: 12 public speakers (6 female, 6 male; 4 per enrollment language), one 21--25\,s enrollment each, cloned into 10 parallel sentences in each other language (240 items). It adds female voices and more speakers, but has no ceiling.
-\emph{Measures:} the official ones, per target language and averaged over hi, ta and en, with 95\% bootstrap confidence intervals and one-sided paired bootstrap tests on identical items. All systems share checkpoint, prompt, transcript and seeds, so each differs from the baseline in exactly one factor.
+\emph{Measures:} the official ones, per target language and averaged over hi, ta and en; naturalness and pronunciation are not scored for now, as they need listener ratings that we do not have yet. We report the rest with 95\% bootstrap confidence intervals and one-sided paired bootstrap tests on identical items. All systems share checkpoint, prompt, transcript and seeds, so each differs from the baseline in exactly one factor.
 \emph{Error categories:} wrong language (Whisper language ID differs from the target); content failure (CER$>$0.5); mispronunciation (0.15$<$CER$\leq$0.5); accent error (a Hindi aspirated word or a Tamil \foreignlanguage{tamil}{ழ} word heard with the merged sound).
 
 % Rubric: Early Results and Revised Plan (10 points). Numbers must match results.csv.
