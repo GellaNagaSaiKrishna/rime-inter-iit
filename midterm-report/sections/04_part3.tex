@@ -18,6 +18,11 @@ The baseline rewrites each reply with \texttt{sarvam-m} (pinned revision, 4-bit 
 
 Our early system is a rules-only frontend: regular expressions find amounts, percentages, times, dates, IDs and numbers and replace each with its spoken form (Hindi number words for Hindi--English, English number words for Tamil--English, IDs as letter names and digits), leaving every other word unchanged; it uses no LLM, so it cannot translate a reply or invent a number.
 
+% TODO (remaining, must fix before submission): official Part 3 measure mixed_language_reading is
+% missing from results.csv, Table 4 and the text. Either run an in-house check (two listeners answer
+% right language / same person / natural for the 40 dev replies x baseline and current), or report
+% right language from the wrong-script count as a partial proxy, or state in X.3 why it is not
+% measured yet and the plan.
 \subsection{Baselines and Evaluation}
 \textbf{Dev set.} 40 replies (20 Hindi--English, 20 Tamil--English) contain 105 scored items: 26 IDs, 22 amounts, 18 times, 16 names, 12 dates and 11 numbers. Accepted readings follow Appendix~B, and code generates the ID readings: letters as letter names, digits singly or in pairs, and \texttt{@} as ``at (the rate)''. The answer key was drafted with AI assistance and is being checked by native speakers.
 \textbf{Measures.} Facts and names (strict, lenient) on the rewrite and on ASR transcripts of the audio, wrong-script rate (Tamil replies rewritten into Devanagari), accuracy on romanised Hindi words that look English, and time to first audio.
