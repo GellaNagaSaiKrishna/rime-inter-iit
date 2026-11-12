@@ -1,21 +1,6 @@
-% About 0.4 pages with the table. Only what connects the four parts.
+% About 0.25 pages. Only what connects the four parts.
 % Part-specific framing goes in each part's opening paragraph and X.1.
 \section{Introduction}
 \label{sec:introduction}
 
-State the shared goal across the four parts and the overall contribution. Table~\ref{tab:summary} gives the gap, hypothesis, and baseline for each part.
-
-\begin{table*}[t]
-  \caption{Gap, testable hypothesis, and baseline for each part.}
-  \label{tab:summary}
-  \centering
-  \begin{tabular}{l p{0.27\textwidth} p{0.34\textwidth} p{0.2\textwidth}}
-    \toprule
-    Part & Gap in prior work & Testable hypothesis and why it should work & Baseline \\
-    \midrule
-    1 & -- & -- & -- \\
-    2 & No work measures whether the speaker embedding of an Indic cloner encodes language, or removes it without retraining the model. & Language is linearly predictable from the ECAPA speaker memory; projecting it out with INLP lowers target-language CER at a smaller similarity cost than dropping the memory, since only the few language-predictive directions are removed. & Maya3 zero-shot clone (audio prompt plus ECAPA speaker memory), one sample per item. \\
-    4 & -- & -- & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
+State the shared goal across the four parts and the overall contribution. Name each part's contribution in one sentence; gaps, hypotheses and baselines are stated in each part's X.1 and X.3.

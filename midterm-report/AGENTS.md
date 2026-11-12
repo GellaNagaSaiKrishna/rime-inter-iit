@@ -30,7 +30,7 @@
 - Structure document content modularly inside sections/ using separate section files included into main.tex using \input{sections/...}.
 - Follow the section file sequence in sections/: 00_abstract.tex, 01_introduction.tex, 02_part1.tex, 03_part2.tex, 04_part3.tex, 05_part4.tex, 06_revised_plan.tex. References follow directly.
 - Each part section opens with a 3 to 5 sentence paragraph with no heading (task, why it is hard, how it is scored, contribution), then has exactly four subsections in this order: Prior Work, Gap, and Hypothesis (X.1); Method and Choices (X.2); Baselines and Evaluation (X.3); Results, Failures, and Plan (X.4).
-- Keep part-specific framing out of 01_introduction.tex, which holds only the shared goal, the overall contribution, and the summary table. Section 06 holds the only combined results table.
+- Keep part-specific framing out of 01_introduction.tex, which holds only the shared goal and the overall contribution. There is no summary table; each part states its gap, hypothesis and baseline in X.1 and X.3. Section 06 holds the only combined results table.
 - Store all plots, diagrams, and image assets in figures/, loaded via \graphicspath{{figures/}} declared in main.tex.
 - Interspeech.cls sets the layout: A4 paper, 170 mm by 235 mm text block, two columns of 80 mm with 10 mm separation, 9 pt body text.
 - Center the paper title, author block, and full-width figures or tables across both columns.
@@ -77,7 +77,7 @@
 - The limit is 6 pages. Everything except references counts, including figures and tables. There is no appendix.
 - The organizers set no required template. Interspeech.cls is the team's choice, and the end-term report uses double-column conference format.
 - The report must explicitly cover the following:
-  - Problem framing and prior work: relevant prior work, a stated contribution, the precise gap in prior work, a testable hypothesis, and a reason why it should work (X.1 of each part and the summary table, 10 points).
+  - Problem framing and prior work: relevant prior work, a stated contribution, the precise gap in prior work, a testable hypothesis, and a reason why it should work (X.1 of each part, 10 points).
   - Baselines and evaluation setup: the baseline running for every part, how it is measured, the controlled comparisons designed, and errors divided by category (X.3 defines the categories and X.4 gives the counts, 5 points).
   - Early results: first results against the baselines on the team's own development data (X.4 and section 06, shared 10 points).
   - Revised plan: a failure analysis and a plan for the remaining work that follows from it (X.4 and section 06, shared 10 points).
