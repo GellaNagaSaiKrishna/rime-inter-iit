@@ -14,6 +14,7 @@ Runs 4 resumable stages:
 
 import gc
 import hashlib
+import io
 import os
 import re
 import sys
@@ -24,7 +25,7 @@ import numpy as np
 import pandas as pd
 import soundfile as sf
 import torch
-from datasets import load_dataset
+from datasets import Audio, load_dataset
 from transformers import AutoModel
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -65,6 +66,7 @@ def run_stage1_acoustic_funnel() -> pd.DataFrame:
     print(f"[Stage 1] Excluding {len(excluded_hashes)} baseline audio hashes. Streaming Vaani Maithili...")
 
     ds = load_dataset("ARTPARK-IISc/Vaani", "Maithili", split="train", streaming=True, token=HF_TOKEN)
+    ds = ds.cast_column("audio", Audio(decode=False))
     kept_rows = []
     scanned = 0
     t0 = time.time()
@@ -78,9 +80,18 @@ def run_stage1_acoustic_funnel() -> pd.DataFrame:
             continue
 
         audio = item.get("audio", {})
-        arr = np.asarray(audio.get("array"), dtype=np.float32)
-        sr = int(audio.get("sampling_rate", 16000))
-        if sr != 16000 or arr.ndim != 1 or len(arr) == 0:
+        raw_bytes = audio.get("bytes")
+        if raw_bytes:
+            arr, sr = sf.read(io.BytesIO(raw_bytes), dtype="float32")
+        elif audio.get("path") and os.path.exists(audio["path"]):
+            arr, sr = sf.read(audio["path"], dtype="float32")
+        else:
+            continue
+        arr = np.asarray(arr, dtype=np.float32)
+        sr = int(sr)
+        if arr.ndim > 1:
+            arr = arr.mean(axis=1)
+        if sr != 16000 or len(arr) == 0:
             continue
 
         dur = len(arr) / float(sr)
