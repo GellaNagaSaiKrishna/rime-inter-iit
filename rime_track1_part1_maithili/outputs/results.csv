@@ -19,8 +19,8 @@ Part 1,Track 1,Midterm,Linguistics,hindi_ergative_ne_presence,3.56,3.56,percenta
 Part 1,Track 1,Midterm,Linguistics,code_switched_transcripts,6.14,6.14,percentage,616 clips with both Maithili and Hindi markers
 Part 1,Track 1,Midterm,Linguistics,text_lid_pred_maithili_rate,41.9,41.9,percentage,"4,203 clips classified as 'mai' via lexical density"
 Part 1,Track 1,Midterm,Linguistics,text_lid_pred_undetermined_rate,35.5,35.5,percentage,"3,563 clips without distinctive closed-class markers"
-Part 1,Track 1,Midterm,Human Evaluation,audit_sample_size,200,200,clips,Deterministic Appendix A selection (seed=42)
-Part 1,Track 1,Midterm,Human Evaluation,audit_completed_reviews,3,3,reviews,Native Maithili audit actively in progress
-Part 1,Track 1,Midterm,Human Evaluation,empirical_precision_resolved_b,Pending,Pending,Wilson 95% CI,Requires completed native listener reviews; uncalibrated default prohibited
-Part 1,Track 1,Midterm,Human Evaluation,candidate_voice_gain_proxy,Pending,Pending,ratio,Pending native speaker calibration on Dev partition
+Part 1,Track 1,Final,Human Evaluation,audit_sample_size,200,200,clips,Deterministic Appendix A selection (seed=42)
+Part 1,Track 1,Final,Human Evaluation,audit_completed_reviews,196,196,reviews,196/200 batch1 reviews completed (115 CORRECT / 45 INCORRECT / 32 MIXED / 4 UNCERTAIN)
+Part 1,Track 1,Final,Human Evaluation,empirical_precision_resolved_b,0.5990,0.7656,ratio [0-1],Strict CORRECT: 0.5990 [0.5283-0.6657]; PS-aligned (CORRECT+MIXED): 0.7656 [0.7009-0.8200]
+Part 1,Track 1,Final,Pipeline Filtering,pipeline_manifest_ps_precision,0.7656,0.9775,ratio [0-1],OP2_DistinctiveOrCleanUND on batch1 (87/89 valid; 95% CI [0.9217-0.9938]); 4338 clips (7.56h)
 Part 1,Track 1,Midterm,Test Set,contributed_held_out_sentences,100,100,sentences,"Devanagari, 5-20 words, non-Vaani, packaged in test_set.zip"

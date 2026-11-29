@@ -212,12 +212,15 @@ class AudioLIDModelWrapper:
             exp_logits = np.exp(logits - np.max(logits))
             probs = exp_logits / np.sum(exp_logits)
 
-            id2label = self.model.config.id2label
+            id2label = getattr(self.model.config, "id2label", None) or {}
             top_idx = int(np.argmax(probs))
-            top_pred = id2label.get(top_idx, str(top_idx))
+            top_pred = id2label.get(top_idx, id2label.get(str(top_idx), str(top_idx)))
 
-            # Retrieve target language probabilities
-            label2id = getattr(self.model.config, "label2id", {})
+            # Retrieve target language probabilities (handle None label2id or string keys)
+            label2id = getattr(self.model.config, "label2id", None)
+            if not label2id and id2label:
+                label2id = {v: int(k) for k, v in id2label.items()}
+            label2id = label2id or {}
             mai_idx = label2id.get(self.target_lang)
             hin_idx = label2id.get(self.hindi_lang)
 

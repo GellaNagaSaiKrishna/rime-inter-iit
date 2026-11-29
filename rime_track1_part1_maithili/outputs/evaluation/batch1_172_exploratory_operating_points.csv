@@ -1,0 +1,5 @@
+operating_point,description,batch1_resolved_retained,batch1_yield,ps_aligned_precision,ps_aligned_ci95_low,ps_aligned_ci95_high,strict_precision,strict_ci95_low,strict_ci95_high,full_corpus_retained_clips,full_corpus_yield,full_corpus_hours,ps_gain_delta
+OP0_Baseline,"No additional filtering (10,031 baseline)",168,1.0,0.75,0.6794,0.8094,0.5952,0.5197,0.6665,10031,1.0,18.44,0.0
+OP1_Conservative_Clean,Drop clear Hindi aux (>0) + basic speech/clip gate,126,0.75,0.8492,0.7765,0.9013,0.6905,0.6051,0.7646,7617,0.7593,13.11,0.0992
+OP2_Balanced_Lexical_Audio,"Require Maithili lexical ratio >= 0.55, zero Hindi aux, speech >= 0.55",66,0.3929,1.0,0.945,1.0,0.8333,0.7257,0.9043,4086,0.4073,7.3,0.25
+OP3_High_Precision_Maithili,"Require strong Maithili lexical ratio >= 0.70, zero Hindi aux, speech >= 0.60",64,0.381,1.0,0.9434,1.0,0.8281,0.7179,0.9012,4019,0.4007,7.18,0.25

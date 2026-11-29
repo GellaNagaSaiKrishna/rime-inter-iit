@@ -1,0 +1,21 @@
+{
+  "operating_point": "OP2_DistinctiveOrCleanUND",
+  "rule": "(((maithili_distinctive_hits >= 1) & (lexical_marker_ratio >= 0.55) & (hindi_aux_marker_hits == 0)) | ((text_lid_pred == \"und\") & (~has_hindi_surface) & (audio_lid_hin_prob <= 0.20) & (asr_cer <= 0.45))) & (speech_frame_ratio >= 0.50) & (clipping_fraction <= 0.001)",
+  "baseline_manifest_clips": 10031,
+  "baseline_manifest_sha256": "a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d",
+  "pipeline_manifest_clips": 4338,
+  "pipeline_manifest_hours": 7.5615,
+  "pipeline_manifest_yield": 0.4325,
+  "pipeline_manifest_sha256": "d0b904cdf8d988d17435d71a656ee324bfa3d00f3d98cd53e0b978f67dc4d79a",
+  "batch1_eval_n_reviewed": 196,
+  "batch1_eval_n_resolved": 192,
+  "batch1_retained": 89,
+  "batch1_baseline_ps_precision": 0.7656,
+  "batch1_pipeline_ps_precision": 0.9775,
+  "batch1_pipeline_ps_ci95": [
+    0.9217,
+    0.9938
+  ],
+  "batch1_baseline_strict_precision": 0.599,
+  "batch1_pipeline_strict_precision": 0.8202
+}

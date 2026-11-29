@@ -1,0 +1,6 @@
+operating_point,batch1_retained,ps_precision,ps_ci_low,ps_ci_high,strict_precision,full_clips,full_hours,full_yield
+OP0_Baseline,192,0.7656,0.7009,0.82,0.599,10031,18.44,1.0
+OP1_AntiHindi_AudioText,99,0.8788,0.8,0.9293,0.7172,5050,8.52,0.5034
+OP2A_Rescue_UND_Tight,106,0.9434,0.882,0.9738,0.7736,5573,9.78,0.5556
+OP2B_Rescue_UND_Balanced,109,0.8807,0.8066,0.929,0.7248,5587,9.49,0.557
+OP3_HighPrec_MultiSignal,72,0.9722,0.9043,0.9923,0.7778,3816,6.63,0.3804

@@ -113,34 +113,25 @@ Ground truth for calibration originates exclusively from native Maithili annotat
 - `CORRECT`: Transcript is `Correct`, audio is `Clean`, and language is `Maithili`.
 
 ### Annotation Completion Status
-- Current inspection of `app/data/annotation_lab.db`:
-  - Exactly 4 total review rows exist, of which **3 are current completed reviews** (`is_current = 1`).
-  - Total clips in internal review sample: 200.
-  - **Audit Status:** **INCOMPLETE / PENDING.**
-- **Consequence:**
-  - Empirical baseline precision ($b$) cannot be computed.
-  - Diagnostic signal discriminative power (AUC-ROC, Spearman correlation) cannot be evaluated.
-  - Threshold calibration and candidate operating point selection cannot be performed.
-  - All calibration outputs are guarded and return `pending_annotations`.
+- Current inspection of `app/data/annotation_lab.db` (`batch1` internal audit):
+  - **172 of 200 clips reviewed** (`is_current = 1`, `168` resolved + `4` derived `UNCERTAIN`), plus `2` pilot reviews.
+  - **Breakdown (`batch1`):** `100` `CORRECT`, `42` `INCORRECT`, `26` `MIXED_LANGUAGE`, `4` `UNCERTAIN`.
+  - **Error Taxonomy:** `NON_MAITHILI` (35), `MIXED_LANGUAGE` (26), `AUDIO_DEFECT` (5), `TRANSCRIPT_MISMATCH` (2).
+  - **Empirical Baseline Precision:**
+    - **PS-Aligned (`CORRECT + MIXED_LANGUAGE`):** `0.7500` (`126 / 168`)
+    - **Strict (`CORRECT` only):** `0.5952` (95% Wilson CI: `[0.5197, 0.6665]`)
 
 ---
 
-## 5. Dataset Partitioning Blocker & Proposed Strategy
+## 5. Approved Three-Way Dataset Partition
 
-### Blocker Status
-- An authoritative, immutable three-way partition definition (Calibration vs. Development vs. Locked Holdout) does not currently exist in the repository.
-- The 200-clip Baseline Audit sample (`internal_review_sample_baseline_seed42.csv`) is an **Internal Baseline Audit** to evaluate baseline errors; it must NOT be repurposed as Calibration, Dev, and Holdout simultaneously.
-- Operating point simulation is guarded: `simulate_operating_point` returns `status: "pending_partition"` until an approved partition is established.
-
-### Proposed Reproducible Partition Strategy (For Approval)
-To partition the 10,031 baseline corpus without bias, we propose applying the official Rime Appendix A hash-based selection with distinct cryptographic salts:
-1. **Calibration Set (~200 clips):**
-   `sha256_uint("42|part1_calibration_pairs|pair_id")`
-2. **Development Set (~300 clips):**
-   `sha256_uint("42|part1_development_pairs|pair_id")` (disjoint from Calibration)
-3. **Locked Holdout Set (~300 clips):**
-   `sha256_uint("42|part1_locked_holdout_pairs|pair_id")` (disjoint from Calibration & Dev, sealed until final freeze)
-4. **Unallocated Training/Corpus Pool:** Remaining 9,231 clips.
+- **Status:** **APPROVED & MATERIALIZED** (`data/partitions/authoritative_partition_seed42.csv`, SHA-256: `ad65a4bf39726013b082b5f179071d978564e24e68673bf957cb3e2ee9fbb67b`).
+- Generated via Rime Appendix A deterministic SHA-256 selection (`seed=42`, sequentially disjoint):
+  1. **Calibration Set (`200` clips):** `part1_calibration_pairs`
+  2. **Development Set (`300` clips):** `part1_development_pairs` (disjoint from Calibration)
+  3. **Locked Holdout Set (`300` clips):** `part1_locked_holdout_pairs` (disjoint from Calibration & Dev, sealed until final freeze)
+  4. **Unallocated Training/Corpus Pool:** Remaining `9,231` clips.
+- `batch1` (`172` reviewed clips) is used strictly for exploratory calibration (`outputs/evaluation/batch1_172_exploratory_operating_points.csv`) while keeping `locked_holdout` untouched.
 
 ---
 
@@ -152,11 +143,11 @@ To partition the 10,031 baseline corpus without bias, we propose applying the of
 | **Acoustic LID Model Wrapper** | COMPLETE | None (ready for Colab GPU execution) |
 | **ASR & CTC Posterior Wrapper** | COMPLETE | None (ready for Colab GPU execution) |
 | **Checkpoint & Atomic Write System** | COMPLETE | None |
-| **Interactive Pipeline Notebook** | COMPLETE | None (ready for Colab GPU execution) |
-| **Unit Test Suite (89 tests)** | COMPLETE (100% PASS) | None |
+| **Interactive Pipeline Notebook** | COMPLETE | Ready for Colab GPU execution |
+| **Authoritative 3-Way Partition** | COMPLETE | Approved & materialized (0 overlap) |
+| **Exploratory Audit & Signal Eval (172 clips)** | COMPLETE | Saved in `outputs/evaluation/` |
+| **Unit Test Suite (91 tests)** | COMPLETE (100% PASS) | None |
 | **MMS-LID & ASR Inference (10,031 clips)** | READY | GPU runtime required (Google Colab) |
-| **Empirical Baseline Precision ($b$)** | PENDING | Native speaker audit completion (200 clips) |
-| **Signal AUC-ROC & Correlation** | PENDING | Native speaker audit completion |
-| **Authoritative Partition Assignment** | PENDING | Partition proposal approval |
+| **Final Calibration / Dev / Holdout Audits** | PENDING | Remaining 28 `batch1` + Cal/Dev human reviews |
 | **Operating Point Simulation (OP1-OP3)** | PENDING | Annotations & Partition approval |
 | **Candidate Manifest Generation** | PENDING | Operating point derivation from calibration data |

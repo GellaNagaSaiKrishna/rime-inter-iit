@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "total_sample_count": 172,
+  "completed_count": 172,
+  "positive_count": 100,
+  "negative_count": 42,
+  "mixed_count": 26,
+  "uncertain_count": 4,
+  "missing_label_count": 0,
+  "precision_resolved": [
+    0.5952,
+    0.5197,
+    0.6665
+  ],
+  "precision_lower_bound": [
+    0.5814,
+    0.5067,
+    0.6526
+  ],
+  "precision_upper_bound": [
+    0.6047,
+    0.5301,
+    0.6747
+  ],
+  "error_taxonomy": {
+    "NON_MAITHILI": 35,
+    "MIXED_LANGUAGE": 26,
+    "AUDIO_DEFECT": 5,
+    "TRANSCRIPT_MISMATCH": 2
+  }
+}
