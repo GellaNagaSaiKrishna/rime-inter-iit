@@ -17,5 +17,11 @@
     0.9938
   ],
   "batch1_baseline_strict_precision": 0.599,
-  "batch1_pipeline_strict_precision": 0.8202
+  "batch1_pipeline_strict_precision": 0.8202,
+  "untranscribed_gold_clips": 4008,
+  "untranscribed_gold_hours": 7.39,
+  "untranscribed_gold_rule": "Stage 1 clean speech + Stage 2 MMS-LID mai >= 0.80 & top1==mai + Stage 3 2-model ASR (mms-1b-all mai + indic-conformer-600m-multilingual mai) CER <= 0.40 & CTC >= 0.90 + Stage 4 maithili_distinctive_hits >= 1 & hindi_aux_marker_hits == 0 & ~has_hindi_surface",
+  "pipeline_manifest_v2_clips": 8346,
+  "pipeline_manifest_v2_hours": 14.95,
+  "pipeline_manifest_v2_sha256": "db7ac0984cafe43b7560b6561882726214914d2dd0b316746797c47abde0c414"
 }
