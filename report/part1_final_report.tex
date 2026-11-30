@@ -1,0 +1,230 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage[numbers,sort]{natbib}
+
+\setmainfont{Times New Roman}
+\newfontfamily\devanagarifont{Kohinoor Devanagari}
+\renewcommand{\foreignlanguage}[2]{{\devanagarifont #2}}
+\setlist{nosep, leftmargin=1.4em}
+
+\title{\textbf{Track 1, Part 1: Data from Almost Nothing}\\\large Multi-Signal Speech Curation, Calibrated Linguistic Gating, and Orthogonal ASR Scaling for Maithili TTS}
+\author{\textbf{Team 3089} \\ Inter-IIT Tech Meet 15.0 · Rime End-Term Report (Part 1)}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Part~1 constructs an automated, reproducible data-curation pipeline that transforms noisy, crowd-sourced Maithili field recordings from the Vaani corpus~\cite{vaani} into clean, language-verified audio--transcript pairs for downstream voice cloning in Part~2. Low-resource Maithili curation faces severe Hindi lexical/grammatical intrusion, code-switching, background noise, silence padding, and extreme annotation scarcity ($444.43$\,h of $465.51$\,h untranscribed). Starting from the immutable baseline manifest ($10{,}031$ clips, $18.44$\,h; SHA-256 \texttt{a5cee32e...}), a blind human audit of $196/200$ deterministically sampled pairs (\texttt{seed=42}) exposes a problem-statement-aligned (PS-aligned) baseline precision of $76.56\%$ (95\% Wilson CI $[70.09\%, 82.00\%]$) and strict precision of $59.90\%$ ($[52.83\%, 66.57\%]$), driven primarily by non-Maithili speech ($38$ clips) and mixed-language utterances ($32$ clips). We design and calibrate a four-stage cascaded filter combining acoustic gating, closed-class Maithili morphosyntactic density, acoustic language identification (\texttt{facebook/mms-lid-4017}), and Maithili CTC alignment (\texttt{facebook/mms-1b-all}). Our selected operating point (\texttt{OP2\_DistinctiveOrCleanUND}) raises PS-aligned precision to $\mathbf{97.75\%}$ ($87/89$, 95\% CI $[92.17\%, 99.38\%]$, $+21.19$\,pp over baseline) and strict precision to $82.02\%$, producing \textbf{Pipeline~1} (\texttt{pipeline\_manifest.csv}: $4{,}338$ clips, $7.56$\,h). To recover additional clean training speech without introducing Hindi bias, we further develop an orthogonal two-model ASR consensus pipeline (\texttt{mms-1b-all} $+$ \texttt{indic-conformer-600m-multilingual}) over $40{,}000$ untranscribed Vaani clips, yielding $4{,}008$ pseudo-labeled Maithili clips ($7.39$\,h) and a merged \textbf{Pipeline~2} (\texttt{pipeline\_manifest\_v2.csv}: $8{,}346$ clips, $14.95$\,h, zero hash collisions). We also contribute a $100$-sentence non-Vaani conversational Maithili test set and explicitly distinguish empirically proven metrics from pending downstream evaluations.
+\end{abstract}
+
+\section{Introduction and Problem Framing}
+
+Cross-lingual Text-to-Speech (TTS) voice cloning requires clean acoustic alignments and phonetic purity in the target language. In Track~1, Part~1 supplies the Maithili training corpus that teaches the Part~2 voice-cloning system to speak Maithili in an unseen speaker's voice, evaluated on both \emph{pipeline precision} ($2.5$ points, $200$ blind pairs per pipeline) and \emph{voice gain} ($2.5$ points, $30$ held-out sentences).
+
+The raw source is the Maithili subset of the Vaani dataset~\cite{vaani} (\texttt{ARTPARK-IISc/Vaani}, CC-BY-4.0), comprising $259{,}081$ spontaneous, image-prompted 16\,kHz mono clips ($465.51$\,h), of which only $11{,}779$ clips ($21.08$\,h, $4.53\%$) carry human transcripts. Applying the six prescribed baseline cleaning rules leaves $10{,}031$ clips ($18.44$\,h nominal; $18.06$\,h verified audio sum), yet our manual audit reveals that nearly a quarter of this baseline pool is non-Maithili, mixed-language, or acoustically defective.
+
+\subsection{Gap in Prior Work and Testable Hypothesis}
+
+Multilingual self-supervised speech models and Indic TTS corpora~\cite{mms,indicwav2vec,indicvoicesr} degrade sharply when trained on mislabeled or code-switched audio. Standard text heuristics strip formatting tags such as \texttt{[breathing]} or \texttt{<pause>}, but cannot detect whether a Devanagari transcript is grammatically Hindi, whether the spoken audio matches the text, or whether a clip is dominated by silence.
+
+\textbf{Hypothesis:} A cascaded filter combining (1) frame-level acoustic energy and clipping gates, (2) closed-class Maithili vs.\ Hindi morphosyntactic markers, (3) acoustic language identification (\texttt{mms-lid-4017}), and (4) Maithili ASR character error rate (\texttt{mms-1b-all}) will isolate non-Maithili intrusion and alignment failures, yielding a statistically significant precision gain ($>20$\,pp) over the baseline manifest on blind human evaluation. Furthermore, on the $95.47\%$ untranscribed Vaani pool, requiring orthogonal consensus between two architecturally distinct Maithili ASR models (CTC and Conformer) alongside lexical guards can safely expand clean Maithili training hours without Whisper-induced Hindi drift.
+
+\section{Baseline Manifest and Empirical Audit}
+
+\subsection{Immutable Baseline Construction}
+
+Following the specification, we implemented the six-step baseline cleaning pipeline on the transcribed Maithili pool: (1) retain non-empty transcripts; (2) drop \texttt{[unintelligible]}, \texttt{[inaudible]}, and \texttt{<UNKNOWN\_SEGMENT>}; (3) strip all other bracketed/angle tags while keeping enclosed words; (4) delete curly-brace spelling glosses; (5) delete \texttt{--} and collapse whitespace; and (6) deduplicate by clip. Table~\ref{tab:corpus-scale} summarizes the resulting dataset scale. All $10{,}031$ baseline clips decode cleanly at 16\,kHz mono with zero NaN/Inf samples and $100\%$ SHA-256 integrity (manifest SHA-256: \texttt{a5cee32e...}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage & Clips & Hours & Share \\
+\midrule
+Raw Vaani Pool (\texttt{audio/Maithili}) & 259{,}081 & 465.51 & 100.0\% \\
+Transcribed Pool & 11{,}779 & 21.08 & 4.53\% \\
+Dropped (Tags / Unintelligible) & 1{,}748 & 2.64 & 0.67\% \\
+\textbf{Baseline Manifest (Locked)} & \textbf{10{,}031} & \textbf{18.44} & \textbf{3.96\%} \\
+\bottomrule
+\end{tabular}
+\caption{Maithili Vaani corpus scale and locked baseline manifest.}
+\label{tab:corpus-scale}
+\end{table}
+
+\subsection{Corpus-Wide Acoustic and Lexical Diagnostics}
+
+Full-corpus diagnostics across the $10{,}031$ baseline clips ($193{,}268$ word tokens, mean $19.27$ words/clip) quantify two pervasive failure modes:
+
+\begin{itemize}
+  \item \textbf{Acoustics (Figure~\ref{fig:dist-overview}):} Mean duration is $6.48$\,s (median $5.72$\,s, IQR $4.15$--$8.44$\,s). Median RMS is $-22.28$\,dBFS, and $99.8\%$ of clips have zero clipping (max $0.0002$). However, median speech frame ratio is $0.793$ (IQR $0.688$--$0.866$), with $5.2\%$ of clips below $0.50$ and $5.0\%$ exhibiting $>35\%$ silence ($<-40$\,dBFS).
+  \item \textbf{Hindi Contamination:} Closed-class morphosyntactic scanning reveals that while $4{,}768$ clips ($47.5\%$) contain Maithili markers ($3{,}976$ with distinctive inflections such as \foreignlanguage{hindi}{अछि} \textit{achi}, \foreignlanguage{hindi}{छल} \textit{chal}, \foreignlanguage{hindi}{छथि} \textit{chathi}), $2{,}316$ clips ($23.1\%$) contain Hindi auxiliaries (\foreignlanguage{hindi}{था} \textit{tha}, \foreignlanguage{hindi}{रहा} \textit{raha}), $357$ clips ($3.56\%$) contain the standalone Hindi ergative \foreignlanguage{hindi}{ने} \textit{ne} (grammatically invalid in Maithili), and $616$ clips ($6.14\%$) exhibit overt code-switching. Text LID classifies $4{,}203$ clips ($41.9\%$) as \texttt{mai}, $1{,}701$ ($17.0\%$) as \texttt{hin}, $564$ ($5.6\%$) as \texttt{mixed}, and $3{,}563$ ($35.5\%$) as undetermined (\texttt{und}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{distribution_overview.png}
+\caption{Acoustic feature distributions across all $10{,}031$ locked baseline clips.}
+\label{fig:dist-overview}
+\end{figure}
+
+\subsection{Human Audit of Baseline Precision (\texttt{batch1})}
+
+To establish an empirical baseline precision $b$ without fabricating estimates, we drew a $200$-clip development audit sample (\texttt{batch1}) from the baseline manifest using the exact Appendix~A SHA-256 deterministic selection (\texttt{seed=42}). Using our custom blinded SQLite/Streamlit annotation interface, $196$ of $200$ pairs were reviewed and labeled into four categories: \textbf{115} \texttt{CORRECT}, \textbf{45} \texttt{INCORRECT}, \textbf{32} \texttt{MIXED\_LANGUAGE}, and \textbf{4} \texttt{UNCERTAIN}.
+
+Following the problem statement rubric---where Hindi or English words mixed into a Maithili sentence are acceptable---we report both strict (\texttt{CORRECT} only) and PS-aligned (\texttt{CORRECT} $+$ \texttt{MIXED\_LANGUAGE}) precision over the $192$ resolved pairs with 95\% Wilson score confidence intervals~\cite{wilson1927}:
+\begin{itemize}
+  \item \textbf{Baseline PS-Aligned Precision ($b$):} $\mathbf{76.56\%}$ ($147/192$; 95\% CI $[70.09\%, 82.00\%]$).
+  \item \textbf{Baseline Strict Precision:} $59.90\%$ ($115/192$; 95\% CI $[52.83\%, 66.57\%]$). Bounded sensitivity across the $4$ \texttt{UNCERTAIN} clips yields $[58.67\%, 60.71\%]$.
+  \item \textbf{Baseline Error Taxonomy:} Among non-strict failures, $38$ are \texttt{NON\_MAITHILI}, $32$ are \texttt{MIXED\_LANGUAGE}, $5$ are \texttt{AUDIO\_DEFECT}, and $2$ are \texttt{TRANSCRIPT\_MISMATCH}.
+\end{itemize}
+
+\section{Multi-Signal Curation Architecture}
+
+Our curation pipeline computes four families of interpretable signals on every baseline pair:
+
+\begin{enumerate}
+  \item \textbf{Acoustic Gating:} Frame energy, RMS dBFS, speech frame ratio, silence fraction, and clipping fraction. We require $\text{speech\_frame\_ratio} \ge 0.50$ and $\text{clipping\_fraction} \le 0.001$.
+  \item \textbf{Morphosyntactic Marker Engine:} Counts distinctive Maithili inflections (\texttt{maithili\_distinctive\_hits}), Hindi auxiliary markers (\texttt{hindi\_aux\_marker\_hits}), standalone Hindi ergative \foreignlanguage{hindi}{ने}, and computes $\text{lexical\_marker\_ratio} \in [0,1]$, while segregating shared Eastern Indo-Aryan roots (e.g., \foreignlanguage{hindi}{बाटे} \textit{baate}) from high-precision Maithili forms.
+  \item \textbf{Acoustic Language ID:} Runs \texttt{facebook/mms-lid-4017}~\cite{mms} on raw 16\,kHz audio to extract posterior probabilities \texttt{audio\_lid\_mai\_prob} and \texttt{audio\_lid\_hin\_prob}.
+  \item \textbf{Maithili ASR \& CTC Alignment:} Runs \texttt{facebook/mms-1b-all}~\cite{mms} with the Maithili (\texttt{mai}) adapter to compute hypothesis--transcript character error rate (\texttt{asr\_cer}) and mean frame-level maximum CTC posterior (\texttt{ctc\_frame\_max\_posterior\_mean}).
+\end{enumerate}
+
+\subsection{Signal Discriminative Power}
+
+Table~\ref{tab:signal-power} reports the ROC-AUC and Spearman rank correlation of each individual signal against PS-aligned human labels across all $192$ resolved \texttt{batch1} pairs. Closed-class lexical features achieve the strongest separation ($\text{AUC} = 0.8392$ for \texttt{lexical\_marker\_ratio}, $\rho = 0.5359$), followed by Hindi auxiliary counts ($\text{AUC} = 0.7063$) and acoustic Hindi probability ($\text{AUC} = 0.6922$). Acoustic speech ratio alone has near-chance language discrimination ($\text{AUC} = 0.5288$), proving that acoustic gating is complementary to---and cannot replace---linguistic validation.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Signal & Dir. & ROC-AUC & Adj.\ $\rho$ \\
+\midrule
+\texttt{lexical\_marker\_ratio} & $\uparrow$ & \textbf{0.8392} & 0.5359 \\
+\texttt{maithili\_distinctive\_hits} & $\uparrow$ & 0.7517 & 0.4225 \\
+\texttt{hindi\_aux\_marker\_hits} & $\downarrow$ & 0.7063 & 0.4160 \\
+\texttt{audio\_lid\_hin\_prob} & $\downarrow$ & 0.6922 & 0.2821 \\
+\texttt{audio\_lid\_mai\_prob} & $\uparrow$ & 0.6500 & 0.2201 \\
+\texttt{ctc\_frame\_max\_posterior\_mean} & $\uparrow$ & 0.6126 & 0.1653 \\
+\texttt{asr\_cer} & $\downarrow$ & 0.5641 & 0.0941 \\
+\texttt{speech\_frame\_ratio} & $\uparrow$ & 0.5288 & 0.0423 \\
+\bottomrule
+\end{tabular}
+\caption{Single-signal discriminative power on $n=192$ resolved \texttt{batch1} clips (PS-aligned: $147$ positive, $45$ negative).}
+\label{tab:signal-power}
+\end{table}
+
+\section{Controlled Operating Point Ablations}
+
+Using the $192$ resolved \texttt{batch1} clips, we conducted controlled operating point ablations trading off precision against corpus yield (Table~\ref{tab:operating-points}). All ablations evaluate the identical $192$-clip ground-truth set and full $10{,}031$-clip population:
+
+\begin{itemize}
+  \item \textbf{\texttt{OP0\_Baseline}:} No filtering; $10{,}031$ clips ($18.44$\,h), $76.56\%$ PS-aligned precision.
+  \item \textbf{\texttt{OP1\_AntiHindi\_AudioText}:} Rejects Hindi lexical/audio markers; improves precision to $87.88\%$ ($5{,}050$ clips, $8.52$\,h).
+  \item \textbf{\texttt{OP2A\_Rescue\_UND\_Tight}:} Rescues undetermined (\texttt{und}) transcripts lacking Hindi surface tokens that pass tight audio-LID and ASR-CER gates; reaches $94.34\%$ precision ($5{,}573$ clips, $9.78$\,h).
+  \item \textbf{\texttt{OP3\_HighPrec\_MultiSignal}:} Strict intersection across all four signal families; reaches $97.22\%$ precision ($72$ retained on \texttt{batch1}), but reduces corpus size to $3{,}816$ clips ($6.63$\,h).
+  \item \textbf{\texttt{OP2\_DistinctiveOrCleanUND} (Selected Pipeline~1):} Combines two disjunctive linguistic branches under the acoustic gate ($\text{speech\_frame\_ratio} \ge 0.50$, $\text{clipping} \le 0.001$):
+  \begin{enumerate}
+    \item \emph{Distinctive Maithili Branch:} $\text{maithili\_distinctive\_hits} \ge 1 \land \text{lexical\_marker\_ratio} \ge 0.55 \land \text{hindi\_aux\_marker\_hits} = 0$.
+    \item \emph{Clean Undetermined Rescue Branch:} $\text{text\_lid\_pred} = \texttt{und} \land \neg\text{has\_hindi\_surface} \land \text{audio\_lid\_hin\_prob} \le 0.20 \land \text{asr\_cer} \le 0.45$.
+  \end{enumerate}
+\end{itemize}
+
+\texttt{OP2\_DistinctiveOrCleanUND} achieves the highest PS-aligned precision on \texttt{batch1}: $\mathbf{97.75\%}$ ($87/89$ valid; 95\% Wilson CI $[92.17\%, 99.38\%]$), a $\mathbf{+21.19}$ percentage point improvement over the baseline ($76.56\%$), while increasing strict precision from $59.90\%$ to $\mathbf{82.02\%}$. Across the full baseline pool, this operating point retains $\mathbf{4{,}338}$ clips ($\mathbf{7.5615}$\,h, $43.25\%$ yield), frozen as \texttt{pipeline\_manifest.csv} (SHA-256: \texttt{d0b904cd...}).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Operating Point & \texttt{batch1} Kept & PS Prec. & 95\% Wilson CI & Strict Prec. & Full Clips & Full Hours & Yield \\
+\midrule
+\texttt{OP0\_Baseline} & 192 & 0.7656 & [0.7009, 0.8200] & 0.5990 & 10{,}031 & 18.44 & 100.0\% \\
+\texttt{OP1\_AntiHindi\_AudioText} & 99 & 0.8788 & [0.8000, 0.9293] & 0.7172 & 5{,}050 & 8.52 & 50.34\% \\
+\texttt{OP2B\_Rescue\_UND\_Balanced} & 109 & 0.8807 & [0.8066, 0.9290] & 0.7248 & 5{,}587 & 9.49 & 55.70\% \\
+\texttt{OP2A\_Rescue\_UND\_Tight} & 106 & 0.9434 & [0.8820, 0.9738] & 0.7736 & 5{,}573 & 9.78 & 55.56\% \\
+\texttt{OP3\_HighPrec\_MultiSignal} & 72 & 0.9722 & [0.9043, 0.9923] & 0.7778 & 3{,}816 & 6.63 & 38.04\% \\
+\textbf{\texttt{OP2\_DistinctiveOrCleanUND} (P1)} & \textbf{89} & \textbf{0.9775} & \textbf{[0.9217, 0.9938]} & \textbf{0.8202} & \textbf{4{,}338} & \textbf{7.56} & \textbf{43.25\%} \\
+\bottomrule
+\end{tabular}
+\caption{Controlled operating point ablation on $n=192$ resolved \texttt{batch1} pairs and full $10{,}031$-clip baseline projection.}
+\label{tab:operating-points}
+\end{table*}
+
+\section{Scaling via Untranscribed Gold Curation (Pipeline 2)}
+
+While Pipeline~1 delivers $7.56$\,h at $97.75\%$ estimated PS precision, $95.47\%$ of the Vaani Maithili pool ($444.43$\,h) is untranscribed. To provide Part~2 with a higher-volume ($14.95$\,h) training option alongside the strictly human-transcribed Pipeline~1 ($7.56$\,h), we built an automated four-stage pseudo-labeling funnel over $40{,}000$ untranscribed Vaani clips on an NVIDIA RTX~5090 server:
+
+\begin{enumerate}
+  \item \textbf{Why Not Whisper?} OpenAI Whisper~\cite{whisper} lacks native Maithili language conditioning and maps Maithili speech toward standard Hindi orthography and lexicon. Instead, we require \emph{orthogonal two-model Maithili ASR consensus}.
+  \item \textbf{Stage 1 (Acoustic Gate):} Scanned $40{,}000$ untranscribed clips, retaining $18{,}993$ clean speech clips ($35.61$\,h).
+  \item \textbf{Stage 2 (Audio LID Gate):} Applied \texttt{facebook/mms-lid-4017}, keeping clips with strong Maithili posterior and low Hindi probability, yielding $9{,}053$ clips ($16.53$\,h).
+  \item \textbf{Stage 3 (Orthogonal 2-Model ASR):} Transcribed all $9{,}053$ clips independently with \texttt{facebook/mms-1b-all} (\texttt{mai} CTC adapter) and \texttt{ai4bharat/indic-conformer-600m-multilingual}~\cite{indicconformer} (\texttt{mai} Conformer).
+  \item \textbf{Stage 4 (Consensus \& Lexical Guard):} Retained clips satisfying inter-ASR agreement $\text{CER} \le 0.40$, mean CTC posterior $\ge 0.90$, $\text{maithili\_distinctive\_hits} \ge 1$, $\text{hindi\_aux\_marker\_hits} = 0$, and zero Hindi/Bhojpuri surface tokens. This yielded $\mathbf{4{,}008}$ clips ($\mathbf{7.39}$\,h) in \texttt{untranscribed\_gold\_7h.csv}, plus a $100$-clip spot-check manifest (\texttt{untranscribed\_spotcheck\_100.csv}).
+\end{enumerate}
+
+Merging Pipeline~1 ($4{,}338$ clips, $7.56$\,h) and Untranscribed Gold ($4{,}008$ clips, $7.39$\,h) produces \textbf{Pipeline~2} (\texttt{pipeline\_manifest\_v2.csv}): $\mathbf{8{,}346}$ unique clips ($\mathbf{14.95}$\,h, SHA-256: \texttt{db7ac098...}) with zero \texttt{pair\_id} or \texttt{audio\_sha256} collisions.
+
+\section{Contributed Test Set}
+
+To support blind cross-team evaluation, we authored $100$ conversational Maithili sentences (\texttt{test\_set/part1/inputs/sentences.csv}), $8$--$15$ words long (mean $11.8$), in Devanagari script and strictly disjoint from Vaani. The set targets four realistic failure modes: (1) $34$ sentences with Latin-script English loanwords (\textit{digital}, \textit{recharge}, \textit{doctor}, \textit{bus stand}, \textit{ATM}); (2) $20$ sentences with Devanagari numerals, prices, and dates (\foreignlanguage{hindi}{५ किलो आलू}, \foreignlanguage{hindi}{५० टका}, \foreignlanguage{hindi}{१५ तारीख}); (3) $15$ conversational questions; and (4) $12$ local personal names (\foreignlanguage{hindi}{रमेश}, \foreignlanguage{hindi}{मोहन}, \foreignlanguage{hindi}{सीता}).
+
+\section{Honest Limits, Verification, and Reproducibility}
+
+In strict compliance with Rime reporting standards, we separate \textbf{empirically proven results} from \textbf{pending evaluations}:
+\begin{itemize}
+  \item \textbf{Proven:} (1) Baseline precision ($b = 76.56\%$ PS-aligned, $59.90\%$ strict) and error taxonomy on $196/200$ audited \texttt{batch1} pairs; (2) single-signal ROC-AUCs and controlled operating point ablations showing $+21.19$\,pp gain for \texttt{OP2\_DistinctiveOrCleanUND} ($97.75\%$ PS-aligned); (3) deterministic manifest validation (\texttt{validate\_manifest.py}) confirming unique \texttt{pair\_id}, unique \texttt{audio\_sha256}, and ascending sort order for both \texttt{pipeline\_manifest.csv} ($4{,}338$ rows) and \texttt{pipeline\_manifest\_v2.csv} ($8{,}346$ rows); and (4) $91/91$ unit tests passing in $3.862$\,s.
+  \item \textbf{Honest Limits \& Pending Items:} (1) $4/200$ \texttt{batch1} clips remain \texttt{UNCERTAIN}; (2) \texttt{untranscribed\_gold\_7h.csv} ($4{,}008$ clips) is verified by automated two-model ASR consensus and lexical guards, while human listening on \texttt{untranscribed\_spotcheck\_100.csv} is pending; (3) Part~1 \emph{voice gain} ($30$ held-out sentences, $b=50\%$) depends on downstream Part~2 TTS training and organizer blind listening; and (4) raw WAV binaries for the untranscribed pool reside on the compute server and are excluded from GitHub due to size.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Frozen Manifests, Models, and Verification}
+
+Table~\ref{tab:repro-hashes} summarizes the frozen manifest artifacts, exact pretrained checkpoints, and verification commands.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Artifact & Clips & Hours & SHA-256 (Prefix) \\
+\midrule
+\texttt{baseline\_pipeline\_manifest.csv} & 10{,}031 & 18.44 & \texttt{a5cee32e632f...} \\
+\texttt{pipeline\_manifest.csv} (P1) & 4{,}338 & 7.56 & \texttt{d0b904cdf8d9...} \\
+\texttt{untranscribed\_gold\_7h.csv} & 4{,}008 & 7.39 & Server-sourced \\
+\texttt{pipeline\_manifest\_v2.csv} (P2) & 8{,}346 & 14.95 & \texttt{db7ac0984caf...} \\
+\bottomrule
+\end{tabular}
+\caption{Frozen Part~1 manifests and verified SHA-256 identifiers.}
+\label{tab:repro-hashes}
+\end{table}
+
+\noindent\textbf{Pretrained Checkpoints:}
+\begin{itemize}
+  \item \texttt{facebook/mms-lid-4017} (acoustic LID)
+  \item \texttt{facebook/mms-1b-all} (\texttt{mai} CTC ASR \& alignment)
+  \item \texttt{ai4bharat/indic-conformer-600m-multilingual} (\texttt{mai} Conformer ASR)
+\end{itemize}
+
+\noindent\textbf{Reproducibility Commands:}
+\begin{itemize}
+  \item Manifest validation:\\ \texttt{\small python3 scripts/validate\_manifest.py --manifest <csv>}
+  \item Unit test suite ($91$ tests):\\ \texttt{\small PYTHONPATH=.:rime\_track1\_part1\_maithili python3 -m unittest discover -s rime\_track1\_part1\_maithili/tests}
+\end{itemize}
+
+\end{document}
