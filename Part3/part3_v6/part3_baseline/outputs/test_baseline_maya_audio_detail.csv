@@ -1,0 +1,194 @@
+id,pair,kind,span,strict_ok,lenient_ok
+hi-001,hi-en,amount,"₹38,450",0,0
+hi-001,hi-en,date,7 December,1,1
+hi-002,hi-en,id,4417,1,1
+hi-002,hi-en,amount,"₹12,09,999.50",1,1
+hi-003,hi-en,amount,₹3.75 lakh,1,1
+hi-003,hi-en,date,15/02/2027,1,1
+hi-003,hi-en,amount,6.8%,0,1
+hi-004,hi-en,id,tejaswini.r22@okhdfcbank,0,0
+hi-004,hi-en,amount,₹750,1,1
+hi-005,hi-en,id,SBIN004521,1,1
+hi-005,hi-en,id,30827715964,0,0
+hi-006,hi-en,amount,"₹10,000",1,1
+hi-006,hi-en,amount,₹590,1,1
+hi-007,hi-en,date,28 tareekh,1,1
+hi-007,hi-en,amount,₹1.2 lakh,1,1
+hi-008,hi-en,id,004517,1,1
+hi-008,hi-en,time,3:15 PM,1,1
+hi-008,hi-en,amount,"₹45,000",1,1
+hi-009,hi-en,id,6E 6173,1,1
+hi-009,hi-en,time,5:40,1,1
+hi-010,hi-en,id,8204617735,1,1
+hi-010,hi-en,id,S4,1,1
+hi-011,hi-en,time,10:30,1,1
+hi-011,hi-en,id,23,1,1
+hi-011,hi-en,id,24,1,1
+hi-012,hi-en,id,HTL-2209-QX,1,1
+hi-012,hi-en,date,21 March,1,1
+hi-012,hi-en,time,12 baje,1,1
+hi-013,hi-en,amount,"₹2,385",1,1
+hi-013,hi-en,time,10 baje,1,1
+hi-014,hi-en,id,KA 05 MN 7731,1,1
+hi-015,hi-en,id,24-1009875531,0,0
+hi-016,hi-en,time,2:45 PM,1,1
+hi-017,hi-en,id,LB7781203,1,1
+hi-017,hi-en,amount,6.4%,0,1
+hi-018,hi-en,date,9 January,1,1
+hi-018,hi-en,time,8:20,1,1
+hi-019,hi-en,id,7718 2094 5560,1,1
+hi-019,hi-en,amount,₹5 lakh,1,1
+hi-020,hi-en,id,PH-5190,1,1
+hi-020,hi-en,amount,"₹1,148",1,1
+hi-020,hi-en,time,7 baje,1,1
+hi-021,hi-en,id,98450 31277,1,1
+hi-022,hi-en,id,ABCPK4729L,0,0
+hi-023,hi-en,amount,"₹18,760",1,1
+hi-023,hi-en,date,31st July,1,1
+hi-023,hi-en,amount,5%,1,1
+hi-024,hi-en,id,DL-1420190034871,0,0
+hi-025,hi-en,id,RC/UP/2231/0874,0,0
+hi-025,hi-en,amount,35 kilo,1,1
+hi-026,hi-en,amount,₹200.75,0,0
+hi-026,hi-en,date,3 November,1,1
+hi-027,hi-en,id,XKP1234567,1,1
+hi-027,hi-en,time,11 baje,1,1
+hi-028,hi-en,id,#FK4458213,1,1
+hi-028,hi-en,id,4821,1,1
+hi-029,hi-en,amount,₹299,1,1
+hi-029,hi-en,date,6 December,0,1
+hi-030,hi-en,id,CMP90217,1,1
+hi-031,hi-en,amount,"₹2,640",0,1
+hi-032,hi-en,id,0045193320,1,1
+hi-032,hi-en,amount,"1,284 units",1,1
+hi-032,hi-en,amount,"₹9,416",1,1
+hi-033,hi-en,amount,300 Mbps,0,0
+hi-033,hi-en,amount,"₹1,169",1,1
+hi-034,hi-en,id,ZD-778041,0,0
+hi-034,hi-en,id,help@quickfix.in,0,0
+hi-035,hi-en,id,739205,1,1
+hi-036,hi-en,id,3001/52731198/00,0,0
+hi-036,hi-en,amount,"₹14,382",1,1
+hi-036,hi-en,date,19 June,1,1
+hi-037,hi-en,amount,₹2.35 lakh,1,1
+hi-038,hi-en,amount,"₹27,600",0,1
+hi-039,hi-en,amount,"₹1,25,000",1,1
+hi-039,hi-en,date,10 August,1,1
+hi-039,hi-en,id,23B1047,0,0
+hi-040,hi-en,date,14/03,1,1
+hi-040,hi-en,time,9:30,0,0
+hi-040,hi-en,id,DL-0412,1,1
+hi-041,hi-en,amount,"₹48,000",1,1
+hi-041,hi-en,id,6612,1,1
+hi-042,hi-en,id,B-204,1,1
+hi-043,hi-en,amount,₹386,1,1
+hi-043,hi-en,time,4:05,1,1
+hi-044,hi-en,id,Z71234095,1,1
+hi-045,hi-en,amount,"₹23,500",1,1
+hi-046,hi-en,amount,"₹7,850",1,1
+hi-046,hi-en,id,MH 02 DK 9045,1,1
+hi-046,hi-en,time,6:30,0,1
+hi-047,hi-en,amount,"₹2,500",1,1
+hi-047,hi-en,date,5 tareekh,1,1
+hi-047,hi-en,id,11893347/62,0,0
+hi-048,hi-en,id,LN00449283,1,1
+hi-049,hi-en,time,4:30,1,1
+hi-050,hi-en,amount,₹1.5 crore,1,1
+hi-050,hi-en,amount,8.35,1,1
+ta-001,ta-en,amount,"₹38,450",0,0
+ta-001,ta-en,date,December 7,0,0
+ta-002,ta-en,id,4417,1,1
+ta-002,ta-en,amount,"₹12,999.50",0,0
+ta-003,ta-en,amount,₹3.75 lakh,0,0
+ta-003,ta-en,date,15/02/2027,0,0
+ta-003,ta-en,amount,6.8%,0,0
+ta-004,ta-en,id,sowmya.k22@okaxis,0,0
+ta-004,ta-en,amount,₹750,1,1
+ta-005,ta-en,id,IOBA0001823,0,1
+ta-005,ta-en,id,30827715964,0,1
+ta-006,ta-en,amount,"₹10,000",1,1
+ta-006,ta-en,amount,₹590,0,0
+ta-007,ta-en,date,28-ஆம்,0,0
+ta-007,ta-en,amount,₹1.2 lakh,0,0
+ta-008,ta-en,id,004517,0,0
+ta-008,ta-en,time,3:15 PM,0,0
+ta-008,ta-en,amount,"₹45,000",0,0
+ta-009,ta-en,id,6E 6173,0,1
+ta-009,ta-en,time,5:40,1,1
+ta-010,ta-en,id,8204617735,0,0
+ta-010,ta-en,id,S4,0,0
+ta-011,ta-en,time,10:30,1,1
+ta-011,ta-en,id,23,1,1
+ta-011,ta-en,id,24,1,1
+ta-012,ta-en,id,HTL-2209-QX,0,0
+ta-012,ta-en,date,March 21,0,0
+ta-012,ta-en,time,12 மணி,0,0
+ta-013,ta-en,amount,"₹2,385",0,0
+ta-013,ta-en,time,10 மணி,0,0
+ta-014,ta-en,id,TN 22 BK 7731,0,0
+ta-014,ta-en,id,98450 31277,1,1
+ta-015,ta-en,id,24/1009875531,0,0
+ta-016,ta-en,time,2:45 PM,0,0
+ta-017,ta-en,id,LB7781203,0,1
+ta-017,ta-en,amount,6.4%,0,0
+ta-018,ta-en,date,January 9,0,0
+ta-018,ta-en,time,8:20,0,0
+ta-019,ta-en,id,7718 2094 5560,0,0
+ta-019,ta-en,amount,₹5 lakh,1,1
+ta-020,ta-en,id,PH-55190,0,0
+ta-020,ta-en,amount,"₹1,148",0,0
+ta-020,ta-en,time,7 மணி,0,0
+ta-021,ta-en,id,94440 18265,0,0
+ta-022,ta-en,id,ABCPK4729L,0,0
+ta-023,ta-en,amount,"₹18,760",0,0
+ta-023,ta-en,date,July 31,0,0
+ta-023,ta-en,amount,5%,0,0
+ta-024,ta-en,id,TN-0920190034871,0,1
+ta-025,ta-en,id,33-TN-2231-0874,0,0
+ta-025,ta-en,amount,35 கிலோ,0,0
+ta-026,ta-en,amount,₹200.75,0,0
+ta-026,ta-en,date,November 3,0,0
+ta-027,ta-en,id,TNX1234567,0,0
+ta-027,ta-en,time,11 மணி,0,1
+ta-028,ta-en,id,#AMZ4458213,0,0
+ta-028,ta-en,id,4821,0,1
+ta-029,ta-en,amount,₹299,1,1
+ta-029,ta-en,date,December 6,1,1
+ta-030,ta-en,id,CMP90217,1,1
+ta-031,ta-en,amount,"₹2,640",0,1
+ta-032,ta-en,id,0045193320,0,0
+ta-032,ta-en,amount,"1,284 units",0,0
+ta-032,ta-en,amount,"₹9,416",0,0
+ta-033,ta-en,amount,300 Mbps,0,0
+ta-033,ta-en,amount,"₹1,179",0,0
+ta-034,ta-en,id,ZD/778041,0,0
+ta-034,ta-en,id,help@quickfix.in,0,0
+ta-035,ta-en,id,739205,0,0
+ta-036,ta-en,id,3001/52731198/00,0,0
+ta-036,ta-en,amount,"₹14,382",0,0
+ta-036,ta-en,date,June 19,1,1
+ta-037,ta-en,amount,₹2.35 lakh,1,1
+ta-038,ta-en,amount,"₹27,600",0,0
+ta-039,ta-en,amount,"₹1,25,000",0,0
+ta-039,ta-en,date,August 10,0,0
+ta-039,ta-en,id,23B1047,0,0
+ta-040,ta-en,date,14/03,0,0
+ta-040,ta-en,time,9:30,1,1
+ta-040,ta-en,id,TN/0412,0,0
+ta-041,ta-en,amount,"₹48,000",0,0
+ta-041,ta-en,id,6612,0,1
+ta-042,ta-en,id,B-204,0,0
+ta-043,ta-en,amount,₹386,0,0
+ta-043,ta-en,time,4:05,1,1
+ta-044,ta-en,id,Z71234095,0,0
+ta-045,ta-en,amount,"₹23,500",0,0
+ta-046,ta-en,amount,"₹7,850",0,0
+ta-046,ta-en,id,TN 09 DK 9045,0,0
+ta-046,ta-en,time,6:30,0,0
+ta-047,ta-en,amount,"₹2,500",0,0
+ta-047,ta-en,date,5-ஆம்,0,0
+ta-047,ta-en,id,11893347/62,0,0
+ta-048,ta-en,id,LN00449283,0,0
+ta-049,ta-en,time,4:30,1,1
+ta-050,ta-en,amount,₹1.5 crore,1,1
+ta-050,ta-en,amount,8.35%,1,1

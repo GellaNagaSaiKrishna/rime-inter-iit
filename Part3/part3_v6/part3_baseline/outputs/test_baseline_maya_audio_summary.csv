@@ -1,0 +1,4 @@
+system,pair,n_replies,facts_names_strict,facts_names_lenient,trap_acc,residual_symbol_rate,wrong_script_rate,lenient_amount,lenient_date,lenient_id,lenient_time
+test_baseline_maya_audio,hi-en,50,0.76,0.8333,,0,0,0.9118,1,0.7027,0.9231
+test_baseline_maya_audio,ta-en,50,0.2033,0.3133,,0,0,0.2353,0.1667,0.3158,0.4615
+test_baseline_maya_audio,all,100,0.4817,0.5733,,,,,,,

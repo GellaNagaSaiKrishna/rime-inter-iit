@@ -1,0 +1,4 @@
+system,pair,n_replies,facts_names_strict,facts_names_lenient,trap_acc,residual_symbol_rate,wrong_script_rate,lenient_amount,lenient_date,lenient_id,lenient_time
+test_baseline_omnivoice_audio,hi-en,50,0.7533,0.8333,,0,0,0.8824,1,0.7297,0.9231
+test_baseline_omnivoice_audio,ta-en,50,0.2333,0.35,,0,0,0.3235,0.1667,0.2895,0.4615
+test_baseline_omnivoice_audio,all,100,0.4933,0.5917,,,,,,,
