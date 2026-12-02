@@ -1,14 +1,14 @@
 # freeze.txt (Part 4 block; other parts to be added, and regenerate after merging to main)
 
 ## Part 4: automatic evaluator (Hindi, Tamil)
-code commit: a851f90f0aa7c7a175e281a3b3a46e1c16fd37fc
+code commit: 4662af12f17dbf2ee0bfffab67f9757e517058d5
 system:   python Part4/evaluate.py --manifest <released inputs>/manifest.csv --out part4_ours.csv --system ours --seed 0
 baseline: python Part4/evaluate.py --manifest <released inputs>/manifest.csv --out part4_baseline.csv --system baseline --seed 0
 scoring:  python Part4/score.py --seed <published seed> --set <team_id> <set dir> part4_ours.csv part4_baseline.csv [--set ...]
 seed: 0 (inference is deterministic: no sampling)
 checkpoints (sha256  model  file):
-55bfd032e6132568655042229d22b15143532570b14234759ecd35d02cab5a10  ridge head (hindi)  ridge_hindi.joblib
-514299bfbb1a097f9531fa112733bca7b308a01555cc6cce7812c8c3f399ba50  ridge head (tamil)  ridge_tamil.joblib
+2c37c98532081c5c0433815a0d5e1c70dbd015086526e739bbb72861d876f4ee  ridge head (hindi)  ridge_hindi.joblib
+a730604b3ddc972bdf5414a8a8bc0c5c0f2195e7b4846b80dd37c27d04d5bdf4  ridge head (tamil)  ridge_tamil.joblib
 12ed5b9c307c1da5ca6e188daf9a0e6b91e1b2da0ae8f8ec4b300287d207f73b  facebook/mms-1b-all@3d33597edbda  adapter.hin.safetensors
 3c621a9f31f7397936ff261c0bc70ed81a802a3d9653016ca8e704bdbcf70004  facebook/mms-1b-all@3d33597edbda  adapter.tam.safetensors
 0f1d95ce43d27e03d5d8dd56c697c805460f967c793dd2cbec2e8e8012deda98  facebook/mms-1b-all@3d33597edbda  model.safetensors
