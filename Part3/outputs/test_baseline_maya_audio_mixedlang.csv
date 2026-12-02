@@ -1,0 +1,4 @@
+system,pair,n_replies,mixed_language_reading,translated_rate
+test_baseline_maya_audio,hi-en,50,0.4797,0.4
+test_baseline_maya_audio,ta-en,50,0.2117,0.96
+test_baseline_maya_audio,all,100,0.3457,0.68

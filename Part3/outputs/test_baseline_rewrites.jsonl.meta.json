@@ -1,0 +1,20 @@
+{
+  "model": "sarvamai/sarvam-m",
+  "revision": "01534a53c46f2788e392dbb3d994e0fa8f04d3fd",
+  "precision": "nf4",
+  "gen_kwargs": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 1024
+  },
+  "enable_thinking": false,
+  "system_message": null,
+  "prompt_sha256": "cf3434a19988e01e426fde3e5a3d0743eb59b3a7a248d3616bc6d9415e089491",
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "n_rows": 100,
+  "chat_example": "<s>[SYSTEM_PROMPT]You are a helpful assistant.[/SYSTEM_PROMPT][INST]Rewrite the agent reply below so that a text-to-speech system can read it aloud correctly.\nRules:\n1. Keep the meaning and the word order. Don't add, remove or translate anything.\n2. Write Hindi words in Devanagari and Tamil words in Tamil script. English words may stay in Latin letters or be written as they sound in the reply's Indian script. A word may keep an English stem with a Tamil suffix, as in meeting-\u0bb2.\n3. Write every amount, date, time and other number as the words a fluent bilingual speaker would say on a phone call, using Indian conventions such as lakh and crore.\n4. Read IDs character by character: letters as English letter names, digits as number words, \"@\" as \"at the rate\" and \".\" as \"dot\".\n5. Keep names as they are said, written in the script of the language they come from.\n6. Output only the rewritten reply.\n\nReply:\n<REPLY>[/INST]"
+}

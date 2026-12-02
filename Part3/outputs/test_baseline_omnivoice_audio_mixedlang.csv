@@ -1,0 +1,4 @@
+system,pair,n_replies,mixed_language_reading,translated_rate
+test_baseline_omnivoice_audio,hi-en,50,0.4831,0.42
+test_baseline_omnivoice_audio,ta-en,50,0.2401,0.88
+test_baseline_omnivoice_audio,all,100,0.3616,0.65

@@ -1,0 +1,4 @@
+system,pair,n_replies,facts_names_strict,facts_names_lenient,trap_acc,residual_symbol_rate,wrong_script_rate,lenient_amount,lenient_date,lenient_id,lenient_time
+test_baseline_text,hi-en,50,0.8467,0.8567,,0.02,0,0.9118,0.9167,0.7568,0.9231
+test_baseline_text,ta-en,50,0.4733,0.48,,0.02,0.44,0.3529,0.1667,0.5789,0.4615
+test_baseline_text,all,100,0.66,0.6683,,,,,,,

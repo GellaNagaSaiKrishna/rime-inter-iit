@@ -2,3 +2,7 @@ __pycache__
 Part4/speaker_similarity/data/
 Part4/pronunciation/data/
 .venv
+Part3/answers/
+Part3/inputs/
+Part3/check/
+*.mp3
