@@ -1,6 +1,6 @@
 """Build the Part 4 contributed test set in the official format.
 
-  python build_test_set.py --raw /home/rime/vedant/part4_raw --out /home/rime/vedant/test_set/part4
+  python build_test_set.py --raw <raw recordings dir> --out <set dir>/part4
 
 Input (raw):  Human_Recording_Script - Untitled.csv (Filename, Sentence to Record) and
               Part4_{hi,ta}/human_{hi,ta}_mp_NN{a,b}.m4a, one native speaker per language.

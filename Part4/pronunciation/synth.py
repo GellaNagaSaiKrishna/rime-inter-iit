@@ -36,7 +36,7 @@ class MMSTTS:
 
 
 class IndicTTS:
-    """AI4Bharat Indic-TTS (IIT Madras TTS data): FastPitch + HiFi-GAN, male and female voices.
+    """AI4Bharat Indic-TTS: FastPitch + HiFi-GAN, male and female voices.
     Checkpoints: github.com/AI4Bharat/Indic-TTS/releases (v1-checkpoints-release/{hi,ta}.zip)."""
     ROOT = Path("/root/.cache/indic_tts")
 

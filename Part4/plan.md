@@ -128,7 +128,7 @@ What the numbers show:
 - So the methods to beat it should be local and alignment-based, not whole-sentence CER: CTC GOP over `text`, scoring only phones, and comparing within the sentence.
 
 ### Blocked / to do
-- **Gated repos:** the HF account `Vedant-acharya` (the token in Kaggle secrets) has **not** been granted `ai4bharat/indic-conformer-600m-multilingual`, `ai4bharat/IndicF5` or `ai4bharat/indic-parler-tts` (GatedRepoError). Accept the gates, then run `python run_baseline.py --model indicconformer_cer` (wrapper in `common/asr.py`, untested until then).
+- **Gated repos:** our HF account has **not** been granted `ai4bharat/indic-conformer-600m-multilingual`, `ai4bharat/IndicF5` or `ai4bharat/indic-parler-tts` (GatedRepoError). Accept the gates, then run `python run_baseline.py --model indicconformer_cer` (wrapper in `common/asr.py`, untested until then).
 - **Second and third TTS systems:** Indic-TTS (AI4Bharat FastPitch + HiFi-GAN, male/female) checkpoints are downloaded to `/root/.cache/indic_tts/{hi,ta}` and `coqui-tts` is installed. To run: `python synth.py --system indic_tts`. IndicF5 and Indic Parler-TTS need the gates above. Parler also needs a separate env pinned to transformers 4.46.
 - Rerun `run_baseline.py` after each new system. Transcripts are cached per clip, so only new clips get transcribed.
 
