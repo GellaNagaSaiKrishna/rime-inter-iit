@@ -56,13 +56,13 @@ Questions for the owner:
 ## Part 2: My Voice, My Languages, lead part (Sai Krishna, Krish, Param, Yashvardhan)
 
 Code and system:
-- Final cloner: Maya3 base with language removed from the speaker embedding, plus any improvement from the mid-term plan (language-adversarial adapter).
+- Final cloner: maya2-native base with language removed from the speaker embedding, plus any improvement from the mid-term plan (language-adversarial adapter).
 - Add Maithili using Part 1 data.
 - Freeze the adaptation procedure so it runs automatically for a new speaker.
 - Keep the pre-Part-3 checkpoint and hash it for the Part 3 baseline.
 
 Outputs:
-- Every reference sentence of every pooled speaker except ours, in hi, ta and en, from our system and the Maya3 baseline.
+- Every reference sentence of every pooled speaker except ours, in hi, ta and en, from our system and the maya2-native baseline.
 
 Report (2.4 pages, carries 14 points of novelty):
 - X.1: gap in cross-lingual cloning for Indian languages, hypothesis, why removing language from the speaker embedding should work.
