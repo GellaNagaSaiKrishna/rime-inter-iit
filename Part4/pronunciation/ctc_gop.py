@@ -18,6 +18,7 @@ import torchaudio
 
 sys.path.insert(0, str(Path(__file__).parents[1]))  # Part4/, for common/
 
+from common.hf import REVISIONS
 from common.text import normalize
 
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
@@ -28,8 +29,8 @@ MMS = "facebook/mms-1b-all"
 class CTCScorer:
     def __init__(self):
         from transformers import AutoProcessor, Wav2Vec2ForCTC
-        self.processor = AutoProcessor.from_pretrained(MMS)
-        self.model = Wav2Vec2ForCTC.from_pretrained(MMS).to(DEVICE).eval()
+        self.processor = AutoProcessor.from_pretrained(MMS, revision=REVISIONS[MMS])
+        self.model = Wav2Vec2ForCTC.from_pretrained(MMS, revision=REVISIONS[MMS]).to(DEVICE).eval()
         self.lang = None
         self._logp = {}
         self.dropped_chars = 0
@@ -37,7 +38,7 @@ class CTCScorer:
     def _set_lang(self, lang):
         if lang != self.lang:
             self.processor.tokenizer.set_target_lang(ISO3[lang])
-            self.model.load_adapter(ISO3[lang])
+            self.model.load_adapter(ISO3[lang], revision=REVISIONS[MMS])
             self.lang = lang
             self._logp = {}
 

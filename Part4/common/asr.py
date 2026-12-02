@@ -4,7 +4,7 @@ import numpy as np
 import torch
 import torchaudio
 
-from common.hf import hf_token
+from common.hf import REVISIONS, hf_token
 
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 LANG = {"hindi": {"iso1": "hi", "iso3": "hin"}, "tamil": {"iso1": "ta", "iso3": "tam"}}
@@ -23,9 +23,10 @@ class WhisperASR:
     def __init__(self, batch_size=8):
         # Model + processor directly: the transformers 5.0 ASR pipeline fails on batched input
         from transformers import WhisperForConditionalGeneration, WhisperProcessor
-        self.processor = WhisperProcessor.from_pretrained("openai/whisper-large-v3")
+        self.processor = WhisperProcessor.from_pretrained("openai/whisper-large-v3",
+                                                           revision=REVISIONS["openai/whisper-large-v3"])
         self.model = WhisperForConditionalGeneration.from_pretrained(
-            "openai/whisper-large-v3", dtype=torch.float16).to(DEVICE).eval()
+            "openai/whisper-large-v3", revision=REVISIONS["openai/whisper-large-v3"], dtype=torch.float16).to(DEVICE).eval()
         self.batch_size = batch_size
 
     @torch.no_grad()
@@ -57,15 +58,15 @@ class MMSASR:
     so it cannot "fix up" a near-miss word the way Whisper's decoder can."""
     def __init__(self):
         from transformers import AutoProcessor, Wav2Vec2ForCTC
-        self.processor = AutoProcessor.from_pretrained("facebook/mms-1b-all")
-        self.model = Wav2Vec2ForCTC.from_pretrained("facebook/mms-1b-all").to(DEVICE).eval()
+        self.processor = AutoProcessor.from_pretrained("facebook/mms-1b-all", revision=REVISIONS["facebook/mms-1b-all"])
+        self.model = Wav2Vec2ForCTC.from_pretrained("facebook/mms-1b-all", revision=REVISIONS["facebook/mms-1b-all"]).to(DEVICE).eval()
         self.lang = None
 
     @torch.no_grad()
     def transcribe(self, paths, lang):
         if lang != self.lang:
             self.processor.tokenizer.set_target_lang(LANG[lang]["iso3"])
-            self.model.load_adapter(LANG[lang]["iso3"])
+            self.model.load_adapter(LANG[lang]["iso3"], revision=REVISIONS["facebook/mms-1b-all"])
             self.lang = lang
         out = []
         for p in paths:

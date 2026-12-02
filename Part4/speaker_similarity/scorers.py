@@ -5,6 +5,8 @@ import torch
 import torch.nn.functional as F
 import torchaudio
 
+from common.hf import REVISIONS
+
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 
 
@@ -34,8 +36,10 @@ class WavLMSVScorer(EmbeddingScorer):
     def __init__(self):
         super().__init__()
         from transformers import AutoFeatureExtractor, WavLMForXVector
-        self.fe = AutoFeatureExtractor.from_pretrained("microsoft/wavlm-base-plus-sv")
-        self.model = WavLMForXVector.from_pretrained("microsoft/wavlm-base-plus-sv").to(DEVICE).eval()
+        self.fe = AutoFeatureExtractor.from_pretrained("microsoft/wavlm-base-plus-sv",
+                                                        revision=REVISIONS["microsoft/wavlm-base-plus-sv"])
+        self.model = WavLMForXVector.from_pretrained("microsoft/wavlm-base-plus-sv",
+                                                     revision=REVISIONS["microsoft/wavlm-base-plus-sv"]).to(DEVICE).eval()
 
     def _embed(self, wav):
         inputs = self.fe(wav.cpu().numpy(), sampling_rate=16000, return_tensors="pt").to(DEVICE)
@@ -47,7 +51,11 @@ class ECAPAScorer(EmbeddingScorer):
     def __init__(self):
         super().__init__()
         from speechbrain.inference.speaker import EncoderClassifier
-        self.model = EncoderClassifier.from_hparams("speechbrain/spkrec-ecapa-voxceleb", run_opts={"device": DEVICE})
+        from huggingface_hub import snapshot_download
+        # speechbrain 1.1 has no revision argument: fetch the pinned snapshot and load it from disk
+        repo = "speechbrain/spkrec-ecapa-voxceleb"
+        src = snapshot_download(repo, revision=REVISIONS[repo])
+        self.model = EncoderClassifier.from_hparams(source=src, savedir=src, run_opts={"device": DEVICE})
 
     def _embed(self, wav):
         return self.model.encode_batch(wav[None])

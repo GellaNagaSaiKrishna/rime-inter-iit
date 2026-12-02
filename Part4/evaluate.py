@@ -2,6 +2,7 @@
 
     python Part4/evaluate.py --manifest <set>/inputs/manifest.csv --out scores.csv            # our system
     python Part4/evaluate.py --manifest <set>/inputs/manifest.csv --out base.csv --system baseline
+    python Part4/evaluate.py --freeze > part4_freeze.txt     # Part 4 block of freeze.txt (commit, hashes, commands)
 
 Input: clip_id, audio_path, language (Hindi/Tamil), text, reference_audio_path, target_word, contrast.
 Output: one row per clip and criterion: clip_id, criterion, score, predicted_word.
@@ -17,6 +18,8 @@ A criterion's score is left empty only when its input is missing (no text, or no
 """
 import argparse
 import gc
+import hashlib
+import subprocess
 import importlib.util
 import sys
 from pathlib import Path
@@ -127,15 +130,74 @@ def speaker_similarity(df, system):
     return scores
 
 
+WEIGHT_SUFFIXES = {".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".joblib"}
+SEED = 0  # inference is deterministic; the seed only fixes torch/numpy state in case a library samples
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def checkpoints():
+    """(label, file) for every model checkpoint either system loads, from the local caches."""
+    from huggingface_hub.constants import HF_HUB_CACHE
+    from common.hf import REVISIONS
+    from ridge import HEADS, SSL_MODEL, SSL_REVISION
+    repos = dict(REVISIONS, **{SSL_MODEL: SSL_REVISION})
+    out = [(f"ridge head ({lang})", HEADS / f"ridge_{lang}.joblib") for lang in ("hindi", "tamil")]
+    for repo, rev in sorted(repos.items()):
+        # the cached snapshot folder: only the files we load (MMS: base model + hin/tam adapters)
+        snap = Path(HF_HUB_CACHE) / f"models--{repo.replace('/', '--')}" / "snapshots" / rev
+        files = [f for f in sorted(snap.rglob("*")) if f.suffix in WEIGHT_SUFFIXES
+                 and not (f.name.startswith("adapter.") and f.name.split(".")[1] not in ("hin", "tam"))]
+        if not files:
+            sys.exit(f"no cached checkpoint for {repo}@{rev}: run the evaluator once first")
+        out += [(f"{repo}@{rev[:12]}", f) for f in files]
+    hub = Path(torch.hub.get_dir())  # UTMOS22 strong via tarepan/SpeechMOS:v1.2.0
+    out += [("tarepan/SpeechMOS:v1.2.0 utmos22_strong", f) for f in sorted((hub / "checkpoints").glob("utmos22_strong*"))]
+    return out
+
+
+def print_freeze():
+    repo = HERE.parent
+    commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--", "Part4"],
+                           capture_output=True, text=True).stdout.strip()
+    run = "python Part4/evaluate.py --manifest <released inputs>/manifest.csv"
+    print("## Part 4: automatic evaluator (Hindi, Tamil)")
+    print(f"code commit: {commit}" + ("   WARNING: Part4/ has uncommitted changes" if dirty else ""))
+    print(f"system:   {run} --out part4_ours.csv --system ours --seed {SEED}")
+    print(f"baseline: {run} --out part4_baseline.csv --system baseline --seed {SEED}")
+    print("scoring:  python Part4/score.py --seed <published seed> --set <team_id> <set dir> part4_ours.csv "
+          "part4_baseline.csv [--set ...]")
+    print(f"seed: {SEED} (inference is deterministic: no sampling)")
+    print("checkpoints (sha256  model  file):")
+    for label, f in checkpoints():
+        print(f"{sha256(f)}  {label}  {Path(f).name}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--manifest", required=True, type=Path)
-    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--manifest", type=Path)
+    ap.add_argument("--out", type=Path)
     ap.add_argument("--system", choices=["ours", "baseline"], default="ours")
     ap.add_argument("--audio-root", help="folder that audio_path and reference_audio_path are relative to")
     ap.add_argument("--criteria", nargs="+", choices=CRITERIA, default=CRITERIA,
                     help="score only these (for debugging; a submission needs all three)")
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--freeze", action="store_true", help="print the Part 4 block of freeze.txt and exit")
     args = ap.parse_args()
+    if args.freeze:
+        return print_freeze()
+    if not (args.manifest and args.out):
+        ap.error("--manifest and --out are required")
+    torch.manual_seed(args.seed)
+    import numpy as np
+    np.random.seed(args.seed)
 
     df = load_manifest(args.manifest, args.audio_root)
     print(f"{len(df)} clips ({df['lang'].value_counts().to_dict()}), {int(df['pair'].sum())} minimal-pair items")
