@@ -148,7 +148,10 @@ def checkpoints():
     from huggingface_hub.constants import HF_HUB_CACHE
     from common.hf import REVISIONS
     from ridge import HEADS, SSL_MODEL, SSL_REVISION
-    repos = dict(REVISIONS, **{SSL_MODEL: SSL_REVISION})
+    # Only the models evaluate.py loads (REVISIONS also pins models used in optional experiments)
+    used = ["facebook/mms-1b-all", "openai/whisper-large-v3", "microsoft/wavlm-base-plus-sv",
+            "speechbrain/spkrec-ecapa-voxceleb"]
+    repos = dict({r: REVISIONS[r] for r in used}, **{SSL_MODEL: SSL_REVISION})
     out = [(f"ridge head ({lang})", HEADS / f"ridge_{lang}.joblib") for lang in ("hindi", "tamil")]
     for repo, rev in sorted(repos.items()):
         # the cached snapshot folder: only the files we load (MMS: base model + hin/tam adapters)
