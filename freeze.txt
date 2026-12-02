@@ -1,7 +1,7 @@
 # freeze.txt (Part 4 block; other parts to be added)
 
 ## Part 4: automatic evaluator (Hindi, Tamil)
-code commit: a6ed960bc1c9598de97cb43d5817925cf019bd6c
+code commit: 75d6a05482b4e10f6324e6da9de8a16d49e4e9a0
 system:   python Part4/evaluate.py --manifest <released inputs>/manifest.csv --out part4_ours.csv --system ours --seed 0
 baseline: python Part4/evaluate.py --manifest <released inputs>/manifest.csv --out part4_baseline.csv --system baseline --seed 0
 scoring:  python Part4/score.py --seed <published seed> --set <team_id> <set dir> part4_ours.csv part4_baseline.csv [--set ...]
