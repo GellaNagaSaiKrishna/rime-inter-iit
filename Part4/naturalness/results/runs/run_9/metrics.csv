@@ -1,0 +1,17 @@
+model,normalize_db,lang,variant,split,subset,n_clips,spearman,spearman_two_listener,spearman_ceiling,pairwise_acc,pairwise_two_listener,system_spearman
+ssl_ridge,,hindi,MUSHRA,dev,all_systems,75,0.69,0.414,0.467,0.813,0.742,0.9
+ssl_ridge,,hindi,MUSHRA,dev,tts,45,0.288,0.102,0.322,0.667,0.632,0.5
+ssl_ridge,,hindi,MUSHRA,test,all_systems,75,0.757,0.412,0.464,0.847,0.74,1.0
+ssl_ridge,,hindi,MUSHRA,test,tts,45,0.406,0.147,0.319,0.667,0.634,1.0
+ssl_ridge,,hindi,MUSHRA,dev_noisy,all_systems,75,0.081,0.053,0.467,0.513,0.536,0.0
+ssl_ridge,,hindi,MUSHRA,dev_noisy,tts,45,0.051,0.041,0.322,0.489,0.502,-1.0
+ssl_ridge,,hindi,MUSHRA,test_noisy,all_systems,75,0.034,0.046,0.464,0.513,0.525,0.1
+ssl_ridge,,hindi,MUSHRA,test_noisy,tts,45,-0.115,-0.013,0.319,0.467,0.479,-0.5
+ssl_ridge,,tamil,MUSHRA,dev,all_systems,75,0.892,0.77,0.805,0.9,0.895,0.9
+ssl_ridge,,tamil,MUSHRA,dev,tts,45,0.668,0.369,0.489,0.756,0.693,0.5
+ssl_ridge,,tamil,MUSHRA,test,all_systems,75,0.855,0.762,0.804,0.9,0.902,0.9
+ssl_ridge,,tamil,MUSHRA,test,tts,45,0.381,0.201,0.461,0.667,0.637,0.5
+ssl_ridge,,tamil,MUSHRA,dev_noisy,all_systems,75,0.539,0.547,0.805,0.727,0.783,0.7
+ssl_ridge,,tamil,MUSHRA,dev_noisy,tts,45,0.128,0.056,0.489,0.533,0.549,0.5
+ssl_ridge,,tamil,MUSHRA,test_noisy,all_systems,75,0.547,0.59,0.804,0.747,0.802,0.7
+ssl_ridge,,tamil,MUSHRA,test_noisy,tts,45,-0.272,-0.113,0.461,0.4,0.432,-0.5

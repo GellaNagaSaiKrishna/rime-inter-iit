@@ -135,7 +135,20 @@ def main():
     ap.add_argument("--normalize-db", type=float,
                     help="utmos only: normalize speech loudness to this dB (sv56 is usually run at -26) "
                          "and compare against the saved scores on the original audio")
+    ap.add_argument("--save-head", action="store_true",
+                    help="ssl_ridge only: save the fitted head to checkpoints/ for evaluate.py")
+    ap.add_argument("--noise-aug", action="store_true",
+                    help="ssl_ridge only: also train on noisy copies of the train clips (augment.py)")
+    ap.add_argument("--noisy-eval", action="store_true",
+                    help="ssl_ridge or utmos: also report every split on a noisy copy of each clip "
+                         "(same listener ratings), as <split>_noisy rows")
     args = ap.parse_args()
+    if args.save_head and args.model != "ssl_ridge":
+        ap.error("--save-head is only for --model ssl_ridge")
+    if args.noise_aug and args.model != "ssl_ridge":
+        ap.error("--noise-aug is only for --model ssl_ridge")
+    if args.noisy_eval and args.model not in ("ssl_ridge", "utmos"):
+        ap.error("--noisy-eval is only for --model ssl_ridge or utmos")
     if args.normalize_db is not None and args.model != "utmos":
         ap.error("--normalize-db is only implemented for --model utmos")
     run_dir = start_run(args)
@@ -155,20 +168,38 @@ def main():
             # Train/dev/test label for each sentence, so a sentence stays in one split
             split = get_split(clips["text_id"], lang)
 
+            # Noisy copy 1 of every clip, scored against the clean clip's ratings (--noisy-eval)
+            noisy = None
+            if args.noisy_eval:
+                from augment import noisy_copies
+                noisy = noisy_copies(clips)
+                noisy = noisy[noisy["copy"] == 1].drop(columns="copy")
+
             # Model scores; the cache is per language, so variants sharing audio reuse them
             if args.model in TRAINED:
                 # Fitted on this variant's train-split ratings, then scores every clip
-                preds = TRAINED[args.model](clips, split, lang)
+                preds = TRAINED[args.model](clips, split, lang, save_head=args.save_head,
+                                            noise_aug=args.noise_aug, extra=noisy)
             else:
                 preds = predict_cached(args.model, lang, clips["clip_path"], args.limit, args.normalize_db)
+                if noisy is not None:
+                    from augment import TAG
+                    from ridge import utmos_scores
+                    preds = pd.concat([preds, pd.DataFrame({"clip_path": noisy["clip_path"],
+                                                            "pred": utmos_scores(noisy["clip_path"], lang, TAG)})])
 
             # One table with human score, split and model score for each clip.
             # merge keeps only matching rows, so clips skipped by --limit drop out here.
             df = clips.merge(split, on="text_id").merge(preds, on="clip_path")
+            evals = [("", df, ratings)]
+            if noisy is not None:
+                to_noisy = dict(zip(clips["clip_path"], noisy["clip_path"]))
+                evals.append(("_noisy", noisy.merge(split, on="text_id").merge(preds, on="clip_path"),
+                              ratings.assign(clip_path=ratings["clip_path"].map(to_noisy))))
 
-            for name in args.splits:
+            for (suffix, df_e, ratings_e), name in [(e, n) for e in evals for n in args.splits]:
                 # "all" means every clip, including the train split
-                d = df if name == "all" else df[df["split"] == name]
+                d = df_e if name == "all" else df_e[df_e["split"] == name]
 
                 # Evaluate each group of systems separately (see SUBSETS)
                 for subset, systems in SUBSETS.items():
@@ -181,12 +212,13 @@ def main():
                     # spearman_two_listener: agreement computed the official way, on pairs of raters
                     # spearman_ceiling: how well those pairs of raters agree with each other
                     # system_spearman: whether the model ranks whole systems like humans
-                    agreement, ceiling = two_listener_spearman(s, ratings)
-                    rows.append({"model": args.model, "normalize_db": args.normalize_db,
-                                 "lang": lang, "variant": variant, "split": name, "subset": subset, "n_clips": len(s), "spearman": clip_spearman(s),
+                    agreement, ceiling = two_listener_spearman(s, ratings_e)
+                    rows.append({"model": args.model + ("+noise_aug" if args.noise_aug else ""),
+                                 "normalize_db": args.normalize_db,
+                                 "lang": lang, "variant": variant, "split": name + suffix, "subset": subset, "n_clips": len(s), "spearman": clip_spearman(s),
                                  "spearman_two_listener": agreement, "spearman_ceiling": ceiling,
                                  "pairwise_acc": pairwise_acc(s),
-                                 "pairwise_two_listener": two_listener_pairwise_acc(s, ratings),
+                                 "pairwise_two_listener": two_listener_pairwise_acc(s, ratings_e),
                                  "system_spearman": system_spearman(s)})
             # Per-system means: sanity check that REF > TTS > ANC for both humans and model
             print(f"\n{lang}/{variant} per-system means:\n", df.groupby("system")[["human", "pred"]].mean().round(2))

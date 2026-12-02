@@ -1,0 +1,22 @@
+# freeze.txt (Part 4 block; other parts to be added, and regenerate after merging to main)
+
+## Part 4: automatic evaluator (Hindi, Tamil)
+code commit: 58e61278ab1df7426d9d467443bd3baac7f71c52
+system:   python Part4/evaluate.py --manifest <released inputs>/manifest.csv --out part4_ours.csv --system ours --seed 0
+baseline: python Part4/evaluate.py --manifest <released inputs>/manifest.csv --out part4_baseline.csv --system baseline --seed 0
+scoring:  python Part4/score.py --seed <published seed> --set <team_id> <set dir> part4_ours.csv part4_baseline.csv [--set ...]
+seed: 0 (inference is deterministic: no sampling)
+checkpoints (sha256  model  file):
+2c37c98532081c5c0433815a0d5e1c70dbd015086526e739bbb72861d876f4ee  ridge head (hindi)  ridge_hindi.joblib
+a730604b3ddc972bdf5414a8a8bc0c5c0f2195e7b4846b80dd37c27d04d5bdf4  ridge head (tamil)  ridge_tamil.joblib
+12ed5b9c307c1da5ca6e188daf9a0e6b91e1b2da0ae8f8ec4b300287d207f73b  facebook/mms-1b-all@3d33597edbda  adapter.hin.safetensors
+3c621a9f31f7397936ff261c0bc70ed81a802a3d9653016ca8e704bdbcf70004  facebook/mms-1b-all@3d33597edbda  adapter.tam.safetensors
+0f1d95ce43d27e03d5d8dd56c697c805460f967c793dd2cbec2e8e8012deda98  facebook/mms-1b-all@3d33597edbda  model.safetensors
+3249fe98bfc62fcbc26067f724716a6ec49d12c4728a2af1df659013905dff21  facebook/wav2vec2-base@0b5b8e868dd8  pytorch_model.bin
+e906bce2fa42fb497a1d1a9ecf81548adb7e03b12a5644e32d2f42f0d6500fad  microsoft/wavlm-base-plus-sv@feb593a6c23c  pytorch_model.bin
+a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95  openai/whisper-large-v3@06f233fe06e7  model.safetensors
+fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535  speechbrain/spkrec-ecapa-voxceleb@0f99f2d0ebe8  classifier.ckpt
+0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2  speechbrain/spkrec-ecapa-voxceleb@0f99f2d0ebe8  embedding_model.ckpt
+e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9  speechbrain/spkrec-ecapa-voxceleb@0f99f2d0ebe8  label_encoder.ckpt
+cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33  speechbrain/spkrec-ecapa-voxceleb@0f99f2d0ebe8  mean_var_norm_emb.ckpt
+38aa51ab79e2a4e09a1449758a4b37e9cbb2e8235a49662a732d33a9ba1e9bff  tarepan/SpeechMOS:v1.2.0 utmos22_strong  utmos22_strong_step7459_v1.pt

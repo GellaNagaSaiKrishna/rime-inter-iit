@@ -1,0 +1,38 @@
+{
+  "run_id": 8,
+  "model": "utmos",
+  "langs": [
+    "hindi",
+    "tamil"
+  ],
+  "variants": [
+    "MUSHRA"
+  ],
+  "splits": [
+    "dev",
+    "test"
+  ],
+  "limit": null,
+  "normalize_db": null,
+  "save_head": false,
+  "noise_aug": false,
+  "noisy_eval": true,
+  "subsets": {
+    "all_systems": [
+      "FS2",
+      "VITS",
+      "ST2",
+      "ANC",
+      "REF"
+    ],
+    "tts": [
+      "FS2",
+      "VITS",
+      "ST2"
+    ]
+  },
+  "command": "run_baseline.py --model utmos --noisy-eval --splits dev test",
+  "started_at": "2026-12-02T23:56:41",
+  "git_commit": "9887b69927ecc026a2dc26e678424d6be4018c1c",
+  "code_modified": true
+}

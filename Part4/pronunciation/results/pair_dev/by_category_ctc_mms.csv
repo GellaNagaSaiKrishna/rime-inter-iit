@@ -1,0 +1,9 @@
+language,category,mean,size,word_correct
+hi,aspiration,1.0,10,1.0
+hi,dental_retroflex,0.9,10,0.9
+hi,nasalisation,1.0,10,1.0
+hi,vowel_length,1.0,10,1.0
+ta,nasal_n_nn,0.6,10,0.6
+ta,rhotic_r_rr,0.5,10,0.5
+ta,vowel_length,1.0,10,1.0
+ta,zha,0.7,10,0.7

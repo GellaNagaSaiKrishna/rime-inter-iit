@@ -1,0 +1,161 @@
+clip_id,audio_path,language,system_id,pair,category,condition,text,target_word,contrast,heard_word,predicted_word,score,word_correct
+0598720b,clips/0598720b.wav,hi,edge_tts,hi_12,dental_retroflex,matched,दरवाज़े पर ताला लगा है।,ताला,टाला,ताला,ताला,1.3986911399098139,True
+0598720b,clips/0598720b.wav,hi,edge_tts,hi_12,dental_retroflex,mismatched,दरवाज़े पर टाला लगा है।,टाला,ताला,ताला,ताला,1.388175387178455,True
+072dad69,clips/072dad69.wav,hi,mms_tts,hi_08,vowel_length,matched,वह आदमी मुझे मिल गया।,मिल,मील,मिल,मिल,1.1058715611935515,True
+072dad69,clips/072dad69.wav,hi,mms_tts,hi_08,vowel_length,mismatched,वह आदमी मुझे मील गया।,मील,मिल,मिल,मिल,1.0936983733654873,True
+13188e18,clips/13188e18.wav,hi,edge_tts,hi_10,nasalisation,matched,यहाँ बहुत खराब बांस है।,बांस,बास,बांस,बांस,1.4806316311654475,True
+13188e18,clips/13188e18.wav,hi,edge_tts,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बास है।,बास,बांस,बांस,बांस,1.3661298119917527,True
+17d48116,clips/17d48116.wav,hi,mms_tts,hi_10,nasalisation,matched,यहाँ बहुत खराब बांस है।,बांस,बास,बांस,बांस,1.8744504047473267,True
+17d48116,clips/17d48116.wav,hi,mms_tts,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बास है।,बास,बांस,बांस,बांस,1.7323793667426264,True
+1c708c0a,clips/1c708c0a.wav,hi,human,hi_11,aspiration,matched,तुम मेरे घर खल आना।,खल,कल,खल,खल,1.0795029013721364,True
+1c708c0a,clips/1c708c0a.wav,hi,human,hi_11,aspiration,mismatched,तुम मेरे घर कल आना।,कल,खल,खल,खल,1.0513533238349537,True
+2882dc49,clips/2882dc49.wav,hi,edge_tts,hi_11,aspiration,matched,तुम मेरे घर खल आना।,खल,कल,खल,खल,1.0795141235056027,True
+2882dc49,clips/2882dc49.wav,hi,edge_tts,hi_11,aspiration,mismatched,तुम मेरे घर कल आना।,कल,खल,खल,खल,1.046231072256844,True
+28af5ee9,clips/28af5ee9.wav,hi,gtts,hi_10,nasalisation,matched,यहाँ बहुत खराब बास है।,बास,बांस,बास,बास,1.5116004671010626,True
+28af5ee9,clips/28af5ee9.wav,hi,gtts,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बांस है।,बांस,बास,बास,बास,1.3610946669956658,True
+2b3c9ab2,clips/2b3c9ab2.wav,hi,human,hi_12,dental_retroflex,matched,दरवाज़े पर टाला लगा है।,टाला,ताला,टाला,टाला,1.4508991570371355,True
+2b3c9ab2,clips/2b3c9ab2.wav,hi,human,hi_12,dental_retroflex,mismatched,दरवाज़े पर ताला लगा है।,ताला,टाला,टाला,टाला,1.3277034982341336,True
+2dcb5983,clips/2dcb5983.wav,hi,gtts,hi_08,vowel_length,matched,वह आदमी मुझे मील गया।,मील,मिल,मील,मिल,1.092366350879359,False
+2dcb5983,clips/2dcb5983.wav,hi,gtts,hi_08,vowel_length,mismatched,वह आदमी मुझे मिल गया।,मिल,मील,मील,मिल,1.0645039517564794,False
+37385b2f,clips/37385b2f.wav,hi,edge_tts_male,hi_08,vowel_length,matched,वह आदमी मुझे मिल गया।,मिल,मील,मिल,मिल,1.0830834068046282,True
+37385b2f,clips/37385b2f.wav,hi,edge_tts_male,hi_08,vowel_length,mismatched,वह आदमी मुझे मील गया।,मील,मिल,मिल,मिल,1.0584226592189914,True
+39c6e274,clips/39c6e274.wav,hi,mms_tts,hi_11,aspiration,matched,तुम मेरे घर कल आना।,कल,खल,कल,कल,1.1162573713946542,True
+39c6e274,clips/39c6e274.wav,hi,mms_tts,hi_11,aspiration,mismatched,तुम मेरे घर खल आना।,खल,कल,कल,कल,1.0796320009578773,True
+4585d039,clips/4585d039.wav,hi,human,hi_11,aspiration,matched,तुम मेरे घर कल आना।,कल,खल,कल,कल,1.0910995420453817,True
+4585d039,clips/4585d039.wav,hi,human,hi_11,aspiration,mismatched,तुम मेरे घर खल आना।,खल,कल,कल,कल,1.0595522414126557,True
+4dd00dea,clips/4dd00dea.wav,hi,mms_tts,hi_12,dental_retroflex,matched,दरवाज़े पर ताला लगा है।,ताला,टाला,ताला,ताला,1.4643359624385202,True
+4dd00dea,clips/4dd00dea.wav,hi,mms_tts,hi_12,dental_retroflex,mismatched,दरवाज़े पर टाला लगा है।,टाला,ताला,ताला,ताला,1.3418022002415717,True
+533dc096,clips/533dc096.wav,hi,mms_tts,hi_10,nasalisation,matched,यहाँ बहुत खराब बास है।,बास,बांस,बास,बास,1.4717636951901523,True
+533dc096,clips/533dc096.wav,hi,mms_tts,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बांस है।,बांस,बास,बास,बास,1.3346525922410786,True
+57e27811,clips/57e27811.wav,hi,gtts,hi_12,dental_retroflex,matched,दरवाज़े पर टाला लगा है।,टाला,ताला,टाला,ताला,1.5496546007339442,False
+57e27811,clips/57e27811.wav,hi,gtts,hi_12,dental_retroflex,mismatched,दरवाज़े पर ताला लगा है।,ताला,टाला,टाला,ताला,1.615901832484342,False
+5910441c,clips/5910441c.wav,hi,gtts,hi_12,dental_retroflex,matched,दरवाज़े पर ताला लगा है।,ताला,टाला,ताला,ताला,1.4923874256594007,True
+5910441c,clips/5910441c.wav,hi,gtts,hi_12,dental_retroflex,mismatched,दरवाज़े पर टाला लगा है।,टाला,ताला,ताला,ताला,1.3891701162495558,True
+6cbdeee5,clips/6cbdeee5.wav,hi,mms_tts,hi_08,vowel_length,matched,वह आदमी मुझे मील गया।,मील,मिल,मील,मिल,1.0799450441332743,False
+6cbdeee5,clips/6cbdeee5.wav,hi,mms_tts,hi_08,vowel_length,mismatched,वह आदमी मुझे मिल गया।,मिल,मील,मील,मिल,1.068186353468786,False
+6e376cc4,clips/6e376cc4.wav,hi,human,hi_08,vowel_length,matched,वह आदमी मुझे मील गया।,मील,मिल,मील,मील,1.1028855893136265,True
+6e376cc4,clips/6e376cc4.wav,hi,human,hi_08,vowel_length,mismatched,वह आदमी मुझे मिल गया।,मिल,मील,मील,मील,1.0732622481336642,True
+737bf29f,clips/737bf29f.wav,hi,mms_tts,hi_12,dental_retroflex,matched,दरवाज़े पर टाला लगा है।,टाला,ताला,टाला,टाला,1.37131573444065,True
+737bf29f,clips/737bf29f.wav,hi,mms_tts,hi_12,dental_retroflex,mismatched,दरवाज़े पर ताला लगा है।,ताला,टाला,टाला,टाला,1.2687250780760373,True
+759bce12,clips/759bce12.wav,hi,edge_tts_male,hi_12,dental_retroflex,matched,दरवाज़े पर ताला लगा है।,ताला,टाला,ताला,ताला,1.4416257033983708,True
+759bce12,clips/759bce12.wav,hi,edge_tts_male,hi_12,dental_retroflex,mismatched,दरवाज़े पर टाला लगा है।,टाला,ताला,ताला,ताला,1.3814964264794853,True
+774927d4,clips/774927d4.wav,hi,edge_tts_male,hi_12,dental_retroflex,matched,दरवाज़े पर टाला लगा है।,टाला,ताला,टाला,टाला,1.4652729125946953,True
+774927d4,clips/774927d4.wav,hi,edge_tts_male,hi_12,dental_retroflex,mismatched,दरवाज़े पर ताला लगा है।,ताला,टाला,टाला,टाला,1.335340052019126,True
+7e8006e6,clips/7e8006e6.wav,hi,human,hi_10,nasalisation,matched,यहाँ बहुत खराब बांस है।,बांस,बास,बांस,बांस,1.1784739473150099,True
+7e8006e6,clips/7e8006e6.wav,hi,human,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बास है।,बास,बांस,बांस,बांस,1.1380211222944978,True
+893edfd8,clips/893edfd8.wav,hi,gtts,hi_10,nasalisation,matched,यहाँ बहुत खराब बांस है।,बांस,बास,बांस,बांस,1.72264639194854,True
+893edfd8,clips/893edfd8.wav,hi,gtts,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बास है।,बास,बांस,बांस,बांस,1.5610547091259828,True
+8e36b5a6,clips/8e36b5a6.wav,hi,edge_tts_male,hi_11,aspiration,matched,तुम मेरे घर कल आना।,कल,खल,कल,कल,1.1036851343655876,True
+8e36b5a6,clips/8e36b5a6.wav,hi,edge_tts_male,hi_11,aspiration,mismatched,तुम मेरे घर खल आना।,खल,कल,कल,कल,1.0710297856854314,True
+a3b4ad4e,clips/a3b4ad4e.wav,hi,human,hi_10,nasalisation,matched,यहाँ बहुत खराब बास है।,बास,बांस,बास,बास,1.136921014804619,True
+a3b4ad4e,clips/a3b4ad4e.wav,hi,human,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बांस है।,बांस,बास,बास,बास,1.1119164846599858,True
+aea3b778,clips/aea3b778.wav,hi,gtts,hi_08,vowel_length,matched,वह आदमी मुझे मिल गया।,मिल,मील,मिल,मिल,1.0849109034297875,True
+aea3b778,clips/aea3b778.wav,hi,gtts,hi_08,vowel_length,mismatched,वह आदमी मुझे मील गया।,मील,मिल,मिल,मिल,1.059344583806386,True
+b4fcd8ea,clips/b4fcd8ea.wav,hi,edge_tts_male,hi_08,vowel_length,matched,वह आदमी मुझे मील गया।,मील,मिल,मील,मिल,1.0835905915508375,False
+b4fcd8ea,clips/b4fcd8ea.wav,hi,edge_tts_male,hi_08,vowel_length,mismatched,वह आदमी मुझे मिल गया।,मिल,मील,मील,मिल,1.0603521772984184,False
+b52430b9,clips/b52430b9.wav,hi,edge_tts,hi_12,dental_retroflex,matched,दरवाज़े पर टाला लगा है।,टाला,ताला,टाला,टाला,1.4231292891719947,True
+b52430b9,clips/b52430b9.wav,hi,edge_tts,hi_12,dental_retroflex,mismatched,दरवाज़े पर ताला लगा है।,ताला,टाला,टाला,टाला,1.297401624312784,True
+b697f8b8,clips/b697f8b8.wav,hi,mms_tts,hi_11,aspiration,matched,तुम मेरे घर खल आना।,खल,कल,खल,खल,1.2298939470721426,True
+b697f8b8,clips/b697f8b8.wav,hi,mms_tts,hi_11,aspiration,mismatched,तुम मेरे घर कल आना।,कल,खल,खल,खल,1.1467861009943434,True
+ba331c3c,clips/ba331c3c.wav,hi,edge_tts_male,hi_10,nasalisation,matched,यहाँ बहुत खराब बास है।,बास,बांस,बास,बांस,1.4386006599096988,False
+ba331c3c,clips/ba331c3c.wav,hi,edge_tts_male,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बांस है।,बांस,बास,बास,बांस,1.3825169448244312,False
+ca6d4bc8,clips/ca6d4bc8.wav,hi,edge_tts,hi_08,vowel_length,matched,वह आदमी मुझे मील गया।,मील,मिल,मील,मील,1.0772598968064844,True
+ca6d4bc8,clips/ca6d4bc8.wav,hi,edge_tts,hi_08,vowel_length,mismatched,वह आदमी मुझे मिल गया।,मिल,मील,मील,मील,1.0503978817647672,True
+caed5e74,clips/caed5e74.wav,hi,human,hi_08,vowel_length,matched,वह आदमी मुझे मिल गया।,मिल,मील,मिल,मिल,1.103402954268089,True
+caed5e74,clips/caed5e74.wav,hi,human,hi_08,vowel_length,mismatched,वह आदमी मुझे मील गया।,मील,मिल,मिल,मिल,1.0672168577555574,True
+caf03734,clips/caf03734.wav,hi,edge_tts,hi_10,nasalisation,matched,यहाँ बहुत खराब बास है।,बास,बांस,बास,बांस,1.471060305440681,False
+caf03734,clips/caf03734.wav,hi,edge_tts,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बांस है।,बांस,बास,बास,बांस,1.3628922754089263,False
+cefbdd8b,clips/cefbdd8b.wav,hi,human,hi_12,dental_retroflex,matched,दरवाज़े पर ताला लगा है।,ताला,टाला,ताला,ताला,1.4590182454175729,True
+cefbdd8b,clips/cefbdd8b.wav,hi,human,hi_12,dental_retroflex,mismatched,दरवाज़े पर टाला लगा है।,टाला,ताला,ताला,ताला,1.3799942718091929,True
+d55a50be,clips/d55a50be.wav,hi,gtts,hi_11,aspiration,matched,तुम मेरे घर कल आना।,कल,खल,कल,कल,1.043513652486339,True
+d55a50be,clips/d55a50be.wav,hi,gtts,hi_11,aspiration,mismatched,तुम मेरे घर खल आना।,खल,कल,कल,कल,1.0269276035481787,True
+d64b87f3,clips/d64b87f3.wav,hi,edge_tts_male,hi_11,aspiration,matched,तुम मेरे घर खल आना।,खल,कल,खल,खल,1.0954492465921508,True
+d64b87f3,clips/d64b87f3.wav,hi,edge_tts_male,hi_11,aspiration,mismatched,तुम मेरे घर कल आना।,कल,खल,खल,खल,1.0545156229278367,True
+d9f711a1,clips/d9f711a1.wav,hi,edge_tts_male,hi_10,nasalisation,matched,यहाँ बहुत खराब बांस है।,बांस,बास,बांस,बांस,1.4297738191696747,True
+d9f711a1,clips/d9f711a1.wav,hi,edge_tts_male,hi_10,nasalisation,mismatched,यहाँ बहुत खराब बास है।,बास,बांस,बांस,बांस,1.375213841130054,True
+de6a8617,clips/de6a8617.wav,hi,edge_tts,hi_11,aspiration,matched,तुम मेरे घर कल आना।,कल,खल,कल,कल,1.092952090671463,True
+de6a8617,clips/de6a8617.wav,hi,edge_tts,hi_11,aspiration,mismatched,तुम मेरे घर खल आना।,खल,कल,कल,कल,1.0636937395895836,True
+dfe75d16,clips/dfe75d16.wav,hi,edge_tts,hi_08,vowel_length,matched,वह आदमी मुझे मिल गया।,मिल,मील,मिल,मिल,1.0865723109545466,True
+dfe75d16,clips/dfe75d16.wav,hi,edge_tts,hi_08,vowel_length,mismatched,वह आदमी मुझे मील गया।,मील,मिल,मिल,मिल,1.0589933998611596,True
+f2479b26,clips/f2479b26.wav,hi,gtts,hi_11,aspiration,matched,तुम मेरे घर खल आना।,खल,कल,खल,खल,1.0894690855482283,True
+f2479b26,clips/f2479b26.wav,hi,gtts,hi_11,aspiration,mismatched,तुम मेरे घर कल आना।,कल,खल,खल,खल,1.0560763866178886,True
+064aeab7,clips/064aeab7.wav,ta,edge_tts,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கறி.,கறி,கரி,கறி,கரி,3.6932707918690073,False
+064aeab7,clips/064aeab7.wav,ta,edge_tts,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கரி.,கரி,கறி,கறி,கரி,3.885225216823468,False
+06ce967d,clips/06ce967d.wav,ta,human,ta_08,vowel_length,matched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,வீடு,வீடு,3.768043714666249,True
+06ce967d,clips/06ce967d.wav,ta,human,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய விடு.,விடு,வீடு,வீடு,வீடு,3.0059228981718267,True
+06f3abce,clips/06f3abce.wav,ta,gtts,ta_10,zha,matched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாளி,வாழி,2.9473082695155832,False
+06f3abce,clips/06f3abce.wav,ta,gtts,ta_10,zha,mismatched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாளி,வாழி,2.9838381563282157,False
+166997ac,clips/166997ac.wav,ta,edge_tts_male,ta_08,vowel_length,matched,இது என்னுடைய புதிய விடு.,விடு,வீடு,விடு,விடு,3.645503511107209,True
+166997ac,clips/166997ac.wav,ta,edge_tts_male,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,விடு,விடு,2.9576215569530078,True
+1e9e8034,clips/1e9e8034.wav,ta,gtts,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கறி.,கறி,கரி,கறி,கரி,3.6003621932500156,False
+1e9e8034,clips/1e9e8034.wav,ta,gtts,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கரி.,கரி,கறி,கறி,கரி,3.888902333134076,False
+282d48ef,clips/282d48ef.wav,ta,mms_tts,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பனம்,பணம்,3.234290525245575,False
+282d48ef,clips/282d48ef.wav,ta,mms_tts,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பனம்,பணம்,3.3506421318358792,False
+28d5e9c8,clips/28d5e9c8.wav,ta,edge_tts,ta_10,zha,matched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாழி,வாழி,2.550554159295046,True
+28d5e9c8,clips/28d5e9c8.wav,ta,edge_tts,ta_10,zha,mismatched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாழி,வாழி,2.447469248174521,True
+306c1bff,clips/306c1bff.wav,ta,edge_tts,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கரி.,கரி,கறி,கரி,கரி,3.6058111640405013,True
+306c1bff,clips/306c1bff.wav,ta,edge_tts,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கறி.,கறி,கரி,கரி,கரி,3.386858809947319,True
+346041d8,clips/346041d8.wav,ta,gtts,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பணம்,பணம்,2.9823834311891817,True
+346041d8,clips/346041d8.wav,ta,gtts,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பணம்,பணம்,2.822904977936728,True
+349a0f63,clips/349a0f63.wav,ta,edge_tts,ta_08,vowel_length,matched,இது என்னுடைய புதிய விடு.,விடு,வீடு,விடு,விடு,3.4736685628924016,True
+349a0f63,clips/349a0f63.wav,ta,edge_tts,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,விடு,விடு,3.0066663600666192,True
+35da8669,clips/35da8669.wav,ta,mms_tts,ta_08,vowel_length,matched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,வீடு,வீடு,3.7305369384828078,True
+35da8669,clips/35da8669.wav,ta,mms_tts,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய விடு.,விடு,வீடு,வீடு,வீடு,2.754131637719402,True
+399c1656,clips/399c1656.wav,ta,mms_tts,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கறி.,கறி,கரி,கறி,கறி,3.811863502936913,True
+399c1656,clips/399c1656.wav,ta,mms_tts,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கரி.,கரி,கறி,கறி,கறி,3.9198772422292887,True
+3abbbf08,clips/3abbbf08.wav,ta,edge_tts,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பனம்,பணம்,3.109141242811966,False
+3abbbf08,clips/3abbbf08.wav,ta,edge_tts,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பனம்,பணம்,3.0182062628893296,False
+3f518e01,clips/3f518e01.wav,ta,edge_tts_male,ta_08,vowel_length,matched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,வீடு,வீடு,3.6695737853663175,True
+3f518e01,clips/3f518e01.wav,ta,edge_tts_male,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய விடு.,விடு,வீடு,வீடு,வீடு,2.9549617678374136,True
+40c624a5,clips/40c624a5.wav,ta,human,ta_08,vowel_length,matched,இது என்னுடைய புதிய விடு.,விடு,வீடு,விடு,விடு,3.7456810971702987,True
+40c624a5,clips/40c624a5.wav,ta,human,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,விடு,விடு,3.3587653594900537,True
+50752f7c,clips/50752f7c.wav,ta,edge_tts_male,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கரி.,கரி,கறி,கரி,கரி,3.801499603137995,True
+50752f7c,clips/50752f7c.wav,ta,edge_tts_male,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கறி.,கறி,கரி,கரி,கரி,3.578571918114551,True
+53d646f8,clips/53d646f8.wav,ta,human,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கறி.,கறி,கரி,கறி,கரி,2.8156366272435607,False
+53d646f8,clips/53d646f8.wav,ta,human,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கரி.,கரி,கறி,கறி,கரி,2.9366876197192897,False
+55bf6fd1,clips/55bf6fd1.wav,ta,edge_tts_male,ta_10,zha,matched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாளி,வாழி,2.359111063840876,False
+55bf6fd1,clips/55bf6fd1.wav,ta,edge_tts_male,ta_10,zha,mismatched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாளி,வாழி,2.501004303815711,False
+5c723cbd,clips/5c723cbd.wav,ta,edge_tts_male,ta_10,zha,matched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாழி,வாழி,1.781112833752933,True
+5c723cbd,clips/5c723cbd.wav,ta,edge_tts_male,ta_10,zha,mismatched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாழி,வாழி,1.7683440215067432,True
+61da0878,clips/61da0878.wav,ta,gtts,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கரி.,கரி,கறி,கரி,கரி,3.899053761016278,True
+61da0878,clips/61da0878.wav,ta,gtts,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கறி.,கறி,கரி,கரி,கரி,3.6010626972188806,True
+66453cd7,clips/66453cd7.wav,ta,edge_tts,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பணம்,பணம்,3.14082826699602,True
+66453cd7,clips/66453cd7.wav,ta,edge_tts,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பணம்,பணம்,3.1223871516297748,True
+749fffa9,clips/749fffa9.wav,ta,mms_tts,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கரி.,கரி,கறி,கரி,கரி,3.8190010607938825,True
+749fffa9,clips/749fffa9.wav,ta,mms_tts,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கறி.,கறி,கரி,கரி,கரி,3.564126935907339,True
+7a2e00fc,clips/7a2e00fc.wav,ta,gtts,ta_08,vowel_length,matched,இது என்னுடைய புதிய விடு.,விடு,வீடு,விடு,விடு,3.605806301902293,True
+7a2e00fc,clips/7a2e00fc.wav,ta,gtts,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,விடு,விடு,3.0682566304462,True
+85d26679,clips/85d26679.wav,ta,edge_tts_male,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பனம்,பணம்,3.3098674626357134,False
+85d26679,clips/85d26679.wav,ta,edge_tts_male,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பனம்,பணம்,3.366204065556914,False
+8cfcdbe7,clips/8cfcdbe7.wav,ta,mms_tts,ta_08,vowel_length,matched,இது என்னுடைய புதிய விடு.,விடு,வீடு,விடு,வீடு,3.490517575862582,False
+8cfcdbe7,clips/8cfcdbe7.wav,ta,mms_tts,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,விடு,வீடு,3.2733346456361114,False
+96530a3e,clips/96530a3e.wav,ta,gtts,ta_08,vowel_length,matched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,வீடு,வீடு,3.800521808785421,True
+96530a3e,clips/96530a3e.wav,ta,gtts,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய விடு.,விடு,வீடு,வீடு,வீடு,2.9800463779211914,True
+9ca2ce59,clips/9ca2ce59.wav,ta,edge_tts,ta_10,zha,matched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாளி,வாழி,2.917051712838941,False
+9ca2ce59,clips/9ca2ce59.wav,ta,edge_tts,ta_10,zha,mismatched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாளி,வாழி,2.8863743912607176,False
+9e3f27f7,clips/9e3f27f7.wav,ta,gtts,ta_10,zha,matched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாழி,வாழி,3.0575515258761947,True
+9e3f27f7,clips/9e3f27f7.wav,ta,gtts,ta_10,zha,mismatched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாழி,வாழி,2.671912365981777,True
+9f1e754e,clips/9f1e754e.wav,ta,edge_tts_male,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பணம்,பணம்,3.0144926534057546,True
+9f1e754e,clips/9f1e754e.wav,ta,edge_tts_male,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பணம்,பணம்,2.872234970858019,True
+a4ec831d,clips/a4ec831d.wav,ta,human,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பணம்,பணம்,3.1235858817422097,True
+a4ec831d,clips/a4ec831d.wav,ta,human,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பணம்,பணம்,2.8824167086438033,True
+b58956b5,clips/b58956b5.wav,ta,human,ta_10,zha,matched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாளி,வாழி,2.7506598717130144,False
+b58956b5,clips/b58956b5.wav,ta,human,ta_10,zha,mismatched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாளி,வாழி,2.719619173104298,False
+b70aa26e,clips/b70aa26e.wav,ta,mms_tts,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பணம்,பணம்,3.1276558185355734,True
+b70aa26e,clips/b70aa26e.wav,ta,mms_tts,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பணம்,பணம்,2.8936103093269248,True
+bb1e363b,clips/bb1e363b.wav,ta,edge_tts,ta_08,vowel_length,matched,இது என்னுடைய புதிய வீடு.,வீடு,விடு,வீடு,வீடு,3.8533409836817873,True
+bb1e363b,clips/bb1e363b.wav,ta,edge_tts,ta_08,vowel_length,mismatched,இது என்னுடைய புதிய விடு.,விடு,வீடு,வீடு,வீடு,2.9947018189955372,True
+bc279642,clips/bc279642.wav,ta,human,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பனம்,பணம்,3.081436992415818,False
+bc279642,clips/bc279642.wav,ta,human,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பனம்,பணம்,3.4355808012130504,False
+bcaf9fc6,clips/bcaf9fc6.wav,ta,gtts,ta_09,nasal_n_nn,matched,எனக்கு கொஞ்சம் பனம் வேண்டும்.,பனம்,பணம்,பனம்,பணம்,2.941917956086475,False
+bcaf9fc6,clips/bcaf9fc6.wav,ta,gtts,ta_09,nasal_n_nn,mismatched,எனக்கு கொஞ்சம் பணம் வேண்டும்.,பணம்,பனம்,பனம்,பணம்,2.970121335663703,False
+c6bcbeea,clips/c6bcbeea.wav,ta,edge_tts_male,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கறி.,கறி,கரி,கறி,கரி,4.165587776621024,False
+c6bcbeea,clips/c6bcbeea.wav,ta,edge_tts_male,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கரி.,கரி,கறி,கறி,கரி,4.350839357197694,False
+d049e083,clips/d049e083.wav,ta,human,ta_14,rhotic_r_rr,matched,இது மிகவும் சுவையான கரி.,கரி,கறி,கரி,கறி,2.3028903179022424,False
+d049e083,clips/d049e083.wav,ta,human,ta_14,rhotic_r_rr,mismatched,இது மிகவும் சுவையான கறி.,கறி,கரி,கரி,கறி,2.2076693912745196,False
+d65c9ae5,clips/d65c9ae5.wav,ta,mms_tts,ta_10,zha,matched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாளி,வாழி,2.488582438585601,False
+d65c9ae5,clips/d65c9ae5.wav,ta,mms_tts,ta_10,zha,mismatched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாளி,வாழி,2.5254253880772892,False
+d83fd513,clips/d83fd513.wav,ta,human,ta_10,zha,matched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாழி,வாழி,2.569949983078335,True
+d83fd513,clips/d83fd513.wav,ta,human,ta_10,zha,mismatched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாழி,வாழி,2.437101650496488,True
+fac53e85,clips/fac53e85.wav,ta,mms_tts,ta_10,zha,matched,அந்த புதிய வாழி எங்கே?,வாழி,வாளி,வாழி,வாழி,2.0322795128939752,True
+fac53e85,clips/fac53e85.wav,ta,mms_tts,ta_10,zha,mismatched,அந்த புதிய வாளி எங்கே?,வாளி,வாழி,வாழி,வாழி,1.785467498471796,True

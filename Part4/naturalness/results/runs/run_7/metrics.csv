@@ -1,0 +1,5 @@
+model,normalize_db,lang,variant,split,subset,n_clips,spearman,spearman_two_listener,spearman_ceiling,pairwise_acc,pairwise_two_listener,system_spearman
+ssl_ridge,,hindi,MUSHRA,dev,all_systems,75,0.69,0.414,0.467,0.813,0.742,0.9
+ssl_ridge,,hindi,MUSHRA,dev,tts,45,0.288,0.102,0.322,0.667,0.632,0.5
+ssl_ridge,,tamil,MUSHRA,dev,all_systems,75,0.892,0.77,0.805,0.9,0.895,0.9
+ssl_ridge,,tamil,MUSHRA,dev,tts,45,0.668,0.369,0.489,0.756,0.693,0.5

@@ -1,0 +1,11 @@
+language,system_id,detected
+hi,edge_tts,1.0
+hi,edge_tts_male,1.0
+hi,gtts,0.875
+hi,human,1.0
+hi,mms_tts,1.0
+ta,edge_tts,0.875
+ta,edge_tts_male,0.625
+ta,gtts,0.625
+ta,human,0.75
+ta,mms_tts,0.625
