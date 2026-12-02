@@ -9,7 +9,8 @@ Output: one row per clip and criterion: clip_id, criterion, score, predicted_wor
 predicted_word is filled on every row of a minimal-pair clip (both target_word and contrast given).
 
                     ours                                     baseline
-naturalness         ridge on wav2vec2 layer + UTMOS          UTMOS
+naturalness         ridge on wav2vec2 layer + UTMOS, trained  UTMOS
+                    on MANGO with noise augmentation
 pronunciation       MMS-1b-all CTC log-prob of `text`        Whisper-large-v3, 1 + 4 max(0, 1 - CER)
 minimal pairs       likelier of the two texts under CTC      Whisper word nearest by edit distance
 speaker_similarity  ECAPA-TDNN cosine to the reference       WavLM-SV cosine to the reference
