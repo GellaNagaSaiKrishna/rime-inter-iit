@@ -48,6 +48,23 @@ def words(text):
     return normalize(text).split()
 
 
+def pair_texts(text, target, contrast):
+    """The sentence with target_word and the same sentence with contrast, whichever of the two `text` holds.
+    Teams may write either word in `text`; a whole-word match is tried first, then a substring (an inflected
+    form), and if `text` holds neither word, or is empty, the two words alone are compared."""
+    toks, t, c = words(text), normalize(target), normalize(contrast)
+    if t in toks:
+        return " ".join(toks), " ".join(c if w == t else w for w in toks)
+    if c in toks:
+        return " ".join(t if w == c else w for w in toks), " ".join(toks)
+    line = " ".join(toks)
+    if t and t in line:
+        return line, line.replace(t, c, 1)
+    if c and c in line:
+        return line.replace(c, t, 1), line
+    return t, c
+
+
 def build(source_root, script_csv, out_root):
     """Copy the dev pairs' clips from a built test-set folder and write the item list."""
     script = {r["Filename"].removesuffix(".wav").removeprefix("human_"): r["Sentence to Record"].strip()
@@ -123,9 +140,9 @@ class CTCPair:
         return to_score(self.ctc.text_logprob(path, text, LANG[lang]))
 
     def word(self, path, text, target, contrast, lang):
-        swapped = " ".join(contrast if w == normalize(target) else w for w in words(text))
-        lt = self.ctc.text_logprob(path, text, LANG[lang])
-        lc = self.ctc.text_logprob(path, swapped, LANG[lang])
+        with_target, with_contrast = pair_texts(text, target, contrast)
+        lt = self.ctc.text_logprob(path, with_target, LANG[lang])
+        lc = self.ctc.text_logprob(path, with_contrast, LANG[lang])
         return "unclear" if abs(lt - lc) <= self.tau else (target if lt > lc else contrast)
 
 

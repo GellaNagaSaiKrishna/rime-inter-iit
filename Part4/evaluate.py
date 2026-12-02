@@ -15,7 +15,10 @@ pronunciation       MMS-1b-all CTC log-prob of `text`        Whisper-large-v3, 1
 minimal pairs       likelier of the two texts under CTC      Whisper word nearest by edit distance
 speaker_similarity  ECAPA-TDNN cosine to the reference       WavLM-SV cosine to the reference
 
-A criterion's score is left empty only when its input is missing (no text, or no reference audio).
+Every clip gets a score for every criterion, because a missing score counts as a missing output, which sets the
+whole part to 0. When a criterion's input is missing (no text and no minimal-pair words, no or unreadable reference
+audio, or an unreadable clip), the score falls back to the median of that criterion's scores in the same language,
+and predicted_word to "unclear". Without text, a minimal-pair clip is scored on target_word itself.
 """
 import argparse
 import gc
@@ -32,7 +35,10 @@ HERE = Path(__file__).parent
 # naturalness/ first: its modules import `scorers` and `data` by bare name
 sys.path[:0] = [str(HERE / "naturalness"), str(HERE / "pronunciation"), str(HERE)]
 
-LANGS = {"hindi": "hindi", "hi": "hindi", "tamil": "tamil", "ta": "tamil"}
+def lang_of(value):
+    """Hindi / hi / hin / hi-IN -> hindi; Tamil / ta / tam / ta-IN -> tamil; anything else -> None."""
+    v = str(value).strip().lower()
+    return "hindi" if v.startswith("hi") else "tamil" if v.startswith("ta") else None
 CRITERIA = ["naturalness", "pronunciation", "speaker_similarity"]
 
 
@@ -79,16 +85,40 @@ def load_manifest(path, audio_root):
 
     df["audio"] = df["audio_path"].map(resolve)
     df["reference"] = df["reference_audio_path"].map(resolve)
-    df["lang"] = df["language"].str.strip().str.lower().map(LANGS)
+    df["lang"] = df["language"].map(lang_of)
 
     bad_lang = df.loc[df["lang"].isna(), "language"].unique()
     if len(bad_lang):
         sys.exit(f"unknown language values: {list(bad_lang)} (expected Hindi or Tamil)")
-    absent = [p for p in pd.concat([df["audio"], df["reference"]]).unique() if p and not Path(p).exists()]
-    if absent:
-        sys.exit(f"{len(absent)} audio files not found, e.g. {absent[:3]}; set --audio-root")
+    readable = {p: readable_audio(p) for p in pd.concat([df["audio"], df["reference"]]).unique() if p}
+    bad = sorted(p for p, ok in readable.items() if not ok)
+    if bad:
+        print(f"WARNING: {len(bad)} audio files missing or unreadable, e.g. {bad[:3]}; their scores fall back to "
+              f"the language median (set --audio-root if paths are relative to another folder)")
+    df["ok"] = df["audio"].map(lambda p: bool(p) and readable[p])
+    df["reference"] = df["reference"].map(lambda p: p if p and readable[p] else "")
     df["pair"] = [not blank(t) and not blank(c) for t, c in zip(df["target_word"], df["contrast"])]
+    # Text to score pronunciation against: the clip's text, else the minimal-pair word itself
+    df["ptext"] = [t if not blank(t) else (w if p else "") for t, w, p in zip(df["text"], df["target_word"], df["pair"])]
     return df
+
+
+def readable_audio(path):
+    import soundfile as sf
+    try:
+        return Path(path).exists() and sf.info(path).frames > 0
+    except Exception:
+        return False
+
+
+def fill_missing(scores, df):
+    """Median of the criterion's scores in the same language (else overall, else 0) for clips without a score."""
+    out = scores.copy()
+    overall = scores.median() if scores.notna().any() else 0.0
+    for lang, g in df.groupby("lang"):
+        known = scores[g.index].dropna()
+        out[g.index] = scores[g.index].fillna(known.median() if len(known) else overall)
+    return out, int(scores.isna().sum())
 
 
 def naturalness(df, system):
@@ -96,7 +126,7 @@ def naturalness(df, system):
     from ridge import RidgeNaturalness
     scorer = RidgeNaturalness() if system == "ours" else UTMOSScorer()
     scores = pd.Series(index=df.index, dtype=float)
-    for lang, g in df.groupby("lang"):
+    for lang, g in df[df["ok"]].groupby("lang"):
         scores[g.index] = scorer.score(g["audio"].tolist(), lang) if system == "ours" \
             else scorer.score(g["audio"].tolist())
     free(scorer)
@@ -108,14 +138,14 @@ def pronunciation(df, system):
     from pair_dev import CTCPair, WhisperMatch
     method = CTCPair() if system == "ours" else WhisperMatch()
     scores = pd.Series(index=df.index, dtype=float)
-    words = pd.Series("", index=df.index, dtype=object)
+    words = pd.Series([("unclear" if p else "") for p in df["pair"]], index=df.index, dtype=object)
     # Grouped by language so the MMS adapter is switched once per language
-    for lang, g in df.groupby("lang"):
+    for lang, g in df[df["ok"]].groupby("lang"):
         code = {"hindi": "hi", "tamil": "ta"}[lang]  # the key pair_dev's methods expect
         for i, r in g.iterrows():
-            if blank(r["text"]):
+            if blank(r["ptext"]):
                 continue
-            scores[i] = method.pronunciation(r["audio"], r["text"], code)
+            scores[i] = method.pronunciation(r["audio"], r["ptext"], code)
             if r["pair"]:
                 words[i] = method.word(r["audio"], r["text"], r["target_word"], r["contrast"], code)
     free(method)
@@ -124,7 +154,7 @@ def pronunciation(df, system):
 
 def speaker_similarity(df, system):
     scorer = speaker_scorers()["ecapa" if system == "ours" else "wavlm_sv"]()
-    has_ref = df["reference"] != ""
+    has_ref = (df["reference"] != "") & df["ok"]
     scores = pd.Series(index=df.index, dtype=float)
     scores[has_ref] = scorer.score(df.loc[has_ref, "audio"].tolist(), df.loc[has_ref, "reference"].tolist())
     free(scorer)
@@ -214,15 +244,17 @@ def main():
     if "speaker_similarity" in args.criteria:
         scores["speaker_similarity"] = speaker_similarity(df, args.system)
 
+    fallbacks = {}
+    for c in scores:
+        scores[c], fallbacks[c] = fill_missing(scores[c], df)
     out = pd.concat([pd.DataFrame({"clip_id": df["clip_id"], "criterion": c, "score": s, "predicted_word": words})
                      for c, s in scores.items()], ignore_index=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.out, index=False)
 
-    n_missing = out["score"].isna().sum()
-    print(f"wrote {len(out)} rows to {args.out}; {n_missing} empty scores (missing text or reference)")
-    if n_missing:
-        print(out[out["score"].isna()].groupby("criterion").size().to_string())
+    assert out["score"].notna().all() and (out.loc[out["clip_id"].isin(df.loc[df["pair"], "clip_id"]),
+                                                   "predicted_word"] != "").all()
+    print(f"wrote {len(out)} rows to {args.out}; median fallbacks (missing input): {fallbacks}")
 
 
 if __name__ == "__main__":

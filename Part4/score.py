@@ -10,13 +10,18 @@ and Appendix A (hash-based bootstrap) of the problem statement, for our system a
 A set dir holds inputs/manifest.csv and answers/{ratings,heard_words,clip_metadata}.csv.
 The output CSVs are what evaluate.py wrote for that set (clip_id, criterion, score, predicted_word).
 
-Measures (points):
+Measures and points (Scoring table of the clarified problem statement; every measure is absolute: the baseline is
+reported next to ours but does not change our points):
   agreement (3)          Spearman(score, mean of the two listeners) per set x criterion x language, on clips
                          whose two ratings differ by <= 1; mean over sets, then over the six combinations.
-                         Ceiling: Spearman between the two listeners, averaged the same way.
-  word identification (1) accuracy of predicted_word vs the agreed heard_word on minimal-pair items.
+                         Reference value: Spearman between the two listeners, averaged the same way.
+                         Points = 3 x correlation / reference, kept between 0 and 3 (reference <= 0: 3 x own
+                         correlation, kept between 0 and 1).
+  word identification (1) accuracy of predicted_word vs the agreed heard_word on minimal-pair items. Points = accuracy.
   pairwise ranking (1)   naturalness and speaker similarity: pairs with same text_id and language, different
-                         system_id, both listeners strictly preferring the same clip; tie = wrong.
+                         system_id, both listeners strictly preferring the same clip; tie = wrong. Points = accuracy.
+Missing outputs set every Part 4 measure to 0. Each measure has a 95% bootstrap CI over items (Appendix A),
+computed for ours and the baseline with the same draws.
 """
 import argparse
 import hashlib
@@ -31,7 +36,9 @@ from scipy.stats import rankdata
 
 CRITERIA = ["naturalness", "pronunciation", "speaker_similarity"]
 RANK_CRITERIA = ["naturalness", "speaker_similarity"]
-LANG = {"hindi": "hi", "hi": "hi", "tamil": "ta", "ta": "ta"}
+def lang_code(value):
+    v = str(value).strip().lower()
+    return "hi" if v.startswith("hi") else "ta" if v.startswith("ta") else None
 POINTS = {"agreement": 3.0, "word_identification": 1.0, "pairwise_ranking": 1.0}
 N_REPLICATES = 1000
 
@@ -52,9 +59,15 @@ def utf8_sorted(ids):
     return sorted(ids, key=lambda s: s.encode("utf-8"))
 
 
-def ci(diffs):
-    d = np.sort(np.asarray(diffs))
+def ci(values):
+    """Appendix A: sorted replicate values at zero-based positions 24 and 974, no interpolation."""
+    d = np.sort(np.asarray(values))
     return float(d[24]), float(d[974])
+
+
+def agreement_share(x, c):
+    """Share of the 3 agreement points: x / reference in [0, 1]; own value in [0, 1] when reference <= 0."""
+    return float(np.clip(x / c if c > 0 else x, 0.0, 1.0))
 
 
 # ---------- helpers ----------
@@ -74,20 +87,6 @@ def spearman(a, b):
     return float(np.corrcoef(ra, rb)[0, 1])
 
 
-def level(x, b, c, lo, hi, missing):
-    """Level 0-4 from 'How each measure becomes points' (higher is better for every Part 4 measure)."""
-    if missing:
-        return 0, None
-    if c <= b:  # ceiling no better than the baseline: g undefined
-        return (0 if hi < 0 else 2), None
-    g = (x - b) / (c - b)
-    if hi < 0:
-        return 0, g
-    if lo <= 0:
-        return 1, g
-    return (2 if g < 0.25 else 3 if g < 0.5 else 4), g
-
-
 # ---------- loading ----------
 
 def load_set(team, set_dir, ours_csv, base_csv):
@@ -101,7 +100,7 @@ def load_set(team, set_dir, ours_csv, base_csv):
     for col in ["text", "reference_audio_path", "target_word", "contrast"]:
         if col not in man.columns:
             man[col] = ""
-    man["lang"] = man["language"].str.strip().str.lower().map(LANG)
+    man["lang"] = man["language"].map(lang_code)
     clips = man.merge(meta, on="clip_id", how="left")
     clips["pid"] = team + "/" + clips["clip_id"]
     clips["pair"] = [bool(norm(t)) and bool(norm(c)) for t, c in zip(clips["target_word"], clips["contrast"])]
@@ -139,14 +138,12 @@ def two_listeners(ratings, criterion):
 # ---------- missing outputs ----------
 
 def missing_outputs(sets):
-    """Count missing scores / predicted_words for each system. A criterion is required for a clip when its
-    input exists: always for naturalness, text for pronunciation, reference audio for speaker similarity."""
+    """Count missing scores / predicted_words for each system. Every clip needs a score for every criterion
+    (a missing score is a missing output), and every minimal-pair clip a predicted_word."""
     miss = {"ours": [], "baseline": []}
     for S in sets:
         clips = S["clips"]
-        need = {"naturalness": clips.index,
-                "pronunciation": clips.index[clips["text"].map(norm) != ""],
-                "speaker_similarity": clips.index[clips["reference_audio_path"].map(norm) != ""]}
+        need = {crit: clips.index for crit in CRITERIA}
         for name, sysdf in S["systems"].items():
             for crit, ids in need.items():
                 s = score_table(sysdf, crit).reindex(ids)
@@ -208,16 +205,18 @@ def agreement(sets, seed):
 
     draws = [bootstrap_draws(seed, f"part4_agreement/{u['team']}/{u['lang']}/{u['crit']}", len(u["ids"]))
              for u in units]
-    diffs = []
+    reps = {"ours": [], "baseline": []}  # CI of the averaged correlation itself, as reported in the table
     for r in range(N_REPLICATES):
         xs, bs = [], []
         for u, d in zip(units, draws):
             k = d[r]
             xs.append(corr_nan0(u["ours"][k], u["human"][k]))
             bs.append(corr_nan0(u["baseline"][k], u["human"][k]))
-        diffs.append(average(xs)[0] - average(bs)[0])
-    return dict(x=x, b=b, c=c, ci=ci(diffs), by_combo=dict(ours=x_by, baseline=b_by, ceiling=c_by),
-                n_units=len(units)), coverage
+        reps["ours"].append(average(xs)[0])
+        reps["baseline"].append(average(bs)[0])
+    return dict(x=x, b=b, c=c, share=agreement_share(x, c), share_baseline=agreement_share(b, c),
+                ci=ci(reps["ours"]), ci_baseline=ci(reps["baseline"]),
+                by_combo=dict(ours=x_by, baseline=b_by, reference=c_by), n_units=len(units)), coverage
 
 
 # ---------- measure 2: word identification ----------
@@ -250,8 +249,8 @@ def word_identification(sets, seed):
     items.sort(key=lambda r: r["pid"].encode("utf-8"))
     xo = np.array([r["ours"] for r in items]); xb = np.array([r["baseline"] for r in items])
     d = bootstrap_draws(seed, "part4_word_identification", len(items))
-    diffs = xo[d].mean(1) - xb[d].mean(1)
-    return dict(x=float(xo.mean()), b=float(xb.mean()), c=1.0, ci=ci(diffs), n_items=len(items)), coverage
+    return dict(x=float(xo.mean()), b=float(xb.mean()), share=float(xo.mean()), share_baseline=float(xb.mean()),
+                ci=ci(xo[d].mean(1)), ci_baseline=ci(xb[d].mean(1)), n_items=len(items)), coverage
 
 
 # ---------- measure 3: pairwise ranking ----------
@@ -307,12 +306,13 @@ def pairwise_ranking(sets, seed):
         return None, coverage
     x = float(np.mean([o.mean() for o, _ in per_crit.values()]))
     b = float(np.mean([bb.mean() for _, bb in per_crit.values()]))
-    reps = []
+    ro, rb = [], []
     for crit, (o, bb) in per_crit.items():
         d = bootstrap_draws(seed, f"part4_pairwise_ranking/{crit}", len(o))
-        reps.append(o[d].mean(1) - bb[d].mean(1))
-    diffs = np.mean(reps, axis=0)
-    return dict(x=x, b=b, c=1.0, ci=ci(diffs), by_criterion={k: dict(ours=float(o.mean()), baseline=float(bb.mean()),
+        ro.append(o[d].mean(1))
+        rb.append(bb[d].mean(1))
+    return dict(x=x, b=b, share=x, share_baseline=b, ci=ci(np.mean(ro, axis=0)), ci_baseline=ci(np.mean(rb, axis=0)),
+                by_criterion={k: dict(ours=float(o.mean()), baseline=float(bb.mean()),
                                                                          n_pairs=len(o))
                                                               for k, (o, bb) in per_crit.items()}), coverage
 
@@ -344,7 +344,7 @@ def main():
 
     sets = [load_set(*s) for s in args.set]
     missing = missing_outputs(sets)
-    any_missing = any(missing.values())
+    any_missing = bool(missing["ours"])  # only our own missing outputs zero our points
 
     results, coverage = {}, {}
     results["agreement"], coverage["agreement"] = agreement(sets, args.seed)
@@ -360,12 +360,14 @@ def main():
         if r is None:
             table.append(dict(measure=m, note="no qualifying data"))
             continue
-        lv, g = level(r["x"], r["b"], r["c"], *r["ci"], any_missing)
-        r.update(level=lv, g=g, points_max=pts[m], points=pts[m] * lv / 4)
+        r.update(points_max=pts[m], points=0.0 if any_missing else pts[m] * r["share"],
+                 points_baseline=pts[m] * r["share_baseline"])
         total += r["points"]
-        table.append(dict(measure=m, ours=round(r["x"], 4), baseline=round(r["b"], 4), ceiling=round(r["c"], 4),
+        table.append(dict(measure=m, ours=round(r["x"], 4), baseline=round(r["b"], 4),
+                          reference=round(r["c"], 4) if "c" in r else None,
                           ci_lo=round(r["ci"][0], 4), ci_hi=round(r["ci"][1], 4),
-                          g=None if g is None else round(g, 3), level=lv, points=f"{r['points']:.2f}/{pts[m]:.2f}"))
+                          baseline_ci=f"[{r['ci_baseline'][0]:.4f}, {r['ci_baseline'][1]:.4f}]",
+                          points=f"{r['points']:.2f}/{pts[m]:.2f}", baseline_points=f"{r['points_baseline']:.2f}"))
 
     pd.set_option("display.width", 200)
     for m, cov in coverage.items():
@@ -374,8 +376,8 @@ def main():
         if results[m]:
             print(f"\n[{m} breakdown]\n" + json.dumps(results[m].get("by_combo") or results[m].get("by_criterion"),
                                                      indent=1))
-    if any_missing:
-        print(f"\nMISSING OUTPUTS -> every measure is level 0: "
+    if any(missing.values()):
+        print(f"\nMISSING OUTPUTS -> every Part 4 measure scores 0: "
               f"ours {len(missing['ours'])} (e.g. {missing['ours'][:3]}), "
               f"baseline {len(missing['baseline'])} (e.g. {missing['baseline'][:3]})")
     print("\n" + pd.DataFrame(table).to_string(index=False))
