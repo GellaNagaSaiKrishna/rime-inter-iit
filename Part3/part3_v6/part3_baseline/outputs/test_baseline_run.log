@@ -83,3 +83,363 @@ Reply:
 [ta-011] 378.3s  ' உங்க பஸ் மதுரைக்கு இரவு பத்து முப்பது மணிக்கு கோயம்பேடு லிருந்து கிளம்பும், சீட் நம்பர் இ'
 [ta-012] 330.3s  ' होटल बुकिंग आईडी एच टी एल दो दो शून्य नौ क्यू एक्स कन्फर्म, चेक इन मार्च इक्कीस मदியம் बा'
 [ta-013] 263.1s  ' सर, टाटकल टिकट का फेयर दो हज़ार तीन सौ पचासी रुपए है, बुकिंग कल सुबह दस बजे ओपन होगा।'
+===== 2026-12-02 06:45:45  installing dependencies
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: /kaggle/working/maya_env
+Activate with: source /kaggle/working/maya_env/bin/activate
+Using Python 3.12.3 environment at: /kaggle/working/maya_env
+Resolved 77 packages in 1.04s
+   Updating https://github.com/MayaResearch/maya2-native (HEAD)
+Downloading sentencepiece (1.6MiB)
+Downloading transformers (9.9MiB)
+Downloading soundfile (1.3MiB)
+Downloading numpy (15.0MiB)
+Downloading tokenizers (3.1MiB)
+Downloading sympy (6.0MiB)
+Downloading networkx (2.0MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading scipy (33.7MiB)
+Downloading pygments (1.2MiB)
+Downloading hf-xet (4.1MiB)
+Downloading aiohttp (1.8MiB)
+Downloading triton (148.4MiB)
+Downloading nvidia-cudnn-cu12 (674.0MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading torchaudio (3.8MiB)
+Downloading torch (847.9MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading nvidia-nccl-cu12 (307.4MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+ Downloaded pygments
+    Updated https://github.com/MayaResearch/maya2-native (c6b376868e268551d065c4206193e96257bef4a1)
+ Downloaded soundfile
+   Building maya3 @ git+https://github.com/MayaResearch/maya2-native@c6b376868e268551d065c4206193e96257bef4a1
+ Downloaded pydantic-core
+ Downloaded nvidia-cufile-cu12
+ Downloaded sentencepiece
+ Downloaded networkx
+ Downloaded hf-xet
+ Downloaded aiohttp
+ Downloaded tokenizers
+ Downloaded sympy
+ Downloaded torchaudio
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded scipy
+      Built maya3 @ git+https://github.com/MayaResearch/maya2-native@c6b376868e268551d065c4206193e96257bef4a1
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded triton
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-cusparselt-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cufft-cu12
+ Downloaded torch
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cudnn-cu12
+ Downloaded nvidia-cublas-cu12
+Prepared 77 packages in 42.69s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 77 packages in 36.59s
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + filelock==4.3.2
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + huggingface-hub==1.33.0
+ + hyperpyyaml==1.2.3
+ + idna==3.20
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + maya3==0.1.0 (from git+https://github.com/MayaResearch/maya2-native@c6b376868e268551d065c4206193e96257bef4a1)
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + multidict==7.2.1
+ + networkx==3.7
+ + numpy==2.5.5
+ + nvidia-cublas-cu12==12.8.4.1
+ + nvidia-cuda-cupti-cu12==12.8.90
+ + nvidia-cuda-nvrtc-cu12==12.8.93
+ + nvidia-cuda-runtime-cu12==12.8.90
+ + nvidia-cudnn-cu12==9.10.2.21
+ + nvidia-cufft-cu12==11.3.3.83
+ + nvidia-cufile-cu12==1.13.1.3
+ + nvidia-curand-cu12==10.3.9.90
+ + nvidia-cusolver-cu12==11.7.3.90
+ + nvidia-cusparse-cu12==12.5.8.93
+ + nvidia-cusparselt-cu12==0.7.1
+ + nvidia-nccl-cu12==2.27.3
+ + nvidia-nvjitlink-cu12==12.8.93
+ + nvidia-nvtx-cu12==12.8.90
+ + packaging==26.4
+ + propcache==0.5.4
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyyaml==6.0.4
+ + regex==2026.11.30
+ + requests==2.34.2
+ + rich==15.0.0
+ + ruamel-yaml==0.18.17
+ + ruamel-yaml-clib==0.2.15
+ + safetensors==0.8.0
+ + scipy==1.18.1
+ + sentencepiece==0.2.3
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + soundfile==0.14.0
+ + speechbrain==1.1.2
+ + sympy==1.14.0
+ + tokenizers==0.22.2
+ + torch==2.8.0+cu128
+ + torchaudio==2.8.0+cu128
+ + tqdm==4.70.1
+ + transformers==5.6.2
+ + triton==3.4.0
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + yarl==1.25.1
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: /kaggle/working/omnivoice_env
+Activate with: source /kaggle/working/omnivoice_env/bin/activate
+Using Python 3.12.3 environment at: /kaggle/working/omnivoice_env
+Resolved 111 packages in 2.53s
+   Building docopt==0.6.2
+Downloading llvmlite (56.9MiB)
+Downloading brotli (1.4MiB)
+Downloading pillow (6.8MiB)
+Downloading numba (3.7MiB)
+Downloading scikit-learn (8.7MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pandas (11.5MiB)
+Downloading transformers (13.1MiB)
+Downloading pynini (157.8MiB)
+Downloading gradio (29.9MiB)
+Downloading wetextprocessing (1.7MiB)
+Downloading kernels (2.5MiB)
+      Built docopt==0.6.2
+ Downloaded brotli
+ Downloaded wetextprocessing
+ Downloaded kernels
+ Downloaded tokenizers
+ Downloaded numba
+ Downloaded pillow
+ Downloaded scikit-learn
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded gradio
+ Downloaded llvmlite
+ Downloaded pynini
+Prepared 51 packages in 3.34s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 111 packages in 25.48s
+ + accelerate==1.16.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + braceexpand==0.1.7
+ + brotli==1.2.1
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + decorator==5.3.2
+ + docopt==0.6.2
+ + fastapi==0.165.0
+ + filelock==4.3.2
+ + fsspec==2026.9.0
+ + gradio==6.33.0
+ + gradio-client==2.7.2
+ + groovy==0.1.2
+ + h11==0.16.0
+ + hf-gradio==0.4.1
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpcore2==2.17.0
+ + httpx==0.29.0
+ + httpx2==2.17.0
+ + huggingface-hub==2.5.0
+ + idna==3.20
+ + importlib-resources==7.1.0
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + kernels==0.19.1
+ + lazy-loader==0.6
+ + librosa==1.0.1
+ + llvmlite==0.50.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + msgpack==1.2.4
+ + narwhals==2.30.0
+ + networkx==3.7
+ + num2words==0.5.14
+ + numba==0.68.1
+ + numpy==2.5.5
+ + nvidia-cublas-cu12==12.8.4.1
+ + nvidia-cuda-cupti-cu12==12.8.90
+ + nvidia-cuda-nvrtc-cu12==12.8.93
+ + nvidia-cuda-runtime-cu12==12.8.90
+ + nvidia-cudnn-cu12==9.10.2.21
+ + nvidia-cufft-cu12==11.3.3.83
+ + nvidia-cufile-cu12==1.13.1.3
+ + nvidia-curand-cu12==10.3.9.90
+ + nvidia-cusolver-cu12==11.7.3.90
+ + nvidia-cusparse-cu12==12.5.8.93
+ + nvidia-cusparselt-cu12==0.7.1
+ + nvidia-nccl-cu12==2.27.3
+ + nvidia-nvjitlink-cu12==12.8.93
+ + nvidia-nvtx-cu12==12.8.90
+ + omnivoice==0.2.1
+ + opentelemetry-api==1.45.3
+ + orjson==3.13.0
+ + packaging==26.4
+ + pandas==3.1.2
+ + pillow==13.0.0
+ + platformdirs==4.14.9
+ + pooch==1.9.0
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydub==0.25.1
+ + pygments==2.21.0
+ + pynini==2.1.7
+ + python-dateutil==4.0.0
+ + python-multipart==0.0.34
+ + pytz==2026.6
+ + pyyaml==6.0.4
+ + regex==2026.11.30
+ + requests==2.34.2
+ + rich==15.0.0
+ + safehttpx==0.1.7
+ + safetensors==0.8.0
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + semantic-version==2.10.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + soundfile==0.14.0
+ + soxr==1.2.0
+ + starlette==1.10.0
+ + sympy==1.14.0
+ + tensorboardx==2.6.5
+ + threadpoolctl==3.8.0
+ + tokenizers==0.23.3
+ + tomlkit==0.14.0
+ + torch==2.8.0+cu128
+ + torchaudio==2.8.0+cu128
+ + tqdm==4.70.1
+ + transformers==5.25.0
+ + triton==3.4.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+ + webdataset==1.0.2
+ + wetextprocessing==1.3.0
+
+===== 2026-12-02 06:48:02  rewrite: 92 / 100 done, continuing
+The tokenizer you are loading from 'sarvamai/sarvam-m' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796194120.568091    2270 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [02:33<23:04, 153.88s/it]Fetching 10 files:  20%|██        | 2/10 [02:40<08:58, 67.28s/it] Fetching 10 files:  50%|█████     | 5/10 [02:41<01:36, 19.34s/it]Fetching 10 files:  80%|████████  | 8/10 [02:47<00:20, 10.49s/it]Fetching 10 files:  90%|█████████ | 9/10 [03:24<00:15, 15.76s/it]Fetching 10 files: 100%|██████████| 10/10 [03:24<00:00, 20.47s/it]
+Loading checkpoint shards:   0%|          | 0/10 [00:00<?, ?it/s]Loading checkpoint shards:  10%|█         | 1/10 [00:19<02:53, 19.23s/it]Loading checkpoint shards:  20%|██        | 2/10 [00:38<02:33, 19.18s/it]Loading checkpoint shards:  30%|███       | 3/10 [00:57<02:14, 19.18s/it]Loading checkpoint shards:  40%|████      | 4/10 [01:17<01:55, 19.33s/it]Loading checkpoint shards:  50%|█████     | 5/10 [01:36<01:36, 19.26s/it]Loading checkpoint shards:  60%|██████    | 6/10 [01:55<01:16, 19.23s/it]Loading checkpoint shards:  70%|███████   | 7/10 [02:14<00:57, 19.33s/it]Loading checkpoint shards:  80%|████████  | 8/10 [02:34<00:38, 19.27s/it]Loading checkpoint shards:  90%|█████████ | 9/10 [02:53<00:19, 19.22s/it]Loading checkpoint shards: 100%|██████████| 10/10 [03:08<00:00, 18.09s/it]Loading checkpoint shards: 100%|██████████| 10/10 [03:08<00:00, 18.88s/it]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+---- rendered chat template ----
+<s>[SYSTEM_PROMPT]You are a helpful assistant.[/SYSTEM_PROMPT][INST]Rewrite the agent reply below so that a text-to-speech system can read it aloud correctly.
+Rules:
+1. Keep the meaning and the word order. Don't add, remove or translate anything.
+2. Write Hindi words in Devanagari and Tamil words in Tamil script. English words may stay in Latin letters or be written as they sound in the reply's Indian script. A word may keep an English stem with a Tamil suffix, as in meeting-ல.
+3. Write every amount, date, time and other number as the words a fluent bilingual speaker would say on a phone call, using Indian conventions such as lakh and crore.
+4. Read IDs character by character: letters as English letter names, digits as number words, "@" as "at the rate" and "." as "dot".
+5. Keep names as they are said, written in the script of the language they come from.
+6. Output only the rewritten reply.
+
+Reply:
+<REPLY>[/INST]
+--------------------------------
+resuming: 92 of 100 replies already done
+[ta-043] 345.9s  ' உங்க ஃபுட் ஆர்டர் முந்நூற்று எண்பத்தி ஆறு ரூபாய், ரைடர் சவுமியா நாலு ஐந்து பத்து மணிக்குள'
+[ta-044] 185.4s  ' ट्रैकिंग नंबर Z seven one two three four zero nine five के अनुसार, आपका पार्सल चेन्नई हब '
+[ta-045] 297.7s  ' सर, टू बी एच के रेंट तेईस हज़ार पाँच सौ रुपए, सिक्योरिटी डिपॉज़िट दो महीने का भुगतान करना ह'
+[ta-046] 533.0s  ' कार सर्विस एस्टीमेट सात हजार आठ सौ पचास रुपये, உंग वண்டी टी एन नाइन जीरो डी के नाइन जीरो '
+[ta-047] 400.0s  ' एस आई पी दो हज़ार पाँच सौ रुपये हर महीने पाँचवीं तारीख को डेबिट होंगे, फोलियो नंबर एक एक आ'
+[ta-048] 546.9s  ' உங்க லோன் அக்கவுண்ட் எல் என் ஜீரோ ஜீரோ ஃபோர் ஃபோர் நைன் டூ எய்ட் த்ரீ க்ளோஸ் ஆயிடுச்சு, எ'
+[ta-049] 311.6s  ' क्षितिज் सर-ஓட அப்பாயின்ட்மென்ட் நாளைக்கு நாலு முப்பது மணிக்கு, டாக்குமெண்ட்ஸ் எடுத்துட்ட'
+[ta-050] 437.8s  ' நீங்க ருபாய் ஒன்று புள்ளி ஐந்து கோடி ஹோம் லோன் என்க्वயरी பண்ணியிருந்தீங்க, இன்ட்ரஸ்ட் ரேட'
+{
+  "model": "sarvamai/sarvam-m",
+  "revision": "01534a53c46f2788e392dbb3d994e0fa8f04d3fd",
+  "precision": "nf4",
+  "gen_kwargs": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 1024
+  },
+  "enable_thinking": false,
+  "system_message": null,
+  "prompt_sha256": "cf3434a19988e01e426fde3e5a3d0743eb59b3a7a248d3616bc6d9415e089491",
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "n_rows": 100,
+  "chat_example": "<s>[SYSTEM_PROMPT]You are a helpful assistant.[/SYSTEM_PROMPT][INST]Rewrite the agent reply below so that a text-to-speech system can read it aloud correctly.\nRules:\n1. Keep the meaning and the word order. Don't add, remove or translate anything.\n2. Write Hindi words in Devanagari and Tamil words in Tamil script. English words may stay in Latin letters or be written as they sound in the reply's Indian script. A word may keep an English stem with a Tamil suffix, as in meeting-\u0bb2.\n3. Write every amount, date, time and other number as the words a fluent bilingual speaker would say on a phone call, using Indian conventions such as lakh and crore.\n4. Read IDs character by character: letters as English letter names, digits as number words, \"@\" as \"at the rate\" and \".\" as \"dot\".\n5. Keep names as they are said, written in the script of the language they come from.\n6. Output only the rewritten reply.\n\nReply:\n<REPLY>[/INST]"
+}
+{'system': 'test_baseline_text', 'pair': 'hi-en', 'n_replies': 50, 'facts_names_strict': 0.8467, 'facts_names_lenient': 0.8567, 'trap_acc': '', 'residual_symbol_rate': 0.02, 'wrong_script_rate': 0, 'lenient_amount': 0.9118, 'lenient_date': 0.9167, 'lenient_id': 0.7568, 'lenient_time': 0.9231}
+{'system': 'test_baseline_text', 'pair': 'ta-en', 'n_replies': 50, 'facts_names_strict': 0.4733, 'facts_names_lenient': 0.48, 'trap_acc': '', 'residual_symbol_rate': 0.02, 'wrong_script_rate': 0.44, 'lenient_amount': 0.3529, 'lenient_date': 0.1667, 'lenient_id': 0.5789, 'lenient_time': 0.4615}
+{'system': 'test_baseline_text', 'pair': 'all', 'n_replies': 100, 'facts_names_strict': 0.66, 'facts_names_lenient': 0.6683}
+
+===== 2026-12-02 07:46:31  synthesize: maya
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:   9%|▉         | 1/11 [00:00<00:01,  9.37it/s]Fetching 11 files:  82%|████████▏ | 9/11 [00:00<00:00, 16.15it/s]Fetching 11 files:  91%|█████████ | 10/11 [00:19<00:00, 16.15it/s]Fetching 11 files: 100%|██████████| 11/11 [00:28<00:00,  3.48s/it]Fetching 11 files: 100%|██████████| 11/11 [00:28<00:00,  2.57s/it]
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:02<00:00,  1.15it/s]Fetching 3 files: 100%|██████████| 3/3 [00:02<00:00,  1.15it/s]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00,  2.05it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00,  2.05it/s]
+Loading weights:   0%|          | 0/350 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 98/350 [00:00<00:00, 974.45it/s]Loading weights:  56%|█████▌    | 196/350 [00:00<00:00, 864.96it/s]Loading weights: 100%|██████████| 350/350 [00:00<00:00, 1485.45it/s]
