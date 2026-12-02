@@ -14,8 +14,18 @@ synthetic (raw, spoken) pairs. A verifier keeps the model's output only if (1) n
 the rules read reliably has the rules' reading, (3) at least 90% of the reply's own words are kept; otherwise the
 reply falls back to **rules v3** (`rules_frontend.py --ta_id_digits ta`).
 
-The adapter is not in this repo (≈70 MB): it is the Kaggle dataset `lora_out` (training run of 30 Nov 2026,
-1.67 GPU-hours on one T4). Its SHA-256 goes in `freeze.txt` and its download link here. Retrain with section 5 if needed.
+**Adapter (frozen).** Not in git (≈74 MB). Final checkpoint of the 30 Nov 2026 run: step 1,500, one epoch, r=16,
+saved with peft 0.22.0. `lora_out.sha256` lists the SHA-256 of every file; `bash fetch_adapter.sh` downloads it into
+`lora_out/` and checks it.
+
+| | SHA-256 |
+|---|---|
+| `lora_out/adapter_model.safetensors` | `3f2d51df1cdda06129d1c0c958beb8b651a7f928fb0f71b6cf35013ab91a1b90` |
+| `lora_out.sha256` (whole adapter folder) | `c110c85e30b30de47135a8ddcdd7f84fe15d59082ed9f9695d36383b7a2f6d82` |
+
+Public download link: *pending* (set `ADAPTER_URL` in `fetch_adapter.sh` usage). Re-checked on 3 Dec 2026 (RTX 5090):
+dev and test text facts and the verifier pass rates match section 6 exactly; exact match on 400 val pairs is 0.943
+(0.955 with verifier) against 0.968 (0.978) on the T4 run; the gap comes from GPU fp16 numerics and changes no dev or test score.
 
 **Voice: ON HOLD.** The voice must be the frozen Part 2 system, used unchanged for our system and the baseline (the
 baseline uses the voice checkpoint from before Part 3 training; our frontend changes no voice weights, so it is the
@@ -30,6 +40,7 @@ same checkpoint). Until Part 2 freezes it, `synthesize.py` offers `maya2-native`
 | `gen_data.py` | 128 templates, slots filled by code: 40k train / 2k val pairs, template-level split, leakage check vs dev/test (`--translit` = v6 data) |
 | `train_lora.py` | LoRA fine-tune of Qwen2.5-1.5B-Instruct on one T4 (fp16) (`--v6` = transliterated labels) |
 | `verifier.py` | Accept/fallback checks for model output |
+| `fetch_adapter.sh`, `lora_out.sha256` | Download the frozen adapter into `lora_out/` and check its hashes |
 | `infer_frontend.py` | Model + verifier on dev/test replies (same output format as the rules), or exact match on val |
 | `rewrite.py`, `prompt_appendix_c.txt` | Baseline: `sarvam-m` (pinned revision, NF4) with the Appendix C prompt |
 | `synthesize.py` | Voice (ON HOLD, see section 1): `maya2-native` or `OmniVoice`, cloned from a reference clip; resumes after interruption |
@@ -43,7 +54,7 @@ same checkpoint). Until Part 2 freezes it, `synthesize.py` offers `maya2-native`
 | `mixed_lang.py` | Mixed-language reading proxy: share of the reply's own words kept (audio via ASR) |
 | `dev_set/` | 40 dev replies (20 hi-en, 20 ta-en) with accepted readings |
 | `test_set/` | 100 test replies (50 + 50) converted from `part3/answers/readings.csv` by `readings_to_devset.py` |
-| `outputs/` | Rewrites (rules v1–v4, baseline), ASR and score files for dev and test; WAVs are not committed |
+| `outputs/` | Rewrites (model v5, rules v1–v4, baseline), ASR and score files for dev and test; WAVs are not committed |
 
 Training data is not committed: `gen_data.py` regenerates it byte for byte (seed 0).
 
