@@ -165,7 +165,7 @@ def checkpoints():
 def print_freeze():
     repo = HERE.parent
     commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--", "Part4"],
+    dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no", "--", "Part4"],
                            capture_output=True, text=True).stdout.strip()
     run = "python Part4/evaluate.py --manifest <released inputs>/manifest.csv"
     print("## Part 4: automatic evaluator (Hindi, Tamil)")
