@@ -1,0 +1,10 @@
+data/
+data_v6/
+lora_out/
+lora_v6/
+maya_env/
+outputs/*_wavs/
+*.zip
+*.wav
+__pycache__/
+eval/

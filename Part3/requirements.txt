@@ -1,0 +1,14 @@
+# main environment (frontend, baseline, ASR, scoring); tested on Kaggle (Python 3.13, CUDA 12)
+torch>=2.4
+torchaudio
+transformers==4.57.6     # version used for the test baseline run
+accelerate>=1.6
+peft>=0.13
+bitsandbytes>=0.45        # baseline only (NF4)
+sentencepiece
+soundfile
+onnxruntime               # IndicConformer ASR
+indic-transliteration==2.3.82
+rapidfuzz>=3.9
+huggingface_hub
+# voice: separate Python 3.12 env with maya2-native (see README section 3)
