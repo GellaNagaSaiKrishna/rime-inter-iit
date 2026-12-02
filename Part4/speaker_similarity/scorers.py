@@ -61,4 +61,32 @@ class ECAPAScorer(EmbeddingScorer):
         return self.model.encode_batch(wav[None])
 
 
-SCORERS = {"wavlm_sv": WavLMSVScorer, "ecapa": ECAPAScorer}
+class ComboScorer(EmbeddingScorer):
+    """ECAPA + WavLM-SV. embed() joins the two unit embeddings (scaled by 1/sqrt 2), so the cosine is the
+    average of the two models' cosines and cohort normalisation works unchanged. With zscore=True,
+    score() instead standardises each model's scores over the clips being scored and averages them,
+    so both models get equal weight although WavLM-SV's cosines span a much narrower range. That uses
+    only the inputs being scored, never any answer."""
+    def __init__(self, zscore=False):
+        super().__init__()
+        self.parts = [ECAPAScorer(), WavLMSVScorer()]
+        self.zscore = zscore
+
+    def embed(self, path):
+        if path not in self.cache:
+            self.cache[path] = torch.cat([m.embed(path) for m in self.parts]) / np.sqrt(2)
+        return self.cache[path]
+
+    def score(self, clips, refs):
+        if not self.zscore:
+            return super().score(clips, refs)
+        clips, refs = list(clips), list(refs)
+        z = []
+        for m in self.parts:
+            s = m.score(clips, refs)
+            z.append((s - s.mean()) / (s.std() + 1e-9))
+        return np.mean(z, axis=0)
+
+
+SCORERS = {"wavlm_sv": WavLMSVScorer, "ecapa": ECAPAScorer, "ecapa_wavlm": ComboScorer,
+           "ecapa_wavlm_z": lambda: ComboScorer(zscore=True)}
