@@ -80,4 +80,4 @@ The model predicts on MUSHRA's 0–100 scale directly. That is fine, because bot
 | pairwise_ranking | hi | 0.558 | 0.742 | – |
 | pairwise_ranking | ta | 0.734 | 0.895 | – |
 
-Known failure: TTS-only agreement does not improve (Hindi 0.199 → 0.102, Tamil 0.301 → 0.369), because the model mostly learns human against synthetic. See `../future_plans.md`.
+Known failure: TTS-only agreement does not improve (Hindi 0.199 → 0.102, Tamil 0.301 → 0.369), because the model mostly learns human against synthetic.
