@@ -1,0 +1,36 @@
+{
+  "run_id": 4,
+  "model": "utmos",
+  "langs": [
+    "hindi",
+    "tamil"
+  ],
+  "variants": [
+    "MUSHRA"
+  ],
+  "splits": [
+    "dev",
+    "test",
+    "all"
+  ],
+  "limit": null,
+  "normalize_db": null,
+  "subsets": {
+    "all_systems": [
+      "FS2",
+      "VITS",
+      "ST2",
+      "ANC",
+      "REF"
+    ],
+    "tts": [
+      "FS2",
+      "VITS",
+      "ST2"
+    ]
+  },
+  "command": "run_baseline.py --model utmos",
+  "started_at": "2026-11-12T11:27:35",
+  "git_commit": "0950c39b7ca28779e437cd26f07ec9c34adac36c",
+  "code_modified": true
+}

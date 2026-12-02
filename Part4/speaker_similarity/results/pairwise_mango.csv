@@ -1,0 +1,9 @@
+model,variant,lang,real_over_clone,n_pairs,same_vs_diff_auc
+wavlm_sv,raw,hindi,0.685,400,1.0
+wavlm_sv,cohort,hindi,0.58,400,1.0
+wavlm_sv,raw,tamil,0.57,300,1.0
+wavlm_sv,cohort,tamil,0.687,300,1.0
+ecapa,raw,hindi,0.838,400,1.0
+ecapa,cohort,hindi,0.712,400,1.0
+ecapa,raw,tamil,0.653,300,1.0
+ecapa,cohort,tamil,0.733,300,1.0

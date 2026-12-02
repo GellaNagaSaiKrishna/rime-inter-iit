@@ -34,6 +34,8 @@ RESULTS = Path(__file__).parent / "results"
 SSL_MODEL = "facebook/wav2vec2-base"
 SSL_REVISION = "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8"
 ALPHAS = [1, 10, 100, 1000, 10000]
+# Fitted heads, committed to git so freeze.txt can hash them
+HEADS = Path(__file__).parent / "checkpoints"
 
 
 def clip_key(path):
@@ -45,9 +47,26 @@ def clip_key(path):
     return str(path).split(MANGO_REVISION + "/")[-1]
 
 
-@torch.no_grad()  # We only extract features, so skip the bookkeeping that training needs
+def load_ssl():
+    from transformers import Wav2Vec2Model
+    return Wav2Vec2Model.from_pretrained(SSL_MODEL, revision=SSL_REVISION).to(DEVICE).eval()
+
+
+@torch.no_grad()
+def clip_ssl_features(model, path):
+    """Time-averaged hidden states of one clip: array of shape (13, 768)."""
+    wav, sr = load_audio(path)
+    # One channel at 16 kHz, as wav2vec2 was trained on
+    wav = torchaudio.functional.resample(wav.mean(0), sr, 16000)
+    # The base model expects each clip scaled to zero mean and unit variance
+    wav = (wav - wav.mean()) / (wav.std() + 1e-7)
+    out = model(wav[None].to(DEVICE), output_hidden_states=True)
+    # hidden_states: 13 tensors of shape (1, frames, 768); average each over time
+    return torch.stack([h[0].mean(0) for h in out.hidden_states]).cpu().numpy()
+
+
 def ssl_features(paths, lang):
-    """Time-averaged wav2vec2 hidden states for each clip: array of shape (clips, 13, 768).
+    """Time-averaged wav2vec2 hidden states for each MANGO clip: array of shape (clips, 13, 768).
 
     Cached per language, because running the model is the slow part.
     """
@@ -59,18 +78,10 @@ def ssl_features(paths, lang):
 
     missing = sorted({clip_key(p) for p in paths} - set(feats))
     if missing:
-        from transformers import Wav2Vec2Model
-        model = Wav2Vec2Model.from_pretrained(SSL_MODEL, revision=SSL_REVISION).to(DEVICE).eval()
+        model = load_ssl()
         full_path = {clip_key(p): p for p in paths}
         for key in missing:
-            wav, sr = load_audio(full_path[key])
-            # One channel at 16 kHz, as wav2vec2 was trained on
-            wav = torchaudio.functional.resample(wav.mean(0), sr, 16000)
-            # The base model expects each clip scaled to zero mean and unit variance
-            wav = (wav - wav.mean()) / (wav.std() + 1e-7)
-            out = model(wav[None].to(DEVICE), output_hidden_states=True)
-            # hidden_states: 13 tensors of shape (1, frames, 768); average each over time
-            feats[key] = torch.stack([h[0].mean(0) for h in out.hidden_states]).cpu().numpy()
+            feats[key] = clip_ssl_features(model, full_path[key])
         RESULTS.mkdir(exist_ok=True)
         keys = sorted(feats)
         np.savez(cache, keys=np.array(keys), feats=np.stack([feats[k] for k in keys]))
@@ -97,8 +108,8 @@ def features(ssl, utmos, layer):
     return np.column_stack([ssl[:, layer], utmos])
 
 
-def ridge_preds(clips, split, lang):
-    """Train on MANGO's train split, predict every clip. Returns columns clip_path, pred.
+def fit_head(clips, split, lang):
+    """Fit on MANGO's train split. Returns (head, df, ssl, utmos) where head = {layer, alpha, model}.
 
     clips: one row per clip with clip_path, text_id and human (mean listener score).
     split: text_id -> train/dev/test, from data.get_split.
@@ -127,7 +138,34 @@ def ridge_preds(clips, split, lang):
     cv, layer, alpha = best
     print(f"{lang}: chose wav2vec2 layer {layer}, alpha {alpha} (train CV Spearman {cv:.3f})")
 
-    # Refit on all of train with the chosen settings, then score every clip
+    # Refit on all of train with the chosen settings
     model = make_model(alpha).fit(features(ssl[train], utmos[train], layer), y[train])
-    pred = model.predict(features(ssl, utmos, layer))
+    return {"layer": layer, "alpha": alpha, "model": model}, df, ssl, utmos
+
+
+def ridge_preds(clips, split, lang, save_head=False):
+    """Train on MANGO's train split, predict every clip. Returns columns clip_path, pred.
+    With save_head, also writes the fitted head to HEADS/ridge_<lang>.joblib for evaluate.py."""
+    head, df, ssl, utmos = fit_head(clips, split, lang)
+    if save_head:
+        import joblib
+        HEADS.mkdir(exist_ok=True)
+        joblib.dump(head, HEADS / f"ridge_{lang}.joblib")
+        print(f"saved {HEADS / f'ridge_{lang}.joblib'}")
+    pred = head["model"].predict(features(ssl, utmos, head["layer"]))
     return pd.DataFrame({"clip_path": df["clip_path"], "pred": pred})
+
+
+class RidgeNaturalness:
+    """The saved head applied to any clips: wav2vec2 layer + UTMOS -> predicted MUSHRA (0-100)."""
+    def __init__(self):
+        import joblib
+        from scorers import UTMOSScorer
+        self.heads = {lang: joblib.load(HEADS / f"ridge_{lang}.joblib") for lang in ("hindi", "tamil")}
+        self.ssl = load_ssl()
+        self.utmos = UTMOSScorer()
+
+    def score(self, paths, lang):
+        head = self.heads[lang]
+        ssl = np.stack([clip_ssl_features(self.ssl, p) for p in paths])
+        return head["model"].predict(features(ssl, self.utmos.score(paths), head["layer"]))

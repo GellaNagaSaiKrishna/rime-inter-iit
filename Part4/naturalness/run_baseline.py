@@ -135,7 +135,11 @@ def main():
     ap.add_argument("--normalize-db", type=float,
                     help="utmos only: normalize speech loudness to this dB (sv56 is usually run at -26) "
                          "and compare against the saved scores on the original audio")
+    ap.add_argument("--save-head", action="store_true",
+                    help="ssl_ridge only: save the fitted head to checkpoints/ for evaluate.py")
     args = ap.parse_args()
+    if args.save_head and args.model != "ssl_ridge":
+        ap.error("--save-head is only for --model ssl_ridge")
     if args.normalize_db is not None and args.model != "utmos":
         ap.error("--normalize-db is only implemented for --model utmos")
     run_dir = start_run(args)
@@ -158,7 +162,7 @@ def main():
             # Model scores; the cache is per language, so variants sharing audio reuse them
             if args.model in TRAINED:
                 # Fitted on this variant's train-split ratings, then scores every clip
-                preds = TRAINED[args.model](clips, split, lang)
+                preds = TRAINED[args.model](clips, split, lang, save_head=args.save_head)
             else:
                 preds = predict_cached(args.model, lang, clips["clip_path"], args.limit, args.normalize_db)
 

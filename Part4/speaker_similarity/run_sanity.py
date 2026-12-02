@@ -32,7 +32,22 @@ def main():
     ap.add_argument("--model", default="wavlm_sv", choices=list(SCORERS))
     ap.add_argument("--corpus", default="mango", choices=list(CORPORA))
     ap.add_argument("--langs", nargs="+", default=["hindi", "tamil"])
+    ap.add_argument("--pairwise", action="store_true",
+                    help="shared-reference real-vs-clone check on MANGO, raw and cohort-normalised")
     args = ap.parse_args()
+    if args.pairwise:
+        from pairwise import run
+        rows = []
+        for model in SCORERS:
+            scorer = SCORERS[model]()
+            for lang in args.langs:
+                for variant, m in run(scorer, mango_corpus(lang)).items():
+                    rows.append({"model": model, "variant": variant, "lang": lang, **m})
+        res = pd.DataFrame(rows).round(3)
+        print(res.to_string(index=False))
+        RESULTS.mkdir(exist_ok=True)
+        res.to_csv(RESULTS / "pairwise_mango.csv", index=False)
+        return
 
     scorer, rows = SCORERS[args.model](), []
     for lang in args.langs:

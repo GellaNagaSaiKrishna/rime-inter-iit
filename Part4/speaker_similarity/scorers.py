@@ -9,8 +9,10 @@ DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 
 
 def load_16k(path):
-    wav, sr = torchaudio.load(path)
-    return torchaudio.functional.resample(wav.mean(0), sr, 16000)
+    # soundfile instead of torchaudio.load (torchcodec's CUDA build does not match this environment)
+    import soundfile as sf
+    x, sr = sf.read(path, dtype="float32", always_2d=True)
+    return torchaudio.functional.resample(torch.from_numpy(x.mean(1)), sr, 16000)
 
 
 class EmbeddingScorer:

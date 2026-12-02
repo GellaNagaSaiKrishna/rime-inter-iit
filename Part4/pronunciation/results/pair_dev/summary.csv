@@ -1,0 +1,5 @@
+method,language,n_items,n_clips,word_identification,error_detection,unclear
+whisper_match,hi,80,40,0.825,0.925,0.125
+whisper_match,ta,80,40,0.525,0.55,0.2
+ctc_mms,hi,80,40,0.975,0.975,0.0
+ctc_mms,ta,80,40,0.7,0.7,0.0

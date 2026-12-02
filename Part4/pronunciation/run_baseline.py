@@ -61,13 +61,41 @@ def detection_by_contrast(df):
     return one.groupby("contrast")["detected"].mean()
 
 
+def run_pair_dev(args):
+    """Minimal-pair dev set: build it if needed, then score the baseline and our CTC method."""
+    from pair_dev import CTCPair, WhisperMatch, build, evaluate, summarise
+    root = args.pair_dev
+    if not (root / "items.csv").exists():
+        n_clips, n_items = build(args.pair_source, args.pair_script, root)
+        print(f"built pair dev set: {n_clips} clips, {n_items} items")
+    out = RESULTS / "pair_dev"
+    out.mkdir(parents=True, exist_ok=True)
+    tables = []
+    for name, method in [("whisper_match", WhisperMatch), ("ctc_mms", CTCPair)]:
+        items, wide = evaluate(root, method())
+        summary, by_cat, by_sys = summarise(items, wide, name)
+        items.to_csv(out / f"items_{name}.csv", index=False)
+        by_cat.to_csv(out / f"by_category_{name}.csv", index=False)
+        by_sys.to_csv(out / f"by_system_{name}.csv", index=False)
+        print(f"\n{name}\n", summary.round(3).to_string(index=False), "\n", by_cat.round(3).to_string(index=False),
+              "\n", by_sys.round(3).to_string(index=False))
+        tables.append(summary)
+    pd.concat(tables).round(3).to_csv(out / "summary.csv", index=False)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="whisper_cer", choices=list(SCORERS))
     ap.add_argument("--langs", nargs="+", default=["hindi", "tamil"])
     ap.add_argument("--splits", nargs="+", default=["dev", "test", "all"])
     ap.add_argument("--limit", type=int, help="transcribe at most N new clips (smoke test)")
+    ap.add_argument("--pair-dev", type=Path,
+                    help="minimal-pair dev folder: run word identification and error detection there instead")
+    ap.add_argument("--pair-source", type=Path, help="built Part 4 set to copy the dev pairs' clips from")
+    ap.add_argument("--pair-script", type=Path, help="recording script CSV (Filename, Sentence to Record)")
     args = ap.parse_args()
+    if args.pair_dev:
+        return run_pair_dev(args)
 
     rows = []
     for lang in args.langs:
