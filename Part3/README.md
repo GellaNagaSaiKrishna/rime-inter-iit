@@ -23,7 +23,8 @@ saved with peft 0.22.0. `lora_out.sha256` lists the SHA-256 of every file; `bash
 | `lora_out/adapter_model.safetensors` | `3f2d51df1cdda06129d1c0c958beb8b651a7f928fb0f71b6cf35013ab91a1b90` |
 | `lora_out.sha256` (whole adapter folder) | `c110c85e30b30de47135a8ddcdd7f84fe15d59082ed9f9695d36383b7a2f6d82` |
 
-Public download link: *pending* (set `ADAPTER_URL` in `fetch_adapter.sh` usage). Re-checked on 3 Dec 2026 (RTX 5090):
+Download: [lora_out.zip](https://drive.google.com/file/d/1tsLUdp1_jTsDNaqy1iA-f3Zut2v5Gjt8/view) (SHA-256 `715bd0d80a437f83f92b951fa46a81334cff2e9a74e885d3a772038057ec6919`), fetched by
+`bash fetch_adapter.sh`. Re-checked on 3 Dec 2026 (RTX 5090):
 dev and test text facts and the verifier pass rates match section 6 exactly; exact match on 400 val pairs is 0.943
 (0.955 with verifier) against 0.968 (0.978) on the T4 run; the gap comes from GPU fp16 numerics and changes no dev or test score.
 

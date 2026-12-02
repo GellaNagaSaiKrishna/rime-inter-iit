@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Download the frozen frontend adapter into lora_out/ and check it against lora_out.sha256.
 #
-#   ADAPTER_URL=<public zip of lora_out> bash fetch_adapter.sh     # public link (for judges)
-#   KAGGLE_DATASET=<owner/name> KAGGLE_API_TOKEN=<token> bash fetch_adapter.sh   # team copy on Kaggle (private)
+#   bash fetch_adapter.sh                                          # public link (default)
+#   ADAPTER_URL= KAGGLE_DATASET=<owner/name> KAGGLE_API_TOKEN=<token> bash fetch_adapter.sh   # team copy on Kaggle
 set -euo pipefail
 cd "$(dirname "$0")"
+ADAPTER_URL=${ADAPTER_URL-"https://drive.usercontent.google.com/download?id=1tsLUdp1_jTsDNaqy1iA-f3Zut2v5Gjt8&export=download&confirm=t"}
 FILES=$(awk '{print $2}' lora_out.sha256 | sed 's|^lora_out/||')
 mkdir -p lora_out
 if [ -n "${ADAPTER_URL:-}" ]; then
