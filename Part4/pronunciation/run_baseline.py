@@ -64,15 +64,17 @@ def detection_by_contrast(df):
 def run_pair_dev(args):
     """Minimal-pair dev set: build it if needed, then score the baseline, the MMS transcribe-and-match
     ablation and our CTC method on the same items."""
-    from pair_dev import CTCPair, MMSMatch, WhisperMatch, build, evaluate, summarise
+    from pair_dev import CTCPair, ComboPair, IndicPair, MMSMatch, WhisperMatch, build, evaluate, summarise
     root = args.pair_dev
     if not (root / "items.csv").exists():
         n_clips, n_items = build(args.pair_source, args.pair_script, root)
         print(f"built pair dev set: {n_clips} clips, {n_items} items")
     out = RESULTS / "pair_dev"
     out.mkdir(parents=True, exist_ok=True)
+    METHODS = {"whisper_match": WhisperMatch, "mms_match": MMSMatch, "ctc_mms": CTCPair,
+               "ctc_indic": IndicPair, "ctc_mms_indic": ComboPair}
     tables = []
-    for name, method in [("whisper_match", WhisperMatch), ("mms_match", MMSMatch), ("ctc_mms", CTCPair)]:
+    for name, method in [(n, METHODS[n]) for n in args.pair_methods]:
         items, wide = evaluate(root, method())
         summary, by_cat, by_sys = summarise(items, wide, name)
         items.to_csv(out / f"items_{name}.csv", index=False)
@@ -81,7 +83,12 @@ def run_pair_dev(args):
         print(f"\n{name}\n", summary.round(3).to_string(index=False), "\n", by_cat.round(3).to_string(index=False),
               "\n", by_sys.round(3).to_string(index=False))
         tables.append(summary)
-    pd.concat(tables).round(3).to_csv(out / "summary.csv", index=False)
+    # Rows of methods not run this time are kept, so the summary always holds every method run so far
+    new = pd.concat(tables).round(3)
+    if (out / "summary.csv").exists():
+        old = pd.read_csv(out / "summary.csv")
+        new = pd.concat([old[~old["method"].isin(new["method"])], new])
+    new.to_csv(out / "summary.csv", index=False)
 
 
 def main():
@@ -94,6 +101,8 @@ def main():
                     help="minimal-pair dev folder: run word identification and error detection there instead")
     ap.add_argument("--pair-source", type=Path, help="built Part 4 set to copy the dev pairs' clips from")
     ap.add_argument("--pair-script", type=Path, help="recording script CSV (Filename, Sentence to Record)")
+    ap.add_argument("--pair-methods", nargs="+", default=["whisper_match", "mms_match", "ctc_mms"],
+                    choices=["whisper_match", "mms_match", "ctc_mms", "ctc_indic", "ctc_mms_indic"])
     args = ap.parse_args()
     if args.pair_dev:
         return run_pair_dev(args)

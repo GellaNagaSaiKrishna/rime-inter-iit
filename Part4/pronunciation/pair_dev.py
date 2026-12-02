@@ -129,6 +129,39 @@ class CTCPair:
         return "unclear" if abs(lt - lc) <= self.tau else (target if lt > lc else contrast)
 
 
+class IndicPair:
+    """IndicConformer CTC: word = the likelier of the two texts (total log-likelihood); pronunciation is
+    still MMS's per-character score (CTCPair), so only the word decision changes."""
+    def __init__(self, tau=0.0):
+        from indic_ctc import IndicCTCScorer
+        self.indic = IndicCTCScorer()
+        self.mms = None
+        self.tau = tau
+
+    def pronunciation(self, path, text, lang):
+        if self.mms is None:
+            self.mms = CTCScorer()
+        return to_score(self.mms.text_logprob(path, text, LANG[lang]))
+
+    def margin(self, path, text, swapped, lang):
+        return self.indic.text_logprob(path, text, LANG[lang]) - self.indic.text_logprob(path, swapped, LANG[lang])
+
+    def word(self, path, text, target, contrast, lang):
+        swapped = " ".join(contrast if w == normalize(target) else w for w in words(text))
+        d = self.margin(path, text, swapped, lang)
+        return "unclear" if abs(d) <= self.tau else (target if d > 0 else contrast)
+
+
+class ComboPair(IndicPair):
+    """Product of experts: word decided by MMS total log-likelihood + IndicConformer total log-likelihood."""
+    def margin(self, path, text, swapped, lang):
+        if self.mms is None:
+            self.mms = CTCScorer()
+        def mms_total(t):
+            return self.mms.text_logprob(path, t, LANG[lang]) * max(len(self.mms._targets(t)), 1)
+        return super().margin(path, text, swapped, lang) + mms_total(text) - mms_total(swapped)
+
+
 def evaluate(root, method):
     items = pd.read_csv(root / "items.csv")
     items = items.sort_values(["language", "clip_id", "condition"]).reset_index(drop=True)

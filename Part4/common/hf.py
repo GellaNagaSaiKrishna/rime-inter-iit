@@ -7,6 +7,7 @@ REVISIONS = {
     "openai/whisper-large-v3": "06f233fe06e710322aca913c1bc4249a0d71fce1",
     "microsoft/wavlm-base-plus-sv": "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
     "speechbrain/spkrec-ecapa-voxceleb": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+    "ai4bharat/indic-conformer-600m-multilingual": "2a77d305038dfc502fd9464e7d028b90381976cb",  # gated, MIT
 }
 
 
