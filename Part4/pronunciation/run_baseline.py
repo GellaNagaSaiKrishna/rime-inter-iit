@@ -62,8 +62,9 @@ def detection_by_contrast(df):
 
 
 def run_pair_dev(args):
-    """Minimal-pair dev set: build it if needed, then score the baseline and our CTC method."""
-    from pair_dev import CTCPair, WhisperMatch, build, evaluate, summarise
+    """Minimal-pair dev set: build it if needed, then score the baseline, the MMS transcribe-and-match
+    ablation and our CTC method on the same items."""
+    from pair_dev import CTCPair, MMSMatch, WhisperMatch, build, evaluate, summarise
     root = args.pair_dev
     if not (root / "items.csv").exists():
         n_clips, n_items = build(args.pair_source, args.pair_script, root)
@@ -71,7 +72,7 @@ def run_pair_dev(args):
     out = RESULTS / "pair_dev"
     out.mkdir(parents=True, exist_ok=True)
     tables = []
-    for name, method in [("whisper_match", WhisperMatch), ("ctc_mms", CTCPair)]:
+    for name, method in [("whisper_match", WhisperMatch), ("mms_match", MMSMatch), ("ctc_mms", CTCPair)]:
         items, wide = evaluate(root, method())
         summary, by_cat, by_sys = summarise(items, wide, name)
         items.to_csv(out / f"items_{name}.csv", index=False)

@@ -1,0 +1,9 @@
+model,normalize_db,lang,variant,split,subset,n_clips,spearman,spearman_two_listener,spearman_ceiling,pairwise_acc,pairwise_two_listener,system_spearman
+ssl_ridge+noise_aug,,hindi,MUSHRA,dev,all_systems,75,0.634,0.391,0.467,0.773,0.726,0.9
+ssl_ridge+noise_aug,,hindi,MUSHRA,dev,tts,45,0.233,0.076,0.322,0.644,0.623,0.5
+ssl_ridge+noise_aug,,hindi,MUSHRA,test,all_systems,75,0.747,0.405,0.464,0.833,0.734,1.0
+ssl_ridge+noise_aug,,hindi,MUSHRA,test,tts,45,0.412,0.152,0.319,0.689,0.632,1.0
+ssl_ridge+noise_aug,,tamil,MUSHRA,dev,all_systems,75,0.874,0.757,0.805,0.88,0.895,0.9
+ssl_ridge+noise_aug,,tamil,MUSHRA,dev,tts,45,0.67,0.365,0.489,0.689,0.685,0.5
+ssl_ridge+noise_aug,,tamil,MUSHRA,test,all_systems,75,0.844,0.743,0.804,0.88,0.889,0.9
+ssl_ridge+noise_aug,,tamil,MUSHRA,test,tts,45,0.509,0.265,0.461,0.667,0.649,0.5

@@ -103,6 +103,15 @@ class WhisperMatch:
         dt, dc = dist(target), dist(contrast)
         return "unclear" if dt == dc else (target if dt < dc else contrast)
 
+class MMSMatch(WhisperMatch):
+    """Ablation: the baseline's transcribe-then-match recipe, but with our acoustic model (MMS-1b-all,
+    greedy CTC, no language model). Separates the two changes from the baseline to CTCPair:
+    the model (Whisper -> MMS) and the method (free transcription -> scoring both candidate texts)."""
+    def __init__(self):
+        from common.asr import MMSASR
+        self.asr = MMSASR()
+        self.cache = {}
+
 
 class CTCPair:
     """Current: MMS CTC likelihood; pronunciation = mean char log-prob; word = likelier of the two texts."""
