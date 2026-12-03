@@ -109,3 +109,73 @@ def system_spearman(df):
     # One average per system, so with 3 systems this can only be -1, -0.5, 0.5 or 1 (barring ties)
     s = df.groupby("system")[["pred", "human"]].mean()
     return spearmanr(s["pred"], s["human"]).statistic
+
+
+# ---------- 95% CIs (Appendix A bootstrap, see common/bootstrap.py) ----------
+
+def _row_corr(x, y):
+    """Pearson per row, ignoring NaN (same positions in x and y); 0 when a row is constant."""
+    m = ~np.isnan(x)
+    xm = np.where(m, x - np.nanmean(x, 1, keepdims=True), 0.0)
+    ym = np.where(m, y - np.nanmean(y, 1, keepdims=True), 0.0)
+    den = np.sqrt((xm ** 2).sum(1) * (ym ** 2).sum(1))
+    return np.where(den > 0, (xm * ym).sum(1) / np.where(den > 0, den, 1.0), 0.0)
+
+
+def _agreement_matrix(pred, A1, A2, keep, min_clips):
+    """two_listener_spearman on precomputed rater-pair matrices (rows = rater pairs, columns = clips)."""
+    import warnings
+    nan = np.nan
+    a1, a2 = np.where(keep, A1, nan), np.where(keep, A2, nan)
+    avg = (a1 + a2) / 2
+    ok = keep.sum(1) >= min_clips
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        for x in (a1, a2, avg):
+            ok &= (np.nanmax(x, 1) - np.nanmin(x, 1)) > 0
+    if not ok.any():
+        return np.nan, np.nan
+    p = np.where(keep[ok], pred[None, :], nan)
+    rank = lambda x: rankdata(x, axis=1, nan_policy="omit")
+    return (float(_row_corr(rank(p), rank(avg[ok])).mean()),
+            float(_row_corr(rank(a1[ok]), rank(a2[ok])).mean()))
+
+
+def two_listener_spearman_ci(df, ratings, key, max_gap=25, min_clips=30):
+    """(agreement, ceiling, (ci_lo, ci_hi) of agreement), resampling clips with Appendix A draws."""
+    from common.bootstrap import ci, draws
+    scores = ratings.pivot_table(index="rater_id", columns="clip_path", values="score")
+    S = scores.reindex(columns=df["clip_path"]).to_numpy(dtype=float)
+    i, j = np.triu_indices(len(S), 1)
+    A1, A2 = S[i], S[j]
+    with np.errstate(invalid="ignore"):
+        keep = np.abs(A1 - A2) <= max_gap
+    pred = df["pred"].to_numpy(dtype=float)
+    agreement, ceiling = _agreement_matrix(pred, A1, A2, keep, min_clips)
+    reps = [_agreement_matrix(pred[d], A1[:, d], A2[:, d], keep[:, d], min_clips)[0]
+            for d in draws(key, len(df))]
+    return agreement, ceiling, ci(np.nan_to_num(reps))
+
+
+def two_listener_pairwise_ci(df, ratings, key):
+    """(accuracy, (ci_lo, ci_hi)) of two_listener_pairwise_acc, resampling clip pairs with Appendix A draws."""
+    from common.bootstrap import ratio_ci
+    scores = ratings.pivot_table(index="rater_id", columns="clip_path", values="score")
+    weight, correct = [], []
+    for _, g in df.sort_values("clip_path").groupby("text_id"):
+        for (_, a), (_, b) in combinations(g.iterrows(), 2):
+            if a["system"] == b["system"]:
+                continue
+            diff = (scores[a["clip_path"]] - scores[b["clip_path"]]).dropna()
+            n = len(diff)
+            if n < 2:
+                continue
+            prefer_a, prefer_b = (diff > 0).sum(), (diff < 0).sum()
+            both_a = prefer_a * (prefer_a - 1) / (n * (n - 1))
+            both_b = prefer_b * (prefer_b - 1) / (n * (n - 1))
+            predicted = np.sign(a["pred"] - b["pred"])
+            weight.append(both_a + both_b)
+            correct.append(both_a * (predicted == 1) + both_b * (predicted == -1))
+    if not weight:
+        return np.nan, (np.nan, np.nan)
+    return float(np.sum(correct) / np.sum(weight)), ratio_ci(correct, weight, key)

@@ -1,0 +1,17 @@
+model,normalize_db,lang,variant,split,subset,n_clips,spearman,spearman_two_listener,spearman_ceiling,pairwise_acc,pairwise_two_listener,system_spearman,agreement_ci_lo,agreement_ci_hi,pairwise_ci_lo,pairwise_ci_hi
+utmos,,hindi,MUSHRA,dev,all_systems,75,0.142,0.087,0.467,0.533,0.558,-0.2,-0.016,0.185,0.504,0.61
+utmos,,hindi,MUSHRA,dev,tts,45,0.441,0.199,0.322,0.644,0.627,0.5,,,,
+utmos,,hindi,MUSHRA,test,all_systems,75,0.107,0.071,0.464,0.533,0.551,-0.1,-0.037,0.178,0.499,0.606
+utmos,,hindi,MUSHRA,test,tts,45,0.509,0.191,0.319,0.733,0.642,1.0,,,,
+utmos,,hindi,MUSHRA,dev_noisy,all_systems,75,0.033,0.041,0.467,0.513,0.528,-0.4,-0.078,0.148,0.48,0.579
+utmos,,hindi,MUSHRA,dev_noisy,tts,45,0.101,0.067,0.322,0.556,0.523,-1.0,,,,
+utmos,,hindi,MUSHRA,test_noisy,all_systems,75,-0.065,0.005,0.464,0.467,0.493,0.1,-0.125,0.129,0.44,0.548
+utmos,,hindi,MUSHRA,test_noisy,tts,45,-0.08,0.008,0.319,0.422,0.458,-0.5,,,,
+utmos,,tamil,MUSHRA,dev,all_systems,75,0.596,0.495,0.805,0.76,0.734,0.6,0.362,0.597,0.662,0.797
+utmos,,tamil,MUSHRA,dev,tts,45,0.501,0.301,0.489,0.822,0.705,0.5,,,,
+utmos,,tamil,MUSHRA,test,all_systems,75,0.638,0.509,0.804,0.753,0.762,0.6,0.373,0.601,0.702,0.82
+utmos,,tamil,MUSHRA,test,tts,45,0.523,0.245,0.461,0.667,0.665,0.5,,,,
+utmos,,tamil,MUSHRA,dev_noisy,all_systems,75,0.339,0.287,0.805,0.647,0.637,0.9,0.106,0.43,0.56,0.709
+utmos,,tamil,MUSHRA,dev_noisy,tts,45,0.171,0.098,0.489,0.556,0.522,1.0,,,,
+utmos,,tamil,MUSHRA,test_noisy,all_systems,75,0.314,0.294,0.804,0.607,0.631,0.7,0.111,0.467,0.556,0.7
+utmos,,tamil,MUSHRA,test_noisy,tts,45,-0.07,-0.013,0.461,0.444,0.495,-0.5,,,,

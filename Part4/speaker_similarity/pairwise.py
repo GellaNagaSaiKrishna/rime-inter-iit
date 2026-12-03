@@ -42,27 +42,31 @@ def cohort_stats(scorer, clips, cohort):
     return stats
 
 
-def evaluate(t, scores, diff_scores):
+def evaluate(t, scores, diff_scores, key=None):
     t = t.assign(score=scores, diff_score=diff_scores)
-    wins = total = 0
-    for _, g in t.groupby("text_id"):
+    outcomes = []  # one per (REF, TTS) pair of the same sentence, in a fixed order
+    for _, g in t.sort_values(["text_id", "system"]).groupby("text_id"):
         real = g[g.system == "REF"]["score"]
         if real.empty:
             continue
         for s in g[g.system != "REF"]["score"]:
-            total += 1
-            wins += real.iloc[0] > s
+            outcomes.append(float(real.iloc[0] > s))
+    wins, total = sum(outcomes), len(outcomes)
     ref_rows = t[t.system == "REF"]
     auc = roc_auc_score([1] * len(ref_rows) + [0] * len(ref_rows),
                         list(ref_rows["score"]) + list(ref_rows["diff_score"]))
-    return {"real_over_clone": wins / total, "n_pairs": total, "same_vs_diff_auc": auc}
+    out = {"real_over_clone": wins / total, "n_pairs": total, "same_vs_diff_auc": auc}
+    if key:  # 95% CI over pairs (Appendix A draws, seed 0), the same draws for every scorer
+        from common.bootstrap import proportion_ci
+        out["ci_lo"], out["ci_hi"] = proportion_ci(outcomes, key)
+    return out
 
 
-def run(scorer, corpus, cohort_size=60, seed=42):
+def run(scorer, corpus, cohort_size=60, seed=42, key=None):
     t = shared_reference_trials(corpus, seed)
     raw = scorer.score(t["clip"], t["ref"])
     raw_diff = scorer.score(t["clip"], t["diff_ref"])
-    out = {"raw": evaluate(t, raw, raw_diff)}
+    out = {"raw": evaluate(t, raw, raw_diff, key)}
     rng = np.random.default_rng(seed)
     refs = corpus[corpus["system"] == "REF"]
     norm, norm_diff = [], []
@@ -75,5 +79,5 @@ def run(scorer, corpus, cohort_size=60, seed=42):
         mu, sdv = cache[r.speaker][r.clip]
         norm.append((s - mu) / sdv)
         norm_diff.append((sd - mu) / sdv)
-    out["cohort"] = evaluate(t, np.array(norm), np.array(norm_diff))
+    out["cohort"] = evaluate(t, np.array(norm), np.array(norm_diff), key)
     return out

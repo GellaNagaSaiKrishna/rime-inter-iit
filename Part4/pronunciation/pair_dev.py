@@ -189,19 +189,27 @@ def evaluate(root, method):
         scores.append(method.pronunciation(path, r.text, r.language))
     items["predicted_word"], items["score"] = preds, scores
     items["word_correct"] = items["predicted_word"] == items["heard_word"]
+    return items, wide_from_items(items)
 
+
+def wide_from_items(items):
+    """One row per clip with its matched and mismatched scores, and whether matched scored higher."""
     wide = items.pivot_table(index=["language", "clip_id", "system_id", "category"], columns="condition",
                              values="score").reset_index()
     wide["detected"] = wide["matched"] > wide["mismatched"]
-    return items, wide
+    return wide
 
 
 def summarise(items, wide, name):
     rows = []
     for lang, g in items.groupby("language"):
         w = wide[wide["language"] == lang]
+        # 95% CI over items (Appendix A draws, seed 0); the same draws for every method
+        from common.bootstrap import proportion_ci
+        g = g.sort_values(["clip_id", "condition"])
+        lo, hi = proportion_ci(g["word_correct"].astype(float), f"dev/part4_word_identification/{lang}")
         rows.append({"method": name, "language": lang, "n_items": len(g), "n_clips": len(w),
-                     "word_identification": g["word_correct"].mean(),
+                     "word_identification": g["word_correct"].mean(), "word_id_ci_lo": lo, "word_id_ci_hi": hi,
                      "error_detection": w["detected"].mean(),
                      "unclear": (g["predicted_word"] == "unclear").mean()})
     by_cat = wide.groupby(["language", "category"])["detected"].agg(["mean", "size"]).reset_index()

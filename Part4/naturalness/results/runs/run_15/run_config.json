@@ -1,0 +1,39 @@
+{
+  "run_id": 15,
+  "model": "ssl_ridge",
+  "langs": [
+    "hindi",
+    "tamil"
+  ],
+  "variants": [
+    "MUSHRA"
+  ],
+  "splits": [
+    "dev",
+    "test"
+  ],
+  "limit": null,
+  "normalize_db": null,
+  "save_head": false,
+  "noise_aug": true,
+  "noisy_eval": true,
+  "ci": true,
+  "subsets": {
+    "all_systems": [
+      "FS2",
+      "VITS",
+      "ST2",
+      "ANC",
+      "REF"
+    ],
+    "tts": [
+      "FS2",
+      "VITS",
+      "ST2"
+    ]
+  },
+  "command": "run_baseline.py --model ssl_ridge --noise-aug --noisy-eval --ci --splits dev test",
+  "started_at": "2026-12-03T18:59:33",
+  "git_commit": "a8c1a5d84edd382fefa3ff2c7f22f0ef9e926cbf",
+  "code_modified": true
+}

@@ -75,7 +75,12 @@ def run_pair_dev(args):
                "ctc_indic": IndicPair, "ctc_mms_indic": ComboPair}
     tables = []
     for name, method in [(n, METHODS[n]) for n in args.pair_methods]:
-        items, wide = evaluate(root, method())
+        if args.pair_summary_only:  # re-summarise the saved items, no model is run
+            from pair_dev import wide_from_items
+            items = pd.read_csv(out / f"items_{name}.csv")
+            wide = wide_from_items(items)
+        else:
+            items, wide = evaluate(root, method())
         summary, by_cat, by_sys = summarise(items, wide, name)
         items.to_csv(out / f"items_{name}.csv", index=False)
         by_cat.to_csv(out / f"by_category_{name}.csv", index=False)
@@ -101,6 +106,8 @@ def main():
                     help="minimal-pair dev folder: run word identification and error detection there instead")
     ap.add_argument("--pair-source", type=Path, help="built Part 4 set to copy the dev pairs' clips from")
     ap.add_argument("--pair-script", type=Path, help="recording script CSV (Filename, Sentence to Record)")
+    ap.add_argument("--pair-summary-only", action="store_true",
+                    help="rebuild summary.csv (with CIs) from the saved items_<method>.csv, without running models")
     ap.add_argument("--pair-methods", nargs="+", default=["whisper_match", "mms_match", "ctc_mms"],
                     choices=["whisper_match", "mms_match", "ctc_mms", "ctc_indic", "ctc_mms_indic"])
     args = ap.parse_args()

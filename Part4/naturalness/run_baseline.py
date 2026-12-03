@@ -12,9 +12,10 @@ from pathlib import Path
 
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).parents[1]))  # Part4/, for common.bootstrap
 from data import SYSTEMS, clip_level, get_split, load_mango
 from metrics import (clip_spearman, pairwise_acc, system_spearman, two_listener_pairwise_acc,
-                     two_listener_spearman)
+                     two_listener_pairwise_ci, two_listener_spearman, two_listener_spearman_ci)
 from ridge import ridge_preds
 from scorers import SCORERS
 from volume import compare_with_original
@@ -142,6 +143,9 @@ def main():
     ap.add_argument("--noisy-eval", action="store_true",
                     help="ssl_ridge or utmos: also report every split on a noisy copy of each clip "
                          "(same listener ratings), as <split>_noisy rows")
+    ap.add_argument("--ci", action="store_true",
+                    help="add 95%% bootstrap CIs (Appendix A, seed 0) of the two-listener agreement and pairwise "
+                         "ranking, for the all_systems rows; same draws for every model")
     args = ap.parse_args()
     if args.save_head and args.model != "ssl_ridge":
         ap.error("--save-head is only for --model ssl_ridge")
@@ -220,6 +224,11 @@ def main():
                                  "pairwise_acc": pairwise_acc(s),
                                  "pairwise_two_listener": two_listener_pairwise_acc(s, ratings_e),
                                  "system_spearman": system_spearman(s)})
+                    if args.ci and subset == "all_systems":
+                        key = f"dev/part4_naturalness/{lang}/{variant}/{name}{suffix}"
+                        _, _, (lo, hi) = two_listener_spearman_ci(s, ratings_e, key + "/agreement")
+                        _, (plo, phi) = two_listener_pairwise_ci(s, ratings_e, key + "/pairwise")
+                        rows[-1].update(agreement_ci_lo=lo, agreement_ci_hi=hi, pairwise_ci_lo=plo, pairwise_ci_hi=phi)
             # Per-system means: sanity check that REF > TTS > ANC for both humans and model
             print(f"\n{lang}/{variant} per-system means:\n", df.groupby("system")[["human", "pred"]].mean().round(2))
 

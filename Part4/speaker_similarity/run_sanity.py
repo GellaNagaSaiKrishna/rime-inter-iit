@@ -42,7 +42,7 @@ def main():
         for model in args.pairwise_models:
             scorer = SCORERS[model]()
             for lang in args.langs:
-                for variant, m in run(scorer, mango_corpus(lang)).items():
+                for variant, m in run(scorer, mango_corpus(lang), key=f"dev/part4_speaker_real_over_clone/{lang}").items():
                     rows.append({"model": model, "variant": variant, "lang": lang, **m})
         res = pd.DataFrame(rows).round(3)
         print(res.to_string(index=False))
