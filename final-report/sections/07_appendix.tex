@@ -50,3 +50,32 @@ Untranscribed Stages 2--4 (LID, 2-ASR, Export) & 4,008 & 7.39 & 1.25 (5090 Ti) \
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Part 4: Further Comparisons and Test-Set Systems}
+\label{sec:app_part4}
+
+\begin{table}[t]
+  \caption{Part 4 comparisons that did not change the system, with 95\% CIs. Top: word identification on the minimal-pair dev set (80 items per language). Bottom: share of MANGO same-sentence pairs in which the real recording outscores the TTS clone.}
+  \label{tab:p4app}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcc}
+    \toprule
+     & Hindi & Tamil \\
+    \midrule
+    MMS, both texts (ours) & 0.975 [0.94, 1.00] & 0.700 [0.60, 0.80] \\
+    IndicConformer, both texts & 0.850 [0.76, 0.93] & 0.600 [0.49, 0.71] \\
+    MMS + IndicConformer & 0.925 [0.86, 0.98] & 0.625 [0.53, 0.73] \\
+    \midrule
+    WavLM-SV (baseline) & 0.685 [0.64, 0.73] & 0.570 [0.52, 0.63] \\
+    ECAPA (ours) & 0.838 [0.80, 0.87] & 0.653 [0.60, 0.70] \\
+    ECAPA + WavLM-SV & 0.840 [0.80, 0.88] & 0.633 [0.58, 0.69] \\
+    ECAPA + cohort & 0.712 [0.67, 0.76] & 0.733 [0.68, 0.78] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Comparisons.} IndicConformer~\cite{indicconformer}, trained only on Indian speech, scores both texts worse than MMS and adds nothing when its log-likelihood is summed with MMS's (Table~\ref{tab:p4app}). Its tokenizer is not published, so we split each word into its fewest vocabulary pieces, which may cost it. Averaging the ECAPA and WavLM-SV cosines matches ECAPA alone. Cohort normalisation~\cite{matejka2017scorenorm} against 60 real recordings of other speakers helps Tamil but hurts Hindi, so we keep plain ECAPA. By Tamil contrast (10 items each), our scorer gets vowel length 1.0, \foreignlanguage{tamil}{ழ} (\textit{\b{l}a}) 0.7, the nasals \foreignlanguage{tamil}{ண}/\foreignlanguage{tamil}{ன} (\textit{\d{n}a}/\textit{\b{n}a}) 0.6 and the rhotics 0.5.
+
+\textbf{Test-set systems.} Our contributed set, built on 12 November 2026, renders the same texts by one native speaker per language and three TTS systems: MMS-TTS (\texttt{facebook/mms-tts-hin}, \texttt{facebook/mms-tts-tam}); Google Translate TTS through the gTTS library, a commercial service; and Microsoft Edge neural TTS, a commercial service, with a female and a male voice per language (\texttt{hi-IN-SwaraNeural}, \texttt{hi-IN-MadhurNeural}, \texttt{ta-IN-PallaviNeural}, \texttt{ta-IN-ValluvarNeural}). Ten minimal pairs per language give 100 clips per language. Our evaluator scores the Hindi human recordings fourth of five systems and the Tamil ones last. With the clean-trained ridge, denoising the Hindi recordings raised their score by about 10 points, which motivated the noise copies of Section~\ref{sec:part4_method}.
