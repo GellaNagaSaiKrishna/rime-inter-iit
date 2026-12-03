@@ -1,0 +1,9 @@
+signal,higher_is_better,status,total_sample_count,missing_signal_count,missing_label_count,evaluated_sample_count,positive_count,negative_count,auc_roc,raw_spearman_corr,direction_adjusted_spearman_corr
+lexical_marker_ratio,True,ok,196,0,4,192,147,45,0.8392,0.5359,0.5359
+maithili_distinctive_hits,True,ok,196,0,4,192,147,45,0.7517,0.4225,0.4225
+hindi_aux_marker_hits,False,ok,196,0,4,192,147,45,0.7063,-0.416,0.416
+audio_lid_hin_prob,False,ok,196,0,4,192,147,45,0.6922,-0.2821,0.2821
+audio_lid_mai_prob,True,ok,196,0,4,192,147,45,0.65,0.2201,0.2201
+ctc_frame_max_posterior_mean,True,ok,196,0,4,192,147,45,0.6126,0.1653,0.1653
+asr_cer,False,ok,196,0,4,192,147,45,0.5641,-0.0941,0.0941
+speech_frame_ratio,True,ok,196,0,4,192,147,45,0.5288,0.0423,0.0423

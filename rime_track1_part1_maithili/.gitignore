@@ -1,0 +1,20 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Streamlit secrets (only commit secrets.toml.example)
+.streamlit/secrets.toml
+app/.streamlit/secrets.toml
+
+# Local audio playback cache
+app/data/audio_cache/
+
+# Large pool scan (> 100MB GitHub limit, preserved in Google Drive)
+references/original/baseline_artifacts/records.jsonl

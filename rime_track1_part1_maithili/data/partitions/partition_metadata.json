@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "method": "Rime Appendix A deterministic SHA-256 selection (sequentially disjoint)",
+  "baseline_manifest_sha256": "a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d",
+  "partition_file_sha256": "ad65a4bf39726013b082b5f179071d978564e24e68673bf957cb3e2ee9fbb67b",
+  "counts": {
+    "training_pool": 9231,
+    "locked_holdout": 300,
+    "development": 300,
+    "calibration": 200
+  },
+  "batch1_audit_overlap": {
+    "calibration": 3,
+    "development": 4,
+    "locked_holdout": 4,
+    "training_pool": 189
+  }
+}

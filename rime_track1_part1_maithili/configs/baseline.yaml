@@ -1,0 +1,29 @@
+# Baseline Pipeline Configuration
+dataset:
+  name: "ARTPARK-IISc/Vaani"
+  config: "audio/Maithili"
+  revision: "9e6ed4f94f7060e633cbc500480623ae7521522c"
+  license: "CC-BY-4.0"
+
+cleaning_rules:
+  require_non_empty_transcript: true
+  drop_tags:
+    - "[unintelligible]"
+    - "[inaudible]"
+    - "<UNKNOWN_SEGMENT>"
+  strip_bracketed_tags: true
+  strip_curly_spellings: true
+  strip_double_hyphens: true
+  collapse_whitespace: true
+  deduplicate_audio_by_hash: true
+
+expected_baseline:
+  manifest_filename: "baseline_pipeline_manifest.csv"
+  manifest_sha256: "a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d"
+  reported_row_count: 10031
+  audio_sample_rate: 16000
+  audio_channels: 1
+
+sampling:
+  sample_size: 200
+  selection_name: "part1_baseline_pairs"

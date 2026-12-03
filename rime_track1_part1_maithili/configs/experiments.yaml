@@ -1,0 +1,14 @@
+# Experiments Registry & Planned Runs
+experiments:
+  EXP-000:
+    name: "historical_baseline_reference"
+    description: "Original historical baseline creation using official 6 cleaning rules"
+    manifest_sha256: "a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d"
+    reported_rows: 10031
+    status: "reference_unverified"
+
+  EXP-001:
+    name: "stage0_baseline_audit"
+    description: "Read-only verification of Google Drive workspace, hashes, and audio_store"
+    script: "scripts/validate_manifest.py"
+    status: "pending_colab_run"
