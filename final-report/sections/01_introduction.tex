@@ -1,10 +1,6 @@
 % About 0.25 pages. Only what connects the four parts.
-% Part-specific framing goes in each part's opening paragraph and X.1.
 \section{Introduction}
 \label{sec:introduction}
 
-The shared goal is a text-to-speech (TTS) system that speaks Indian languages and code-mixed replies in any person's voice, built from little data and evaluated without a listening panel. The four parts form one pipeline: Part~1 supplies clean Maithili training data, Part~2 clones a voice into Hindi, Tamil, English and Maithili, Part~3 makes that voice read amounts, dates, times and IDs correctly in code-mixed replies, and Part~4 scores the output automatically. Our overall contribution is a running baseline for every part, controlled comparisons in which only one component changes, a contributed test set per part, and a first system that beats its baseline on most official measures.
-Part~1 contributes a cascaded acoustic, morphosyntactic and language-ID filter for crowd-sourced Maithili pairs.
-Part~2 contributes a language-neutral speaker embedding for a frozen Indic cloner.
-Part~3 contributes a rules-only text frontend and an automatic scorer for facts and names in speech.
-Part~4 contributes a naturalness predictor calibrated on native listeners and a minimal-pair pronunciation scorer without a language model.
+The shared goal is a text-to-speech (TTS) system that speaks Indian languages and code-mixed replies in any person's voice, built from little data and checked without a listening panel. The four parts form one pipeline. Part~1 supplies clean Maithili training data, Part~2 clones a voice into Hindi, Tamil, English and Maithili, Part~3 makes that voice read amounts, dates, times, IDs and names correctly, and Part~4 scores the output automatically. One frozen voice is used everywhere: the Part~2 system, trained on the Part~1 manifest, reads the Part~3 replies.
+Every part has an eligible baseline, a controlled comparison in which only one component changes, a contributed test set, and errors counted by category. We report where our system does not beat its baseline as clearly as where it does.

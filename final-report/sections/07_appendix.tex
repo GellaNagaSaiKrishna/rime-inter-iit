@@ -1,9 +1,121 @@
 % Appendix: at most 4 pages, after the references.
-% Additional experiments and implementation details only. The lead contribution,
-% main results for every part and the essential controlled comparisons stay in the main text.
+% Additional experiments and implementation details only.
 \appendix
 \section{Additional Experiments and Implementation Details}
 \label{sec:appendix}
 
-% TODO: one subsection per part, as needed.
-Placeholder.
+\subsection{Part 1: Other Rules and the Untranscribed Pool}
+\label{sec:app_p1}
+
+\begin{table}[h]
+\caption{All Part~1 rules on the 192 resolved audit pairs. Strict counts mixed-language pairs as wrong.}
+\label{tab:app_p1}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+Rule & Kept & Prec. & 95\% CI & Strict & Clips \\
+\midrule
+Baseline & 192 & 0.766 & [0.701, 0.820] & 0.599 & 10{,}031 \\
+Anti-Hindi (text, audio) & 99 & 0.879 & [0.800, 0.929] & 0.717 & 5{,}050 \\
+Undetermined rescue, loose & 109 & 0.881 & [0.807, 0.929] & 0.725 & 5{,}587 \\
+Undetermined rescue, tight & 106 & 0.943 & [0.882, 0.974] & 0.774 & 5{,}573 \\
+All signals, strict & 72 & 0.972 & [0.904, 0.992] & 0.778 & 3{,}816 \\
+\textbf{OP2 (frozen)} & 89 & \textbf{0.978} & [0.922, 0.994] & \textbf{0.820} & 4{,}338 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Untranscribed pool (not frozen).} 95\% of the Maithili pool has no transcript, so we built a second pipeline on 40{,}000 untranscribed clips: an acoustic gate (clean speech, 4--10\,s) kept 18{,}993 clips (35.6\,h); MMS-LID with Hindi probability $\leq$0.15 kept 9{,}053; agreement between MMS-1B-all and IndicConformer, both in Maithili mode (CER $\leq$0.40, CTC posterior $\geq$0.90), plus Maithili markers and no Hindi copulas kept 4{,}008 clips (7.39\,h), with the IndicConformer output as the transcript. We did not freeze it: its transcripts are ASR output, it has no human audit, and MMS-LID labels most of these clips as other languages. It was used only in two fine-tuning pilots (memory and learning-rate checks).
+
+\textbf{Reproducibility.} \texttt{pipeline.py build} rebuilds the frozen manifest byte for byte from the stored per-clip signals and checks every audio hash; \texttt{pipeline.py sample} draws the 200 pairs per manifest with Appendix~A once the seed is released.
+
+\subsection{Part 2: Speaker-Vector Route and Baseline Search}
+\label{sec:app_p2}
+
+\begin{table}[h]
+  \caption{Language-neutral speaker vector on maya2-native (mid-term). WL = wrong-language outputs of 240. $^{*}$: paired $p<0.05$ against its baseline.}
+  \label{tab:app_p2inlp}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{lccccc}
+    \toprule
+    & \multicolumn{3}{c}{FLEURS (240)} & \multicolumn{2}{c}{Own (60)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-6}
+    System & Sim.\,$\uparrow$ & CER\,$\downarrow$ & WL\,$\downarrow$ & Sim.\,$\uparrow$ & CER\,$\downarrow$ \\
+    \midrule
+    maya2-native & 0.915 & 0.119 & 38 & 0.973 & 0.022 \\
+    No speaker vector & 0.842$^{*}$ & 0.047$^{*}$ & 2 & 0.960$^{*}$ & 0.022 \\
+    INLP-3 & 0.882$^{*}$ & 0.073$^{*}$ & 8 & 0.973 & 0.020 \\
+    Best-of-4 & 0.920$^{*}$ & 0.082$^{*}$ & 33 & 0.972 & 0.021 \\
+    INLP-3 + best-of-4 & 0.888$^{*}$ & 0.059$^{*}$ & 5 & 0.972 & 0.018$^{*}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+INLP removes 6 of 192 dimensions. Errors by category on FLEURS (baseline, then INLP + best-of-4): wrong language 38 and 5, content failure 6 and 0, mispronunciation 45 and 15, accent 17 and 22. Best-of-4 raised accent errors because its ASR judge does not hear a lost aspiration. On OmniVoice, INLP + best-of-4 is not possible (no speaker vector), and best-of-4 alone gives 3.267 points against 3.263.
+
+\textbf{Listening study of the baseline.} 55 OmniVoice clips (worst and random), one native listener per language and a second for 8 English clips. Pronunciation judged native: Hindi 10 of 18, Tamil 14 of 21, English 16 of 24. Mean naturalness (1--5): 3.94, 4.33 and 3.79. Accents come from English-enrolled speakers in Hindi and Tamil, and from Hindi-enrolled speakers in English; one speaker drifts in identity in 3 of 4 clips. Whisper's Tamil CER is unreliable: clips judged native have CER up to 0.32.
+
+\textbf{Fine-tuning details.} OmniVoice 0.2.1 training code with every parameter frozen except the top 8 of 28 transformer layers and the audio layers; bf16; warm-up 1\%; checkpoint at step 600 only. Two pilots on the untranscribed clips (1{,}000 steps at $10^{-5}$ and 400 at $10^{-4}$) set the learning rate and showed the run fits beside other jobs. Both final checkpoints are public, with SHA-256 hashes in \texttt{freeze.txt}.
+
+\subsection{Part 3: Frontend Versions}
+\label{sec:app_p3}
+
+\begin{table}[h]
+\centering
+\caption{Facts and names heard correctly for every frontend we built, read by maya2-native, our earlier voice (lenient).}
+\label{tab:app_p3}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Dev} & \multicolumn{2}{c}{Test} \\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Frontend & hi-en & ta-en & hi-en & ta-en \\
+\midrule
+Baseline (sarvam-m) & 0.746 & 0.363 & 0.833 & 0.313 \\
+Rules v1 (English numbers in Tamil) & 0.888 & 0.317 & 0.877 & 0.193 \\
+Rules v2 (Tamil numbers) & 0.888 & 0.717 & 0.883 & 0.627 \\
+Rules v3 (+ Tamil digits in IDs) & 0.888 & 0.758 & 0.883 & 0.710 \\
+Rules v4 (v3 + Devanagari Hindi) & 0.867 & 0.758 & 0.870 & 0.710 \\
+\textbf{Model v5 + verifier (final)} & 0.838 & \textbf{0.775} & \textbf{0.907} & \textbf{0.750} \\
+Model v6 (Devanagari Hindi labels) & 0.867 & 0.792 & 0.853 & 0.713 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Writing romanised Hindi in Devanagari (v4, v6) gave no measurable gain: the voice already reads romanised Hindi correctly, and the ASR writes everything in Devanagari, so only listeners can judge it. On 400 unseen validation pairs the model's exact match is 0.943 (0.955 with the verifier) on an RTX 5090 and 0.968 on the T4 it was trained on; the gap comes from fp16 numerics and changes no dev or test score. The adapter (74\,MB) is public with per-file hashes. The baseline's time to first audio is 98\% LLM time.
+
+\subsection{Part 4: Method Ablations}
+\label{sec:app_p4}
+
+\begin{table}[h]
+  \caption{Minimal-pair methods, 80 items per language: word identification (Word), error detection (Det.) and share of \textit{unclear} outputs.}
+  \label{tab:app_p4}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+     & \multicolumn{3}{c}{Hindi} & \multicolumn{3}{c}{Tamil} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Method & Word & Det. & Unc. & Word & Det. & Unc. \\
+    \midrule
+    Whisper + match (base) & 0.825 & 0.925 & 0.13 & 0.525 & 0.550 & 0.20 \\
+    MMS + match & 0.875 & 0.950 & 0.08 & 0.450 & 0.575 & 0.28 \\
+    \textbf{MMS CTC (ours)} & \textbf{0.975} & \textbf{0.975} & 0 & \textbf{0.700} & \textbf{0.700} & 0 \\
+    IndicConformer CTC & 0.850 & 0.975 & 0 & 0.600 & 0.700 & 0 \\
+    MMS + IndicConformer & 0.925 & 0.975 & 0 & 0.625 & 0.700 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Speaker similarity variants} (real over clone, Hindi and Tamil): WavLM-SV 0.685 and 0.570; WavLM-SV with cohort normalisation 0.580 and 0.687; ECAPA 0.838 and 0.653; ECAPA with cohort 0.712 and 0.733. The cohort holds only three other speakers, likely too few. Same against different speaker AUC is 1.00 for every scorer. Without noise augmentation, naturalness agreement on noisy copies drops to 0.05 (Hindi) and 0.55 (Tamil).
+
+\subsection{Freeze and Sampling}
+\label{sec:app_freeze}
+
+\texttt{freeze.txt} records the code commit, the SHA-256 of both Part~1 manifests and of every checkpoint (our fine-tuned voices, the Part~3 adapter, the pinned Hugging Face models including all ten \texttt{sarvam-m} shards), and the command and seed of every system and baseline. Synthesis uses one generation per input with seed CRC32(item ID). All sampling and confidence intervals follow Appendix~A of the problem statement (SHA-256 selection, 1{,}000 hashed bootstrap draws); dev CIs in this report use 1{,}000 bootstrap resamples of items, except the Part~1 audit, which uses Wilson intervals.
