@@ -5,5 +5,48 @@
 \section{Additional Experiments and Implementation Details}
 \label{sec:appendix}
 
-% TODO: one subsection per part, as needed.
-Placeholder.
+\subsection{Part 1: Signal Power, Untranscribed Funnel, and Compute}
+\label{sec:appendix_part1}
+
+Table~\ref{tab:p1-signals} reports the single-signal discriminative power across the $192$ resolved \texttt{batch1} audit clips. Closed-class morphosyntactic signals (\texttt{lexical\_marker\_ratio} and \texttt{maithili\_distinctive\_hits}) outperform audio-only LID and ASR confidence alone because Maithili and Hindi share substantial acoustic and lexical overlap; combining both modalities in \texttt{OP2\_DistinctiveOrCleanUND} yields the highest precision ($0.9775$).
+
+\begin{table}[h]
+\caption{Part~1 single-signal discriminative power on $192$ resolved \texttt{batch1} pairs ($147$ PS-valid, $45$ invalid).}
+\label{tab:p1-signals}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Signal (Higher = Valid) & AUC-ROC & Adj. Spearman $\rho$ \\
+\midrule
+\texttt{lexical\_marker\_ratio} (True) & 0.8392 & 0.5359 \\
+\texttt{maithili\_distinctive\_hits} (True) & 0.7517 & 0.4225 \\
+\texttt{hindi\_aux\_marker\_hits} (False) & 0.7063 & 0.4160 \\
+\texttt{audio\_lid\_hin\_prob} (False) & 0.6922 & 0.2821 \\
+\texttt{audio\_lid\_mai\_prob} (True) & 0.6500 & 0.2201 \\
+\texttt{ctc\_frame\_max\_posterior\_mean} (True) & 0.6126 & 0.1653 \\
+\texttt{asr\_cer} (False) & 0.5641 & 0.0941 \\
+\texttt{speech\_frame\_ratio} (True) & 0.5288 & 0.0423 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:p1-untrans} details the yield and compute across the four-stage untranscribed expansion pipeline on \texttt{ARTPARK-IISc/Vaani} (\texttt{Maithili}, revision \texttt{9e6ed4f94f7060e633cbc500480623ae7521522c}). The entire pipeline is reproduced in one command via \texttt{scripts/run\_pipeline.py}, which also enforces \texttt{Rime.pdf} schema compliance (unique \texttt{pair\_id}, unique \texttt{audio\_sha256}, sorted order, UTF-8 LF).
+
+\begin{table}[h]
+\caption{Part~1 untranscribed expansion funnel and compute breakdown ($1\times$ NVIDIA RTX 5090).}
+\label{tab:p1-untrans}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage & Clips & Hours & GPU-Hours \\
+\midrule
+Raw Vaani Maithili Stream & 40,000 & -- & 0.0 (CPU) \\
+Stage 1: Acoustic Gold Funnel & 18,993 & 35.61 & 0.0 (CPU) \\
+Stage 2: MMS-LID (\texttt{hin\_prob} $\le 0.15$) & 9,053 & 16.53 & 0.5 \\
+Stage 3: 2-Model ASR (MMS + Conformer) & 9,053 & 16.53 & 3.5 \\
+Stage 4: Consensus + Lexical Guard & 4,008 & 7.39 & 0.5 (sweeps) \\
+\bottomrule
+\end{tabular}
+\end{table}
