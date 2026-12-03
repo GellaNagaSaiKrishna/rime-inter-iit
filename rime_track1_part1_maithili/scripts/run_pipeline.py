@@ -104,6 +104,7 @@ def build_and_validate_manifest(
         .sort_values("pair_id", ascending=True)
         .reset_index(drop=True)
     )
+    merged["audio_path"] = "audio_store/" + merged["audio_sha256"].astype(str).str.strip() + ".wav"
 
     if merged["transcript"].isna().any() or (merged["transcript"].str.strip() == "").any():
         raise ValueError("Empty transcript found in merged manifest")

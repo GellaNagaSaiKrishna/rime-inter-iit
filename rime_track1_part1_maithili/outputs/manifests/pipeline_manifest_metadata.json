@@ -10,7 +10,7 @@
   "untranscribed_gold_hours": 7.39,
   "pipeline_manifest_clips": 8346,
   "pipeline_manifest_hours": 14.95,
-  "pipeline_manifest_sha256": "db7ac0984cafe43b7560b6561882726214914d2dd0b316746797c47abde0c414",
+  "pipeline_manifest_sha256": "4ca647a2c60c6cd361d8578cccf2dad7d026d1fd968590b17210504f115878ce",
   "batch1_eval_n_reviewed": 196,
   "batch1_eval_n_resolved": 192,
   "batch1_retained": 89,

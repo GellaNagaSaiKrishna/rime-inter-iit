@@ -252,6 +252,8 @@ def run_stage4_select_and_export(s3_df: pd.DataFrame) -> None:
     gold_df["cum_hours"] = gold_df["duration_sec"].cumsum() / 3600.0
     gold_7h = gold_df[gold_df["cum_hours"] <= TARGET_HOURS].copy()
 
+    gold_7h = gold_7h.copy()
+    gold_7h["audio_path"] = "audio_store/" + gold_7h["audio_sha256"].astype(str).str.strip() + ".wav"
     gold_7h[["pair_id", "transcript", "audio_path", "audio_sha256"]].sort_values("pair_id").to_csv(
         WORK_DIR / "untranscribed_gold_7h.csv", index=False, lineterminator="\n"
     )
