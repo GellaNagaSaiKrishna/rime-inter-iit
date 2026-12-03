@@ -34,7 +34,7 @@ from rime_track1_part1_maithili.src.data.manifest import ManifestValidator
 MANIFEST_COLS = ["pair_id", "transcript", "audio_path", "audio_sha256"]
 
 HINDI_SURFACE_RE = re.compile(
-    r"(?:^|\s)(?:है|हैं|हूँ|हुआ|हुई|हुए|में|था|थी|थे|रहा|रही|रहे|गया|गयी|गई|गए|लगता|लगती|करता|करती|होता|होती)(?=\s|[।,.?!]|$)"
+    r"(?:^|\s)(?:है|हैं|हूँ|हुआ|हुई|हुए|में|था|थी|थे|रहा|रही|रहे|गया|गयी|गई|गए|लगता|लगती|करता|करती|होता|होती|बा|बाटे|भइले|भईल)(?=\s|[।,.?!]|$)"
 )
 
 
