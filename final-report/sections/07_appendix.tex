@@ -34,7 +34,7 @@ Signal (Higher = Valid) & AUC-ROC & Adj. Spearman $\rho$ \\
 Table~\ref{tab:p1-untrans} details the yield and compute across the four-stage untranscribed expansion pipeline on \texttt{ARTPARK-IISc/Vaani} (\texttt{Maithili}, revision \texttt{9e6ed4f94f7060e633cbc500480623ae7521522c}). The entire pipeline is reproduced in one command via \texttt{scripts/run\_pipeline.py}, which also enforces \texttt{Rime.pdf} schema compliance (unique \texttt{pair\_id}, unique \texttt{audio\_sha256}, sorted order, UTF-8 LF).
 
 \begin{table}[h]
-\caption{Part~1 untranscribed expansion funnel and compute breakdown ($1\times$ NVIDIA RTX 5090).}
+\caption{Part~1 compute and yield across transcribed ($1\times$ NVIDIA T4, Google Colab) and untranscribed ($1\times$ NVIDIA RTX 5090 Ti) pipelines ($5.25$ GPU-hours total).}
 \label{tab:p1-untrans}
 \centering
 \footnotesize
@@ -42,11 +42,11 @@ Table~\ref{tab:p1-untrans} details the yield and compute across the four-stage u
 \toprule
 Stage & Clips & Hours & GPU-Hours \\
 \midrule
-Raw Vaani Maithili Stream & 40,000 & -- & 0.0 (CPU) \\
-Stage 1: Acoustic Gold Funnel & 18,993 & 35.61 & 0.0 (CPU) \\
-Stage 2: MMS-LID (\texttt{hin\_prob} $\le 0.15$) & 9,053 & 16.53 & 0.5 \\
-Stage 3: 2-Model ASR (MMS + Conformer) & 9,053 & 16.53 & 3.5 \\
-Stage 4: Consensus + Lexical Guard & 4,008 & 7.39 & 0.5 (sweeps) \\
+Transcribed Pool (Diagnostics, LID, ASR) & 10,031 & 18.44 & 4.00 (T4) \\
+Untranscribed Stream (Stage 1 Acoustic) & 18,993 & 35.61 & 0.00 (CPU) \\
+Untranscribed Stages 2--4 (LID, 2-ASR, Export) & 4,008 & 7.39 & 1.25 (5090 Ti) \\
+\midrule
+\textbf{Final Merged Manifest} & \textbf{8,346} & \textbf{14.95} & \textbf{5.25 Total} \\
 \bottomrule
 \end{tabular}
 \end{table}
