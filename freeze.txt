@@ -1,4 +1,21 @@
-# freeze.txt (Part 4 block; other parts to be added)
+# freeze.txt (Part 1 and Part 4 blocks; Parts 2 and 3 to be added)
+
+## Part 1: data pipeline (Maithili)
+code commit: 417755ad301f42b83860b5d953f276063ba0a683
+manifests (sha256  file  pairs):
+c50dff2484832dd39d3f86842776c94039de4c8f92d06a4832c020fec6bd5c5d  Part1/outputs/manifests/pipeline_manifest.csv  8346
+a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d  Part1/references/original/baseline_artifacts/baseline_pipeline_manifest.csv  10031
+system:   python Part1/scripts/pipeline.py build   (Pipeline 2 from scratch: python Part1/scripts/pipeline.py run)
+baseline: problem statement steps 1-6, Part1/references/original/InterIIT_15_Rime_Part_1.ipynb
+sampling: python Part1/scripts/pipeline.py sample --seed <published seed> --out <outputs dir>/part1
+seed: none (selection is deterministic; Appendix A uses the published seed)
+data: ARTPARK-IISc/Vaani@9e6ed4f94f7060e633cbc500480623ae7521522c, config Maithili
+voice-gain system and baseline: Part 2 recipe trained on each manifest (to be added with the Part 2 block)
+checkpoints (sha256  model  file):
+9121eeb977af1996d767861f09f15380cac5a2b69f365761a35c64cdb8f11e74  facebook/mms-lid-4017@6adb04d61a52  model.safetensors
+0f1d95ce43d27e03d5d8dd56c697c805460f967c793dd2cbec2e8e8012deda98  facebook/mms-1b-all@3d33597edbda  model.safetensors
+ee246a9bd9fbc6daa375e5845ad9b0140d673c6e06647732a65c050a9e008b49  facebook/mms-1b-all@3d33597edbda  adapter.mai.safetensors
+ba0210f1dee0304c0a81ea9b58f8e38444a43df8acdf25ac54d0efd245b2e773  ai4bharat/indic-conformer-600m-multilingual@2a77d305038d  assets/ (sha256 of sorted per-file sha256sum lines)
 
 ## Part 4: automatic evaluator (Hindi, Tamil)
 code commit: 75d6a05482b4e10f6324e6da9de8a16d49e4e9a0
