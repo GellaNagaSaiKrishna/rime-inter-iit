@@ -19,7 +19,7 @@ Both runs use:
 The checkpoints are not in git (3.1 GB each, weights plus the copied audio tokenizer, no optimizer state).
 
 ```
-V1_URL=<omnivoice_v1.zip link> BASELINE_URL=<omnivoice_baseline.zip link> bash Part-2/finetune/fetch_checkpoints.sh
+bash Part-2/finetune/fetch_checkpoints.sh
 ```
 
 This unzips them into `Part-2/finetune/checkpoints/{v1,baseline}/checkpoint-600` and checks every file against
@@ -27,8 +27,8 @@ This unzips them into `Part-2/finetune/checkpoints/{v1,baseline}/checkpoint-600`
 
 | File | SHA-256 | Link |
 |---|---|---|
-| `omnivoice_v1.zip` | `a4f31459a6d55b417452bde5d7f94363ee8f44095577e7b3b0f356b18cc29851` | TO ADD |
-| `omnivoice_baseline.zip` | `65a52e8bcd4e5a19e8cf883a6ff09d9ff13ad2ba28478dc47af24144ffcecf90` | TO ADD |
+| `omnivoice_v1.zip` | `a4f31459a6d55b417452bde5d7f94363ee8f44095577e7b3b0f356b18cc29851` | [Google Drive](https://drive.google.com/file/d/125aGF63ixQaLyiDzcLnC8csoZ3xVuEbI/view) |
+| `omnivoice_baseline.zip` | `65a52e8bcd4e5a19e8cf883a6ff09d9ff13ad2ba28478dc47af24144ffcecf90` | [Google Drive](https://drive.google.com/file/d/1wKguy1fDBIxqCgiLaQeVvoKpQd0ADn0r/view) |
 
 ## Reproduce training
 

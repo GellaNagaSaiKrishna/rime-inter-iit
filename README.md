@@ -32,7 +32,7 @@ Download the two frozen OmniVoice fine-tunes (our system `v1`, and the Part 1 vo
 (details and links in `Part-2/finetune/README.md`):
 
 ```
-V1_URL=<link> BASELINE_URL=<link> bash Part-2/finetune/fetch_checkpoints.sh
+bash Part-2/finetune/fetch_checkpoints.sh
 ```
 
 Synthesize the released Part 2 inputs with our system and with the baseline (stock OmniVoice), from the OmniVoice env
