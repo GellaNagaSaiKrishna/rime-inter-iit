@@ -24,5 +24,5 @@ Part 1,Track 1,Final,Human Evaluation,audit_completed_reviews,196,196,reviews,19
 Part 1,Track 1,Final,Human Evaluation,empirical_precision_resolved_b,0.5990,0.7656,ratio [0-1],Strict CORRECT: 0.5990 [0.5283-0.6657]; PS-aligned (CORRECT+MIXED): 0.7656 [0.7009-0.8200]
 Part 1,Track 1,Final,Pipeline Filtering,pipeline_manifest_ps_precision,0.7656,0.9775,ratio [0-1],OP2_DistinctiveOrCleanUND on batch1 (87/89 valid; 95% CI [0.9217-0.9938]); 4338 clips (7.56h)
 Part 1,Track 1,Final,Untranscribed Gold,untranscribed_gold_clips,0,4008,clips,7.39h via MMS-LID + 2-model ASR (MMS-1B + IndicConformer) CER<=0.40 & CTC>=0.90 + Maithili lexical guard
-Part 1,Track 1,Final,Pipeline Filtering,pipeline_manifest_v2_clips,4338,8346,clips,Merged Pipeline 1 (4338 clips / 7.56h) + Untranscribed Gold (4008 clips / 7.39h) = 14.95h total
+Part 1,Track 1,Final,Pipeline Filtering,pipeline_manifest_clips,4338,8346,clips,Final pipeline_manifest.csv: Transcribed Gold (4338 clips / 7.56h) + Untranscribed Gold (4008 clips / 7.39h) = 14.95h total
 Part 1,Track 1,Midterm,Test Set,contributed_held_out_sentences,100,100,sentences,"Devanagari, 5-20 words, non-Vaani, packaged in test_set.zip"

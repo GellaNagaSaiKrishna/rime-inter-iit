@@ -7,7 +7,7 @@ Runs 4 resumable stages:
 2. Stage 2 (Audio LID Gate): Runs facebook/mms-lid-4017 and keeps audio_lid_hin_prob <= 0.15.
 3. Stage 3 (Orthogonal 2-Model ASR Consensus): Runs facebook/mms-1b-all (mai) +
    ai4bharat/indic-conformer-600m-multilingual (mai).
-4. Stage 4 (Gold Selection & Export): Filters CER(A, B) <= 0.06, CTC posterior >= 0.92,
+4. Stage 4 (Gold Selection & Export): Filters CER(A, B) <= 0.40, CTC posterior >= 0.90,
    maithili_distinctive_hits >= 1, zero Hindi/Bhojpuri tokens, caps at 7.5 hours,
    and exports untranscribed_gold_7h.csv + untranscribed_spotcheck_100.csv.
 """
@@ -65,7 +65,15 @@ def run_stage1_acoustic_funnel() -> pd.DataFrame:
     excluded_hashes = set(base_manifest["audio_sha256"].astype(str))
     print(f"[Stage 1] Excluding {len(excluded_hashes)} baseline audio hashes. Streaming Vaani Maithili...")
 
-    ds = load_dataset("ARTPARK-IISc/Vaani", "Maithili", split="train", streaming=True, token=HF_TOKEN)
+    VAANI_REVISION = "9e6ed4f94f7060e633cbc500480623ae7521522c"
+    ds = load_dataset(
+        "ARTPARK-IISc/Vaani",
+        "Maithili",
+        split="train",
+        revision=VAANI_REVISION,
+        streaming=True,
+        token=HF_TOKEN,
+    )
     ds = ds.cast_column("audio", Audio(decode=False))
     kept_rows = []
     scanned = 0
@@ -224,9 +232,9 @@ def run_stage4_select_and_export(s3_df: pd.DataFrame) -> None:
     gold_rows = []
     for _, r in s3_df.iterrows():
         hyp = str(r.get("hyp_conformer", "")).strip()
-        if not hyp or float(r["asr_consensus_cer"]) > 0.06:
+        if not hyp or float(r["asr_consensus_cer"]) > 0.40:
             continue
-        if float(r.get("ctc_frame_max_posterior_mean") or 0.0) < 0.92:
+        if float(r.get("ctc_frame_max_posterior_mean") or 0.0) < 0.90:
             continue
         lex = extract_lexical_markers(hyp)
         if lex["total_word_count"] < 4 or lex["maithili_distinctive_hits"] < 1 or lex["hindi_aux_marker_hits"] > 0:
@@ -244,8 +252,8 @@ def run_stage4_select_and_export(s3_df: pd.DataFrame) -> None:
     gold_df["cum_hours"] = gold_df["duration_sec"].cumsum() / 3600.0
     gold_7h = gold_df[gold_df["cum_hours"] <= TARGET_HOURS].copy()
 
-    gold_7h[["pair_id", "transcript", "audio_path", "audio_sha256"]].to_csv(
-        WORK_DIR / "untranscribed_gold_7h.csv", index=False
+    gold_7h[["pair_id", "transcript", "audio_path", "audio_sha256"]].sort_values("pair_id").to_csv(
+        WORK_DIR / "untranscribed_gold_7h.csv", index=False, lineterminator="\n"
     )
     gold_7h.sample(n=min(100, len(gold_7h)), random_state=42)[
         ["pair_id", "transcript", "audio_path", "audio_sha256", "asr_consensus_cer"]

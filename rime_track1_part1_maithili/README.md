@@ -15,6 +15,19 @@ Build an automated pipeline that turns messy, predominantly untranscribed speech
    - Head-to-head preference listening test with at least 10 native listeners comparing identical TTS models trained on `pipeline_manifest.csv` vs. `baseline_pipeline_manifest.csv`.
    - Scored over 30 held-out sentences. Baseline voice-gain reference is 50%.
 
+### Reproducing the Final Pipeline (`pipeline_manifest.csv`)
+Run the single-command pipeline runner to reproduce the `8,346`-clip (`14.95h`) `pipeline_manifest.csv` formatted per `Rime.pdf`:
+```bash
+# Fast deterministic reproduction from frozen diagnostics + untranscribed gold:
+PYTHONPATH=.:rime_track1_part1_maithili python3 rime_track1_part1_maithili/scripts/run_pipeline.py
+
+# Full end-to-end run from ARTPARK-IISc/Vaani (revision 9e6ed4f94f7060e633cbc500480623ae7521522c, requires GPU + HF_TOKEN):
+HF_TOKEN=<your_token> PYTHONPATH=.:rime_track1_part1_maithili python3 rime_track1_part1_maithili/scripts/run_pipeline.py --from-vaani
+
+# Validate manifest against Rime.pdf schema:
+PYTHONPATH=.:rime_track1_part1_maithili python3 rime_track1_part1_maithili/scripts/validate_manifest.py --manifest rime_track1_part1_maithili/outputs/manifests/pipeline_manifest.csv
+```
+
 ### Environment Architecture
 - **Environment A (Local / Antigravity):** Source code, configs, notebooks, static checks, unit tests, and documentation.
 - **Environment B (Google Colab):** Dataset access, streaming, audio processing, model training, and heavy GPU experiments.
