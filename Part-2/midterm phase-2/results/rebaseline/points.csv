@@ -1,0 +1,13 @@
+set,system,points_raw,points_official
+fleurs,omnivoice_k0,3.2634,
+fleurs,dheef5_k0,2.321,
+fleurs,dheef5cl_k0,2.8251,
+fleurs,svara_k0,2.8659,
+fleurs,baseline_k0,3.1517,
+fleurs,inlp3_bo4,3.1873,
+own,omnivoice_k0,3.4364,3.5
+own,dheef5_k0,2.6273,2.7031
+own,dheef5cl_k0,3.4103,3.4929
+own,svara_k0,3.2793,3.3725
+own,baseline_k0,3.4129,3.4979
+own,inlp3_bo4,3.4175,3.4989

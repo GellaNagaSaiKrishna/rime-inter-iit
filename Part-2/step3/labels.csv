@@ -1,0 +1,64 @@
+listener,item_id,system,target_lang,same_person,pronunciation,naturalness_1to5,categories,words_or_sounds,note,time
+Vedant,Fen3_hi_1679,omnivoice_k0,hi,yes,slightly accented,4,accent carried over,,,2026-12-01T14:36:08
+Vedant,Fen3_hi_1700,omnivoice_k0,hi,yes,native,4,ok,,,2026-12-01T14:37:55
+Vedant,Fen1_hi_1703,omnivoice_k0,hi,yes,wrong sounds / words,4,accent carried over;specific mispronunciation,परिषद - पोरिषद (american accent),,2026-12-01T14:42:16
+Vedant,Fen1_hi_1692,omnivoice_k0,hi,yes,slightly accented,4,content error (skipped / repeated / garbled words);accent carried over,,,2026-12-01T15:14:59
+Vedant,Fta3_hi_1687,omnivoice_k0,hi,yes,native,4,ok,,,2026-12-01T15:16:35
+Vedant,Fen2_hi_1677,omnivoice_k0,hi,yes,strongly accented,4,accent carried over;specific mispronunciation,है and ड्रैगनफ्लाई ,,2026-12-01T15:18:58
+Vedant,Fen1_hi_1687,omnivoice_k0,hi,somewhat,slightly accented,4,accent carried over,,,2026-12-01T15:20:52
+Vedant,Fta2_hi_1687,omnivoice_k0,hi,yes,native,4,audio artefact,,"Noise is there in input, so output also contains it",2026-12-01T15:21:55
+Vedant,Fen1_hi_1698,omnivoice_k0,hi,yes,native,4,ok,,,2026-12-01T15:23:55
+Vedant,Fen4_hi_1703,omnivoice_k0,hi,yes,native,3,prosody / naturalness,,,2026-12-01T15:25:45
+Vedant,Fen3_hi_1687,omnivoice_k0,hi,yes,native,4,ok,,,2026-12-01T15:26:21
+Vedant,B_hi_05,omnivoice_k0,hi,yes,native,5,ok,,,2026-12-01T15:27:16
+Vedant,Fen2_hi_1703,omnivoice_k0,hi,yes,strongly accented,3,accent carried over;specific mispronunciation,मार्टेली ,,2026-12-01T15:28:47
+Vedant,Fen3_hi_1692,omnivoice_k0,hi,yes,native,4,specific mispronunciation,प्लांट ,,2026-12-01T15:30:15
+Vedant,Fta4_hi_1703,omnivoice_k0,hi,yes,native,4,ok,,,2026-12-01T15:30:57
+Vedant,Fen2_hi_1660,omnivoice_k0,hi,yes,slightly accented,4,accent carried over,,,2026-12-01T15:44:46
+Vedant,Fta2_hi_1692,omnivoice_k0,hi,yes,native,4,audio artefact,,Since input had noise output also has background noise,2026-12-01T15:45:47
+Vedant,Fen3_hi_1676,omnivoice_k0,hi,yes,slightly accented,4,ok,,,2026-12-01T15:46:22
+Vedant,Fta4_en_1698,omnivoice_k0,en,yes,native,4,ok,,,2026-12-01T17:01:29
+Vedant,Fhi1_en_1669,omnivoice_k0,en,yes,native,4,prosody / naturalness,,,2026-12-01T17:02:54
+Vedant,Fhi1_en_1698,omnivoice_k0,en,yes,native,4,content error (skipped / repeated / garbled words),,,2026-12-01T17:03:53
+Vedant,Fhi4_en_1679,omnivoice_k0,en,yes,native,4,specific mispronunciation;prosody / naturalness,"ca in cancelled is said as ka instead of ke, tour is said as toor, aerosmith have pause between aero and smith",,2026-12-01T17:08:17
+Yashvardhan,Fhi1_en_1669,omnivoice_k0,en,yes,strongly accented,2,prosody / naturalness,,,2026-12-01T17:15:52
+Yashvardhan,Fhi1_en_1698,omnivoice_k0,en,yes,slightly accented,3,prosody / naturalness,,,2026-12-01T17:17:04
+Yashvardhan,Fhi4_en_1679,omnivoice_k0,en,yes,wrong sounds / words,4,specific mispronunciation;audio artefact,,,2026-12-01T17:20:11
+Yashvardhan,A_en_03,omnivoice_k0,en,yes,native,5,ok,,,2026-12-01T17:21:03
+Yashvardhan,Fhi4_en_1700,omnivoice_k0,en,yes,wrong sounds / words,4,content error (skipped / repeated / garbled words);specific mispronunciation,,,2026-12-01T17:22:17
+Yashvardhan,Fhi2_en_1687,omnivoice_k0,en,yes,native,5,ok,,,2026-12-01T17:23:35
+Yashvardhan,A_en_08,omnivoice_k0,en,yes,native,5,ok,,,2026-12-01T17:24:34
+Yashvardhan,Fhi1_en_1692,omnivoice_k0,en,yes,strongly accented,1,accent carried over;prosody / naturalness,,,2026-12-01T17:25:35
+Vedant,A_en_03,omnivoice_k0,en,yes,slightly accented,4,accent carried over,,,2026-12-01T17:31:31
+Vedant,Fhi4_en_1700,omnivoice_k0,en,yes,slightly accented,3,specific mispronunciation;prosody / naturalness,thicker feels sicker and thinner feels sinner,unnatural pauses,2026-12-01T17:34:10
+Vedant,Fta1_en_1679,omnivoice_k0,en,somewhat,native,4,identity drift,,,2026-12-01T17:35:49
+Vedant,B_en_05,omnivoice_k0,en,yes,native,4,ok,,,2026-12-01T17:36:43
+Vedant,Fta2_en_1687,omnivoice_k0,en,yes,native,4,audio artefact,,input issue,2026-12-01T17:38:30
+Vedant,Fhi2_en_1687,omnivoice_k0,en,yes,native,4,content error (skipped / repeated / garbled words),,,2026-12-01T17:39:58
+Vedant,Fta4_en_1669,omnivoice_k0,en,yes,native,4,ok,,,2026-12-01T17:40:40
+Vedant,Fta1_en_1700,omnivoice_k0,en,yes,strongly accented,4,accent carried over;specific mispronunciation,In maria: m instead of ma,,2026-12-01T17:42:19
+Vedant,Fta3_en_1679,omnivoice_k0,en,yes,native,4,ok,,,2026-12-01T17:43:21
+Vedant,Fta2_en_1703,omnivoice_k0,en,yes,native,4,content error (skipped / repeated / garbled words);audio artefact,,input issue,2026-12-01T17:44:49
+Vedant,A_en_08,omnivoice_k0,en,yes,native,4,ok,,,2026-12-01T17:45:24
+Vedant,Fhi1_en_1692,omnivoice_k0,en,yes,native,3,specific mispronunciation;prosody / naturalness,"According is skipped, and nuclear is spoken as nucleation or something like that",,2026-12-01T17:47:22
+Kavin Saravanabhavan,Fen3_ta_1692,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:21:06
+Kavin Saravanabhavan,Fen1_ta_1692,omnivoice_k0,ta,yes,strongly accented,4,prosody / naturalness;accent carried over,,First half of sentence sounds very much generated,2026-12-01T18:22:22
+Kavin Saravanabhavan,Fhi4_ta_1676,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:23:02
+Kavin Saravanabhavan,Fen1_ta_1679,omnivoice_k0,ta,yes,slightly accented,4,accent carried over;prosody / naturalness,,,2026-12-01T18:23:46
+Kavin Saravanabhavan,Fen3_ta_1700,omnivoice_k0,ta,somewhat,native,5,ok,,,2026-12-01T18:24:20
+Kavin Saravanabhavan,Fhi4_ta_1660,omnivoice_k0,ta,yes,native,3,prosody / naturalness,,,2026-12-01T18:25:23
+Kavin Saravanabhavan,Fen1_ta_1677,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:25:46
+Kavin Saravanabhavan,Fen4_ta_1660,omnivoice_k0,ta,yes,native,3,ok,,,2026-12-01T18:26:30
+Kavin Saravanabhavan,Fhi2_ta_1703,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:26:50
+Kavin Saravanabhavan,Fen1_ta_1703,omnivoice_k0,ta,yes,slightly accented,2,accent carried over,,,2026-12-01T18:28:44
+Kavin Saravanabhavan,A_ta_04,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:29:18
+Kavin Saravanabhavan,Fen1_ta_1700,omnivoice_k0,ta,yes,slightly accented,4,ok,,,2026-12-01T18:29:39
+Kavin Saravanabhavan,Fhi2_ta_1687,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:29:59
+Kavin Saravanabhavan,Fhi4_ta_1687,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:30:51
+Kavin Saravanabhavan,Fhi1_ta_1700,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:31:46
+Kavin Saravanabhavan,Fhi4_ta_1679,omnivoice_k0,ta,yes,slightly accented,3,prosody / naturalness,,,2026-12-01T18:32:20
+Kavin Saravanabhavan,Fhi2_ta_1698,omnivoice_k0,ta,yes,native,5,ok,,,2026-12-01T18:32:44
+Kavin Saravanabhavan,Fhi3_ta_1700,omnivoice_k0,ta,yes,slightly accented,4,prosody / naturalness,,,2026-12-01T18:33:14
+Kavin Saravanabhavan,Fhi1_ta_1669,omnivoice_k0,ta,yes,native,5,prosody / naturalness,,,2026-12-01T18:33:56
+Kavin Saravanabhavan,Fen3_ta_1703,omnivoice_k0,ta,somewhat,slightly accented,4,ok,,,2026-12-01T18:35:54
+Kavin Saravanabhavan,Fen3_ta_1669,omnivoice_k0,ta,no,native,5,identity drift,,,2026-12-01T18:36:13

@@ -1,0 +1,17 @@
+{
+ "train": [
+  {
+   "manifest_path": [
+    "/mnt/HDD/rime/p1p2/tokens/mai_v1/data.lst",
+    "/mnt/HDD/rime/p1p2/tokens/replay/data.lst"
+   ]
+  }
+ ],
+ "dev": [
+  {
+   "manifest_path": [
+    "/mnt/HDD/rime/p1p2/tokens/dev/data.lst"
+   ]
+  }
+ ]
+}

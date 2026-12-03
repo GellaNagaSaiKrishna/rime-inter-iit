@@ -3,16 +3,15 @@
 #
 #   bash run_final.sh <released_inputs_dir_or_csvs> <pooled_speaker_enrollment.wav> <out_dir>
 #
-# Needs: lora_out/ (frozen adapter, SHA-256 in freeze.txt), the main env (requirements.txt), and the voice env
-# VOICE_PY (default maya_env/bin/python, see README).
-# VOICE is ON HOLD: it must be the frozen Part 2 system, used unchanged for our system and the baseline.
-# Until Part 2 freezes it, VOICE is maya (maya2-native) or omnivoice.
+# Needs: lora_out/ (frozen adapter, SHA-256 in freeze.txt), the main env (requirements.txt), the Part 2 voice env
+# VOICE_PY (omnivoice 0.2.1) and VOICE_CKPT, the frozen Part 2 checkpoint (v1/checkpoint-600, SHA-256 in freeze.txt).
+# The same voice reads our rewrites and the baseline's.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 IN=$1; REF=$2; OUT=$3
-VOICE=${VOICE:-maya}
-VOICE_PY=${VOICE_PY:-maya_env/bin/python}
+VOICE_PY=${VOICE_PY:-omnivoice_env/bin/python}
+VOICE_CKPT=${VOICE_CKPT:?set VOICE_CKPT to the Part 2 checkpoint dir (v1/checkpoint-600)}
 ADAPTER=${ADAPTER:-lora_out}
 mkdir -p "$OUT"
 if [ -d "$IN" ]; then CSVS=$(find "$IN" -name '*.csv' | sort); else CSVS="$IN"; fi
@@ -30,7 +29,7 @@ python ref_speaker.py --ref_wav "$REF" --out "$OUT/ref.json"
 # 4. the same voice reads both rewrites unchanged
 for S in system baseline; do
     "$VOICE_PY" synthesize.py --rewrites "$OUT/${S}_rewrites.jsonl" --ref_json "$OUT/ref.json" \
-        --out_dir "$OUT/part3/$S" --tts "$VOICE"
+        --out_dir "$OUT/part3/$S" --tts omnivoice --voice_ckpt "$VOICE_CKPT"
 done
 
 # 5. check: one WAV per reply for each system

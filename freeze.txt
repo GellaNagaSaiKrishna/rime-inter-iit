@@ -1,21 +1,78 @@
-# freeze.txt (Part 1 and Part 4 blocks; Parts 2 and 3 to be added)
+# freeze.txt: frozen code, data, checkpoints, commands and seeds for every system and baseline (Parts 1-4).
+# Weights not on the Hugging Face Hub are behind the download links in the parts' READMEs; their files must
+# match the SHA-256 below.
 
-## Part 1: data pipeline (Maithili)
-code commit: 417755ad301f42b83860b5d953f276063ba0a683
+## Part 1: Maithili data pipeline
+code commit: CODE_COMMIT
 manifests (sha256  file  pairs):
-c50dff2484832dd39d3f86842776c94039de4c8f92d06a4832c020fec6bd5c5d  Part1/outputs/manifests/pipeline_manifest.csv  8346
-a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d  Part1/references/original/baseline_artifacts/baseline_pipeline_manifest.csv  10031
-system:   python Part1/scripts/pipeline.py build   (Pipeline 2 from scratch: python Part1/scripts/pipeline.py run)
-baseline: problem statement steps 1-6, Part1/references/original/InterIIT_15_Rime_Part_1.ipynb
-sampling: python Part1/scripts/pipeline.py sample --seed <published seed> --out <outputs dir>/part1
-seed: none (selection is deterministic; Appendix A uses the published seed)
-data: ARTPARK-IISc/Vaani@9e6ed4f94f7060e633cbc500480623ae7521522c, config Maithili
-voice-gain system and baseline: Part 2 recipe trained on each manifest (to be added with the Part 2 block)
+d0b904cdf8d988d17435d71a656ee324bfa3d00f3d98cd53e0b978f67dc4d79a  Part1/outputs/manifests/pipeline_manifest.csv  4338 (7.56 h)
+a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d  Part1/references/original/baseline_artifacts/baseline_pipeline_manifest.csv  10031 (18.06 h)
+system (pipeline):   python Part1/scripts/pipeline.py build   (Pipeline 1: OP2 rule on Part1/outputs/pair_diagnostics.parquet)
+baseline (precision): problem statement steps 1-6, Part1/references/original/InterIIT_15_Rime_Part_1.ipynb
+sampling:            python Part1/scripts/pipeline.py sample --seed <published seed> --out <outputs dir>/part1
+data: ARTPARK-IISc/Vaani@9e6ed4f94f7060e633cbc500480623ae7521522c, config Maithili; every clip's file SHA-256 equals
+      its audio_sha256 (python Part1/scripts/pipeline.py build --verify-audio)
+voice gain, system:   the Part 2 system below (OmniVoice fine-tuned on pipeline_manifest.csv, v1/checkpoint-600)
+voice gain, baseline: the same recipe, starting checkpoint, replay data, seed, steps and inference, trained on
+                      baseline_pipeline_manifest.csv: bash Part-2/finetune/train.sh baseline (baseline/checkpoint-600)
+voice test: python "Part-2/midterm phase-2/build_dev.py" --voice-test <released sentences.csv> <pooled speaker set dir> <speaker_id> --out voice.csv
+            python "Part-2/midterm phase-2/synth2.py" --backend omnivoice --checkpoint <ckpt>/v1/checkpoint-600 --manifest voice.csv --out <outputs dir>
+            baseline: the same with --checkpoint <ckpt>/baseline/checkpoint-600
+seed: selection has no seed (Appendix A uses the published seed); synthesis seed per item crc32(item_id) % 2**31,
+      one generation per input, language "mai"
 checkpoints (sha256  model  file):
+1c584cae7e70abb724c9fcab38216951f4449928502de190547fe0f696fec248  OmniVoice voice-gain baseline (baseline/checkpoint-600)  model.safetensors
 9121eeb977af1996d767861f09f15380cac5a2b69f365761a35c64cdb8f11e74  facebook/mms-lid-4017@6adb04d61a52  model.safetensors
 0f1d95ce43d27e03d5d8dd56c697c805460f967c793dd2cbec2e8e8012deda98  facebook/mms-1b-all@3d33597edbda  model.safetensors
 ee246a9bd9fbc6daa375e5845ad9b0140d673c6e06647732a65c050a9e008b49  facebook/mms-1b-all@3d33597edbda  adapter.mai.safetensors
-ba0210f1dee0304c0a81ea9b58f8e38444a43df8acdf25ac54d0efd245b2e773  ai4bharat/indic-conformer-600m-multilingual@2a77d305038d  assets/ (sha256 of sorted per-file sha256sum lines)
+(the system checkpoint and the audio tokenizer are listed in the Part 2 block)
+
+## Part 2: cross-lingual voice cloning
+code commit: CODE_COMMIT
+system:   OmniVoice (k2-fsa/OmniVoice@c5fdb5ccb189) fine-tuned on Part 1 pipeline_manifest.csv (Maithili) plus a fixed
+          Hindi/Tamil/English replay set (950 FLEURS dev clips): bash Part-2/finetune/train.sh v1
+          (train_partial.py: top 8 of 28 layers + audio layers, 600 steps, lr 1e-4, batch 4096 tokens x 2, seed 42,
+           bf16, last checkpoint; configs in Part-2/finetune/configs/)
+          python "Part-2/midterm phase-2/build_dev.py" --test-sets <released inputs>/part2/<team> [...] --out eval_manifest.csv
+          python "Part-2/midterm phase-2/synth2.py" --backend omnivoice --checkpoint <ckpt>/v1/checkpoint-600 --manifest eval_manifest.csv --out <outputs dir>
+          (one output per input: <outputs dir>/omnivoice_v1_k0/<team>/<sentence_id>.wav)
+baseline: stock OmniVoice (k2-fsa/OmniVoice@c5fdb5ccb189), the same two commands without --checkpoint
+          (outputs in <outputs dir>/omnivoice_k0/)
+seed: per item, crc32(item_id) % 2**31, set with torch.manual_seed before each generation
+prompt: the 5-10 s pause-bounded window of the enrollment clip, transcribed by Whisper-large-v3 (language forced)
+environment: omnivoice 0.2.1, torch 2.8.0+cu128, float16 inference, one GPU
+checkpoints (sha256  model  file):
+1ed312202aa572e8e14977fdcec31f98c8c5fae0b46a0ebed978fca76044e399  OmniVoice fine-tuned, system (v1/checkpoint-600)  model.safetensors
+730839316de585f4c8298ec0e1712efc10fb19c6fa4e36eb741cb8d51ebcf6aa  k2-fsa/OmniVoice@c5fdb5ccb189, baseline and starting point  model.safetensors
+fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d  k2-fsa/OmniVoice@c5fdb5ccb189 audio tokenizer (also inside both fine-tuned checkpoints)  audio_tokenizer/model.safetensors
+a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95  openai/whisper-large-v3@06f233fe06e7  model.safetensors (prompt transcription)
+
+## Part 3: reading facts, names and mixed-language replies
+code commit: CODE_COMMIT
+system:   frontend = Qwen2.5-1.5B-Instruct + frozen LoRA adapter (Part3/lora_out, fetched by Part3/fetch_adapter.sh) with the
+          verifier, falling back to rules v3; voice = the Part 2 system (v1/checkpoint-600), unchanged
+          VOICE_PY=<omnivoice env python> VOICE_CKPT=<ckpt>/v1/checkpoint-600 bash Part3/run_final.sh <released part3 inputs> <pooled speaker enrollment.wav> <out dir>
+baseline: sarvamai/sarvam-m@01534a53c46f, 4-bit NF4, Appendix C prompt unchanged (Part3/prompt_appendix_c.txt), greedy,
+          read by the same voice checkpoint (our frontend changes no voice weights, so the pre-Part-3 voice is the same
+          checkpoint); produced by the same run_final.sh call (Part3/rewrite.py)
+seed: frontend and baseline decode greedily; synthesis seed per reply crc32(id) % 2**31
+reference: the pooled speaker's enrollment clip, transcribed by Whisper-large-v3 (Part3/ref_speaker.py)
+checkpoints (sha256  model  file):
+3f2d51df1cdda06129d1c0c958beb8b651a7f928fb0f71b6cf35013ab91a1b90  Part 3 LoRA adapter (lora_out, step 1500)  adapter_model.safetensors
+c110c85e30b30de47135a8ddcdd7f84fe15d59082ed9f9695d36383b7a2f6d82  Part 3 LoRA adapter, every file  sha256 of Part3/lora_out.sha256
+dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee  Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4c  model.safetensors
+c34bbfcb6ab60f38187fbd604f98674aff8ec3b08d72a691dd025ab99db72653  sarvamai/sarvam-m@01534a53c46f  model-00001-of-00010.safetensors
+b211b82ee00b760bc481d9fa138d7eeaaf5b3069b6cab59e14bbf2d88d1a63e2  sarvamai/sarvam-m@01534a53c46f  model-00002-of-00010.safetensors
+148cbdbfa1c8a07ff257671d80909048893487100041856025ece16521677153  sarvamai/sarvam-m@01534a53c46f  model-00003-of-00010.safetensors
+2cd3d2366859d52f5b491c3f44ee44ae87bd1e7a026ef650889bd4309b2f29e1  sarvamai/sarvam-m@01534a53c46f  model-00004-of-00010.safetensors
+8a1471e38ad93dd7ad2f3562f26968eac5ba3399c7339abd9b27810bd1730e1b  sarvamai/sarvam-m@01534a53c46f  model-00005-of-00010.safetensors
+469116996fcf9fd612f2e6d1f9dff824d58667ffec3e93013b9ff6ae80a9af3b  sarvamai/sarvam-m@01534a53c46f  model-00006-of-00010.safetensors
+cbe4bbc16dfa5e680ce95513efe89cc31a2825ecb461955fca523a06d24b8f05  sarvamai/sarvam-m@01534a53c46f  model-00007-of-00010.safetensors
+1e77ad1e398d8a018892667f8bc7df52a774aeece8c76d37a29793e7ecf63055  sarvamai/sarvam-m@01534a53c46f  model-00008-of-00010.safetensors
+5f504e49e563e0ebcd57e2757ef8cd23414454ec534b0d6f0967eaa0e81a823b  sarvamai/sarvam-m@01534a53c46f  model-00009-of-00010.safetensors
+663533c8a69781f86c2079151ac26090c083c88dce1a8bf0bcc3593e3412a1a3  sarvamai/sarvam-m@01534a53c46f  model-00010-of-00010.safetensors
+1ed312202aa572e8e14977fdcec31f98c8c5fae0b46a0ebed978fca76044e399  voice: OmniVoice fine-tuned (v1/checkpoint-600)  model.safetensors
+a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95  openai/whisper-large-v3@06f233fe06e7  model.safetensors (reference transcript)
 
 ## Part 4: automatic evaluator (Hindi, Tamil)
 code commit: 75d6a05482b4e10f6324e6da9de8a16d49e4e9a0

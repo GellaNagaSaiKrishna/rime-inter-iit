@@ -1,0 +1,4 @@
+system,pair,n_replies,mixed_language_reading,translated_rate
+rules_v3_v1voice_audio,hi-en,20,0.5044,0.35
+rules_v3_v1voice_audio,ta-en,20,0.344,0.7
+rules_v3_v1voice_audio,all,40,0.4242,0.525

@@ -1,0 +1,4 @@
+system,pair,n_replies,facts_names_strict,facts_names_lenient,trap_acc,residual_symbol_rate,wrong_script_rate,lenient_amount,lenient_date,lenient_id,lenient_time
+test_model_v1voice_audio,hi-en,50,0.7733,0.8567,,0,0,0.9706,1,0.7568,0.9231
+test_model_v1voice_audio,ta-en,50,0.6233,0.74,,0,0,0.7941,0.9167,0.6053,1
+test_model_v1voice_audio,all,100,0.6983,0.7983,,,,,,,

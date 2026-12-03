@@ -1,7 +1,7 @@
 # Part 2: My Voice, My Languages (mid-term)
 
 Cross-lingual voice cloning from one enrollment clip (at most 30 s, one of Hindi, Tamil or English) into
-Hindi, Tamil and English, built on Maya3 (`maya-research/maya2-native`, Apache-2.0), the same voice system
+Hindi, Tamil and English, built on maya2-native (`maya-research/maya2-native`, Apache-2.0), the same voice system
 Part 3 uses.
 
 ## Systems
@@ -10,7 +10,7 @@ All systems share the checkpoint, the sampler settings and the per-item seeds. E
 
 | system | conditioning | enrollment use | samples |
 |---|---|---|---|
-| `baseline` | `icl_spk`: audio prompt and ECAPA (Maya3's documented recipe) | first 5-10 s pause-bounded window | 1 |
+| `baseline` | `icl_spk`: audio prompt and ECAPA (maya2-native's documented recipe) | first 5-10 s pause-bounded window | 1 |
 | `icl` | audio prompt only | same window | 1 |
 | `spk` | ECAPA speaker memory only, so no source-language audio in the prompt | same window | 1 |
 | `pool_k0` | `icl_spk`, ECAPA averaged over every 5-10 s window, prompt = the window closest to that average | whole clip | 1 |

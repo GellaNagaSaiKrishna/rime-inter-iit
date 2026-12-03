@@ -19,3 +19,4 @@ app/data/
 # Large pool scan (> 100MB GitHub limit, preserved in Google Drive)
 references/original/baseline_artifacts/records.jsonl
 outputs/test_set.zip
+outputs/manifests/pipeline_manifest_with_untranscribed.csv

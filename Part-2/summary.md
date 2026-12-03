@@ -1,6 +1,6 @@
 # Part 2 (My Voice, My Languages): mid-term summary
 
-> **Model used for everything here: Maya3** (`maya-research/maya2-native`), for the baseline and every early-result
+> **Model used for everything here: maya2-native** (`maya-research/maya2-native`, loaded with the `maya3` library), for the baseline and every early-result
 > system. **Kokoro is not used.** Kokoro-82M was an earlier trial (27 Oct) that cannot clone a voice: it only has
 > preset voices. Its files are kept unchanged in `Part-2/kokoro_trial_oct27/` for reference.
 > Code: `Part-2/cloning/`. Run everything with `bash Part-2/cloning/run_all.sh <raw audio dir> <work dir>`.
@@ -18,10 +18,10 @@ confidence intervals.
 
 ## 1. Baseline
 
-**Model:** Maya3, `maya-research/maya2-native` (Hugging Face, Apache-2.0, 2026). It is a codec language model trained
+**Model:** maya2-native (`maya-research/maya2-native`, loaded with the `maya3` library; Hugging Face, Apache-2.0, 2026). It is a codec language model trained
 on 11 Indic languages and English, and it is also the voice Part 3 uses.
 
-**Setup (Maya3's documented zero-shot clone, nothing changed):**
+**Setup (maya2-native's documented zero-shot clone, nothing changed):**
 - Mode `icl_spk`. The model gets two things:
   - an audio prompt: a 5-10 s window of the enrollment clip plus its transcript;
   - an ECAPA speaker embedding of the same window.
@@ -64,24 +64,24 @@ sampler, normaliser and seeds, so each one differs from the baseline in exactly 
 | **Spk-only** | audio prompt removed (speaker embedding only) | diagnostic: tests H1, that the audio prompt leaks source-language sounds |
 | **Pool** | ECAPA averaged over every 5-10 s window of the whole clip; prompt = the window closest to that average | uses the whole 30 s, not one window (speaker-conditioning change) |
 | **Current** | Pool, 4 samples, keep the best by `ECAPA cosine - MMS-1b CER` | refinement after generation; the judges are independent of the official scorers, so they can't game the metric |
-| **Preset (control)** | no cloning: built-in native Maya3 voice of the speaker's gender | shows how much of Sim. is real cloning rather than gender match |
+| **Preset (control)** | no cloning: built-in native maya2-native voice of the speaker's gender | shows how much of Sim. is real cloning rather than gender match |
 
 New analysis: an accent-error count (Hindi aspiration, Tamil ழ) and per-item error categories, with paired bootstrap
 tests against the baseline.
 
 ### How we arrived at the current model
 
-1. **Picked the model.** We needed a public model that clones a voice from audio and speaks hi, ta and en. Maya3 is
+1. **Picked the model.** We needed a public model that clones a voice from audio and speaks hi, ta and en. maya2-native is
    the only one we found that does all three:
    - Kokoro and Indic Parler-TTS don't clone;
    - IndicF5 has no English;
    - XTTS has no Tamil.
-2. **Ran Maya3 as published** (`icl_spk`). This is the baseline.
-3. **Asked where identity and language come from.** Maya3 has two conditioning paths, an audio prompt and an ECAPA
+2. **Ran maya2-native as published** (`icl_spk`). This is the baseline.
+3. **Asked where identity and language come from.** maya2-native has two conditioning paths, an audio prompt and an ECAPA
    speaker embedding. We switched each one off (ICL-only, Spk-only) to see what each adds.
 4. **Used the whole enrollment clip.** The baseline uses one 5-10 s window, but we are allowed up to 30 s. A
    one-window ECAPA embedding is noisy, so we averaged it over every window (Pool).
-5. **Added best-of-4.** Maya3's sampling varies a lot between seeds, so we generate 4 versions and keep the best.
+5. **Added best-of-4.** maya2-native's sampling varies a lot between seeds, so we generate 4 versions and keep the best.
    - The judges are independent of the official scorers: ECAPA instead of WavLM, and MMS instead of Whisper.
    - The weight between the two judges was fixed at 1 before seeing any result. Nothing was tuned on the dev data.
 6. **Result:** Pool + best-of-4 = **current**. It is the only variant with no similarity loss and a significant gain
@@ -93,7 +93,7 @@ tests against the baseline.
 
 | Decision | Why |
 |---|---|
-| Baseline = Maya3 zero-shot clone, default `icl_spk` | the strongest public model that clones from audio and speaks hi/ta/en; Part 3 already uses it |
+| Baseline = maya2-native zero-shot clone, default `icl_spk` | the strongest public model that clones from audio and speaks hi/ta/en; Part 3 already uses it |
 | Our dev data = our own 3 recorded speakers only; no generated or public data | only real recordings, as the team requires; the official evaluation uses other teams' speakers |
 | A's enrollment cut from 34 s to 24.1 s at a sentence boundary | the limit is 30 s; a cut at a pause keeps the speech natural |
 | `B_h1_07` renamed to `B_hi_07` | a typo in the file name |
@@ -101,7 +101,7 @@ tests against the baseline.
 | Sentence texts: Whisper drafts, corrected by hand | no texts were supplied; they still need a native check |
 | Numbers in texts written as words (दस, not 10) | CER should not depend on digit formatting |
 | The prompt window's transcript comes from Whisper, not our texts | at test time the system only gets audio |
-| Prompt window of 5-10 s, cut at pauses | Maya3 recommends 3-10 s; pauses avoid cutting words |
+| Prompt window of 5-10 s, cut at pauses | maya2-native recommends 3-10 s; pauses avoid cutting words |
 | Whisper language forced to the target language | an evaluator knows the target; unforced language ID is used only to flag wrong-language outputs |
 | CER normalisation = the Part 4 normaliser (punctuation and nukta removed, lowercase) | every part scores text the same way |
 | Speaker similarity measured against the whole enrollment clip | as the problem statement says |
@@ -223,7 +223,7 @@ implementation of either problem-statement route (Architecture or Post-processin
 1. A native speaker checks the 60 texts in `Part-2/cloning/data/transcripts.csv`. One uncertain item is B_en_01:
    Whisper heard "traffic light", which was changed to "traffic". If the original reading script exists, use it instead.
 2. Confirm the speakers' genders and the signed consent forms (Appendix D).
-3. Get a judge's approval for Maya3 as the Part 2 baseline on Discord, if not done yet.
+3. Get a judge's approval for maya2-native as the Part 2 baseline on Discord, if not done yet.
 
 All dev and test data is our own recorded speech. No generated or synthetic data is used as data.
 
@@ -236,7 +236,7 @@ All dev and test data is our own recorded speech. No generated or synthetic data
   wrong text into the audio prompt. Use a stronger Indic ASR or a confidence filter.
 - **Choose the prompt window by audio quality** (SNR, no clipping), not only by closeness to the average embedding.
 - **Best-of-N only where it pays** (Hindi), to save 4x compute elsewhere.
-- **Maithili** via LoRA fine-tuning on Part 1 data (Maya3 has none).
+- **Maithili** via LoRA fine-tuning on Part 1 data (maya2-native has none).
 - **Tests on harder speakers** (female, noisy, short enrollment), so improvements become measurable.
 
 **After the mid-term (revised plan, in priority order):**
@@ -247,11 +247,11 @@ All dev and test data is our own recorded speech. No generated or synthetic data
 2. **Architecture route, the lead contribution: a language-neutral speaker embedding.**
    - Remove language-predictive directions from ECAPA (iterative nullspace projection), trained on multilingual
      speakers and then frozen.
-   - LoRA-fine-tune Maya3 to use it.
+   - LoRA-fine-tune maya2-native to use it.
    - Test it as a Pareto curve of Sim. against CER, sweeping the strength of the speaker embedding from 0 to 1.
    - Expected effect: lower CER at the same Sim. This follows from finding 2.
 3. **Post-processing route:** native voice plus voice conversion, compared against route 2 and combined with it.
-4. **Maithili:** Maya3 has no Maithili, so LoRA-fine-tune it on the Part 1 manifest. Part 1's voice-gain test needs this.
+4. **Maithili:** maya2-native has no Maithili, so LoRA-fine-tune it on the Part 1 manifest. Part 1's voice-gain test needs this.
 5. **Drop pooling.** Keep best-of-N only if its gain survives the harder dev set, and report its 4x compute cost.
 
 ---

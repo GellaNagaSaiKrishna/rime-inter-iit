@@ -28,9 +28,9 @@ Download: [lora_out.zip](https://drive.google.com/file/d/1tsLUdp1_jTsDNaqy1iA-f3
 dev and test text facts and the verifier pass rates match section 6 exactly; exact match on 400 val pairs is 0.943
 (0.955 with verifier) against 0.968 (0.978) on the T4 run; the gap comes from GPU fp16 numerics and changes no dev or test score.
 
-**Voice: ON HOLD.** The voice must be the frozen Part 2 system, used unchanged for our system and the baseline (the
-baseline uses the voice checkpoint from before Part 3 training; our frontend changes no voice weights, so it is the
-same checkpoint). Until Part 2 freezes it, `synthesize.py` offers `maya2-native` and `OmniVoice`.
+**Voice.** The frozen Part 2 system: OmniVoice fine-tuned on the Part 1 pipeline manifest (`v1/checkpoint-600`, see
+`../Part-2/finetune/README.md`). It is used unchanged for our system and the baseline. The baseline must use the voice
+checkpoint from before Part 3 training; our frontend changes no voice weights, so that is the same checkpoint.
 
 ## 2. Files
 
@@ -44,7 +44,7 @@ same checkpoint). Until Part 2 freezes it, `synthesize.py` offers `maya2-native`
 | `fetch_adapter.sh`, `lora_out.sha256` | Download the frozen adapter into `lora_out/` and check its hashes |
 | `infer_frontend.py` | Model + verifier on dev/test replies (same output format as the rules), or exact match on val |
 | `rewrite.py`, `prompt_appendix_c.txt` | Baseline: `sarvam-m` (pinned revision, NF4) with the Appendix C prompt |
-| `synthesize.py` | Voice (ON HOLD, see section 1): `maya2-native` or `OmniVoice`, cloned from a reference clip; resumes after interruption |
+| `synthesize.py` | Voice: the Part 2 system (`--tts omnivoice --voice_ckpt <v1/checkpoint-600>`), cloned from a reference clip, seed crc32(id) per reply; `maya2-native` and stock OmniVoice for earlier results; resumes after interruption |
 | `prepare_inputs.py` | Released input CSVs (`reply_id`/`item_id`, `pair`, `text`) → JSONL rows used by every script |
 | `ref_speaker.py` | Pooled speaker's enrollment clip → transcript and language (Whisper large-v3), for `synthesize.py --ref_json` |
 | `run_final.sh` | Final evaluation run: inputs → our frontend and baseline → same voice → `part3/{system,baseline}/<id>.wav` |
@@ -72,8 +72,9 @@ Training data is not committed: `gen_data.py` regenerates it byte for byte (seed
 |---|---|
 | `Qwen/Qwen2.5-1.5B-Instruct` (frontend base) | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` |
 | `sarvamai/sarvam-m` (baseline) | `01534a53c46f2788e392dbb3d994e0fa8f04d3fd` |
-| `maya-research/maya2-native` (voice) | `87a83efdd6551e038246b6b37836a6264713eec3` |
-| `k2-fsa/OmniVoice` (voice) | `3fc979d1cd72492cd679c5ac2611e0d7ac047ba1` |
+| `maya-research/maya2-native` (earlier voice) | `87a83efdd6551e038246b6b37836a6264713eec3` |
+| OmniVoice fine-tuned, Part 2 system (final voice) | `v1/checkpoint-600`, `model.safetensors` `1ed312202aa572e8e14977fdcec31f98c8c5fae0b46a0ebed978fca76044e399` (from `k2-fsa/OmniVoice@c5fdb5ccb189`) |
+| `k2-fsa/OmniVoice` (earlier voice) | `3fc979d1cd72492cd679c5ac2611e0d7ac047ba1` |
 | `openai/whisper-large-v3` (reference transcript) | `06f233fe06e710322aca913c1bc4249a0d71fce1` |
 | `ai4bharat/indic-conformer-600m-multilingual` (dev ASR) | `2a77d305038dfc502fd9464e7d028b90381976cb` |
 
@@ -83,10 +84,11 @@ the frozen adapter was trained before this seed was added, so its hash, not a re
 ## 4. Final evaluation run
 
 ```bash
-bash run_final.sh <released_part3_inputs_dir> <pooled_speaker_enrollment.wav> eval
+VOICE_PY=<omnivoice env python> VOICE_CKPT=../Part-2/finetune/checkpoints/v1/checkpoint-600 \
+    bash run_final.sh <released_part3_inputs_dir> <pooled_speaker_enrollment.wav> eval
 ```
 Writes `eval/part3/system/<id>.wav` and `eval/part3/baseline/<id>.wav` (`id` = `team_id__item_id`), the rewrites of both,
-and `eval/ref.json`, then checks that every reply has a WAV for both systems. Set `VOICE` once Part 2 freezes its system.
+and `eval/ref.json`, then checks that every reply has a WAV for both systems.
 
 ## 5. Reproduce dev and test results
 
@@ -135,6 +137,18 @@ Every system is compared with the same voice, reference clip, ASR and scorer; on
 | Rules v4 (v3 + Devanagari Hindi words) | 0.867 | 0.758 | 0.870 | 0.710 |
 | Model v6 (Devanagari Hindi labels) | 0.867 | 0.792 | 0.853 | 0.713 |
 
+**With the final voice** (the Part 2 system, `v1/checkpoint-600`; reference `dev_ref/spk.wav`; outputs
+`outputs/*_v1voice_*`). These are the numbers for the frozen system:
+
+| System | Dev hi-en | Dev ta-en | Test hi-en | Test ta-en |
+|---|---|---|---|---|
+| Baseline (`sarvam-m` + Appendix C) | 0.721 | 0.358 | 0.857 | 0.313 |
+| Rules v3 | 0.763 | 0.808 | – | – |
+| **Model v5 + verifier (final)** | **0.813** | **0.808** | **0.857** | **0.740** |
+
+Mixed-language reading with the final voice (hi / ta): dev 0.507 / 0.230 for the baseline against 0.504 / 0.352 for ours;
+test 0.485 / 0.216 against 0.452 / 0.322.
+
 **Other measures**
 
 | | Baseline | Model v5 + verifier |
@@ -164,6 +178,5 @@ Every system is compared with the same voice, reference clip, ASR and scorer; on
 - The answer keys, templates and lexicon were written by the team after seeing the dev and test replies; the
   generator's leakage check finds no shared 4-word sequence, but the data are not fully blind.
 - Tamil is spoken by a voice cloned from a Hindi clip; this is the same for every system.
-- Results use `maya2-native`. With OmniVoice the test baseline scores 0.833 / 0.350 (hi / ta, audio). When Part 2
-  freezes its system, add its backend to `synthesize.py` and re-run section 5's voice steps for baseline, rules v3 and
-  model v5.
+- The first table uses `maya2-native`; the final-voice table above uses the frozen Part 2 system. Rules v3 was not
+  re-run on test with the final voice.

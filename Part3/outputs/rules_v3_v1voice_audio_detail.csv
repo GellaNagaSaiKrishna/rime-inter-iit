@@ -1,0 +1,111 @@
+id,pair,kind,span,strict_ok,lenient_ok
+hi-en-001,hi-en,amount,₹2.5 lakh,1,1
+hi-en-001,hi-en,amount,"₹4,850",1,1
+hi-en-001,hi-en,date,5 tareekh,1,1
+hi-en-001,hi-en,name,Priya,1,1
+hi-en-002,hi-en,id,12951,1,1
+hi-en-002,hi-en,time,6:45,1,1
+hi-en-002,hi-en,id,4521873690,1,1
+hi-en-002,hi-en,name,New Delhi,1,1
+hi-en-003,hi-en,id,AWB 78KX3391,0,0
+hi-en-003,hi-en,trap,the,0,0
+hi-en-004,hi-en,id,rahul.sharma@okicici,0,0
+hi-en-004,hi-en,amount,"₹1,200",1,1
+hi-en-004,hi-en,number,3,1,1
+hi-en-005,hi-en,date,14 November,1,1
+hi-en-005,hi-en,time,11:30,1,1
+hi-en-005,hi-en,name,Venkatesh,1,1
+hi-en-006,hi-en,id,MH 12 AB 4567,1,1
+hi-en-006,hi-en,amount,₹500,1,1
+hi-en-006,hi-en,trap,to,1,1
+hi-en-007,hi-en,amount,"₹15,75,000",1,1
+hi-en-007,hi-en,id,TXN8842,1,1
+hi-en-008,hi-en,number,2,1,1
+hi-en-008,hi-en,trap,Bas,1,1
+hi-en-008,hi-en,trap,main,1,1
+hi-en-009,hi-en,id,6E 2341,1,1
+hi-en-009,hi-en,time,9:05 PM,1,1
+hi-en-009,hi-en,number,22,0,1
+hi-en-009,hi-en,name,Chennai,0,0
+hi-en-010,hi-en,amount,"₹23,400",1,1
+hi-en-010,hi-en,date,30/06/2027,1,1
+hi-en-010,hi-en,name,Lakshmi Iyer,0,0
+hi-en-011,hi-en,id,1800-266-4455,0,0
+hi-en-011,hi-en,trap,is,1,1
+hi-en-012,hi-en,amount,7.25%,1,1
+hi-en-012,hi-en,number,3,1,1
+hi-en-012,hi-en,amount,"₹50,000",1,1
+hi-en-013,hi-en,id,#ORD55120,0,0
+hi-en-013,hi-en,time,4 baje,1,1
+hi-en-013,hi-en,name,Arjun Mehta,1,1
+hi-en-014,hi-en,amount,₹1.2 crore,1,1
+hi-en-014,hi-en,id,27AAPFU0939F1ZV,0,0
+hi-en-015,hi-en,date,15 December,1,1
+hi-en-015,hi-en,time,10,1,1
+hi-en-015,hi-en,time,5,1,1
+hi-en-016,hi-en,id,sneha.k92@gmail.com,0,0
+hi-en-017,hi-en,id,9876,1,1
+hi-en-017,hi-en,number,2-3,1,1
+hi-en-017,hi-en,name,Gopal,1,1
+hi-en-018,hi-en,time,2:15,1,1
+hi-en-018,hi-en,number,47,1,1
+hi-en-018,hi-en,name,Anjali Deshpande,0,1
+hi-en-019,hi-en,amount,"₹3,999",1,1
+hi-en-019,hi-en,date,5th March,1,1
+hi-en-019,hi-en,amount,₹100,1,1
+hi-en-020,hi-en,id,DL1067234567890,1,1
+hi-en-020,hi-en,date,8 January,1,1
+hi-en-020,hi-en,time,9:30 AM,1,1
+ta-en-001,ta-en,amount,₹2.5 lakh,1,1
+ta-en-001,ta-en,amount,"₹4,850",1,1
+ta-en-001,ta-en,date,5-ஆம்,1,1
+ta-en-001,ta-en,name,Kavitha,1,1
+ta-en-002,ta-en,id,12635,1,1
+ta-en-002,ta-en,time,6:45,0,1
+ta-en-002,ta-en,id,4417260938,1,1
+ta-en-002,ta-en,name,Egmore,0,1
+ta-en-003,ta-en,id,AWB 56TR8812,0,0
+ta-en-004,ta-en,id,priya.r@oksbi,0,0
+ta-en-004,ta-en,amount,"₹1,200",0,0
+ta-en-004,ta-en,number,3,1,1
+ta-en-005,ta-en,date,November 14,1,1
+ta-en-005,ta-en,time,11:30,1,1
+ta-en-005,ta-en,name,Subramanian,1,1
+ta-en-006,ta-en,id,TN 09 BX 2231,0,0
+ta-en-006,ta-en,amount,₹500,1,1
+ta-en-007,ta-en,amount,"₹15,75,000",1,1
+ta-en-007,ta-en,id,TXN4471,1,1
+ta-en-008,ta-en,id,6E 5127,0,1
+ta-en-008,ta-en,time,9:15,1,1
+ta-en-008,ta-en,number,22,1,1
+ta-en-008,ta-en,name,Mumbai,1,1
+ta-en-009,ta-en,amount,"₹23,400",0,1
+ta-en-009,ta-en,date,30/06/2027,1,1
+ta-en-009,ta-en,name,Lakshmi Narayanan,1,1
+ta-en-010,ta-en,id,1800-425-1122,1,1
+ta-en-011,ta-en,amount,7.25%,1,1
+ta-en-011,ta-en,number,3,1,1
+ta-en-011,ta-en,amount,"₹50,000",1,1
+ta-en-012,ta-en,id,ORD55120,0,0
+ta-en-012,ta-en,time,4,1,1
+ta-en-012,ta-en,name,Karthik,1,1
+ta-en-013,ta-en,amount,₹1.2 crore,1,1
+ta-en-013,ta-en,id,33AAPFU0939F1ZV,1,1
+ta-en-014,ta-en,date,December 15,1,1
+ta-en-014,ta-en,time,10,1,1
+ta-en-014,ta-en,time,5,1,1
+ta-en-015,ta-en,id,arun.k92@gmail.com,0,0
+ta-en-016,ta-en,time,2:15,1,1
+ta-en-016,ta-en,number,47,1,1
+ta-en-016,ta-en,name,Meenakshi Sundaram,0,1
+ta-en-017,ta-en,amount,"₹3,999",0,0
+ta-en-017,ta-en,date,March 5,1,1
+ta-en-017,ta-en,amount,₹100,1,1
+ta-en-018,ta-en,id,MA1067234567890,1,1
+ta-en-018,ta-en,date,January 8,1,1
+ta-en-018,ta-en,time,9:30 AM,1,1
+ta-en-019,ta-en,id,9876,1,1
+ta-en-019,ta-en,number,2-3,1,1
+ta-en-019,ta-en,name,Ramesh,1,1
+ta-en-020,ta-en,time,4:30,1,1
+ta-en-020,ta-en,time,8,1,1

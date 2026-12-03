@@ -20,7 +20,7 @@ def main():
     from transformers import WhisperForConditionalGeneration, WhisperProcessor
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     proc = WhisperProcessor.from_pretrained(WHISPER, revision=WHISPER_REV)
-    model = WhisperForConditionalGeneration.from_pretrained(WHISPER, revision=WHISPER_REV).to(dev).eval()
+    model = WhisperForConditionalGeneration.from_pretrained(WHISPER, revision=WHISPER_REV).to(dev).float().eval()
     wav, sr = sf.read(a.ref_wav, dtype="float32")
     wav = torch.from_numpy(wav if wav.ndim == 1 else wav.mean(axis=1))
     if sr != 16000:

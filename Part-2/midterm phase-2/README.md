@@ -7,7 +7,7 @@
 | Change | Why |
 |---|---|
 | **Added a harder public dev set: FLEURS** (`google/fleurs`, CC-BY-4.0) | Phase 1's 3 speakers were all male and already at the ceiling, so systems could not be ranked. FLEURS is real read speech, is not gated, and covers hi, ta and en with gender labels. We use 12 speakers (6 female, 6 male; 4 per enrollment language, 21-25 s enrollments), each cloned into 10 parallel sentences in the other two languages: 240 items. IndicVoices-R is better but needs an HF token; it is planned for the next iteration. |
-| **Route 1, Architecture: language-neutral speaker embedding (INLP)** | Phase 1 showed the trade-off sits in Maya3's ECAPA speaker memory. A linear probe predicts the enrollment *language* from that embedding with 99.5% accuracy. INLP (Ravfogel et al. 2020) removes the 6 of 192 directions that predict language (held-out language-ID accuracy falls to 42.5%, chance 39%; gender stays 100%). We feed the projected vector to Maya3 as speaker memory. The weights are unchanged; it is a new speaker conditioning. |
+| **Route 1, Architecture: language-neutral speaker embedding (INLP)** | Phase 1 showed the trade-off sits in maya2-native's ECAPA speaker memory. A linear probe predicts the enrollment *language* from that embedding with 99.5% accuracy. INLP (Ravfogel et al. 2020) removes the 6 of 192 directions that predict language (held-out language-ID accuracy falls to 42.5%, chance 39%; gender stays 100%). We feed the projected vector to maya2-native as speaker memory. The weights are unchanged; it is a new speaker conditioning. |
 | **Route 2, Post-processing: best-of-4 selection** | Sampling varies between seeds. We keep the sample with the highest `ECAPA cosine - MMS CER`. The judges are independent of the official WavLM and Whisper scorers. |
 | **Current system = INLP-3 + best-of-4** | Both routes combined. |
 | **Added an independent ECAPA similarity check; Whisper "ur" counted as "hi"** | So a gain cannot come only from the official scorer, and Hindi is not miscounted as the wrong language. |
@@ -20,7 +20,7 @@ language-ID accuracy within 5 points of chance.
 
 | System | FLEURS Sim. | FLEURS CER | FLEURS wrong-language | Own Sim. | Own CER |
 |---|---|---|---|---|---|
-| Baseline (Maya3 clone) | 0.915 | 0.119 | 38/240 | 0.973 | 0.022 |
+| Baseline (maya2-native clone) | 0.915 | 0.119 | 38/240 | 0.973 | 0.022 |
 | INLP-3 only | 0.882 | 0.073 | 8/240 | 0.973 | 0.020 |
 | **Current (INLP-3 + best-of-4)** | 0.888 | **0.059** (-50%) | **5/240** (-87%) | 0.972 | **0.018** |
 | ICL-only (no speaker memory) | 0.842 | 0.047 | 2/240 | 0.960 | 0.022 |
@@ -44,7 +44,7 @@ The plan is in the report.
 | `run_phase2.sh` | the whole pipeline: `bash run_phase2.sh <fleurs> <own wav> <transcripts.csv> <work dir>` |
 | `build_dev.py` | dev manifest (FLEURS test + own 60 items) |
 | `inlp.py` | ECAPA language probe and INLP projection (`inlp.npz`, `inlp_stats.json`) |
-| `synth2.py` | Maya3 synthesis for all systems (same seeds and prompts) |
+| `synth2.py` | maya2-native synthesis for all systems (same seeds and prompts) |
 | `rerank2.py` | best-of-4 selection |
 | `eval2.py` | official measures, ECAPA, language ID, accent errors, bootstrap tests |
 | `categories.py` | error categories and `results_part2.csv` (rows for the team results.csv) |

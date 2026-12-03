@@ -11,4 +11,4 @@ onnxruntime               # IndicConformer ASR
 indic-transliteration==2.3.82
 rapidfuzz>=3.9
 huggingface_hub
-# voice: separate Python 3.12 env with maya2-native (see README section 3)
+# voice: separate env with omnivoice==0.2.1 and torch 2.8 (the Part 2 system); maya2-native only for earlier results

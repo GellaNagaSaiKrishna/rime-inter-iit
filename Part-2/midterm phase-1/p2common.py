@@ -42,14 +42,19 @@ def load_16k(path):
     return torchaudio.functional.resample(wav, sr, 16000) if sr != 16000 else wav
 
 
+# Pinned revisions (the same ones frozen in the Part 4 block of freeze.txt)
+WHISPER_REV = "06f233fe06e710322aca913c1bc4249a0d71fce1"  # openai/whisper-large-v3
+WAVLM_REV = "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"  # microsoft/wavlm-base-plus-sv
+
+
 class Whisper:
     """openai/whisper-large-v3, the organizers' intelligibility model (Rime.pdf, Part 2 table).
     Language is forced to the target language, as an evaluator that knows the target would do."""
     def __init__(self, batch_size=8):
         from transformers import WhisperForConditionalGeneration, WhisperProcessor
-        self.proc = WhisperProcessor.from_pretrained("openai/whisper-large-v3")
+        self.proc = WhisperProcessor.from_pretrained("openai/whisper-large-v3", revision=WHISPER_REV)
         self.model = WhisperForConditionalGeneration.from_pretrained(
-            "openai/whisper-large-v3", dtype=torch.float16).to(DEVICE).eval()
+            "openai/whisper-large-v3", revision=WHISPER_REV, dtype=torch.float16).to(DEVICE).eval()
         self.bs = batch_size
 
     @torch.no_grad()
@@ -67,8 +72,8 @@ class WavLMSV:
     """microsoft/wavlm-base-plus-sv x-vector cosine, the organizers' speaker-similarity model."""
     def __init__(self):
         from transformers import AutoFeatureExtractor, WavLMForXVector
-        self.fe = AutoFeatureExtractor.from_pretrained("microsoft/wavlm-base-plus-sv")
-        self.model = WavLMForXVector.from_pretrained("microsoft/wavlm-base-plus-sv").to(DEVICE).eval()
+        self.fe = AutoFeatureExtractor.from_pretrained("microsoft/wavlm-base-plus-sv", revision=WAVLM_REV)
+        self.model = WavLMForXVector.from_pretrained("microsoft/wavlm-base-plus-sv", revision=WAVLM_REV).to(DEVICE).eval()
 
     @torch.no_grad()
     def embed(self, path):

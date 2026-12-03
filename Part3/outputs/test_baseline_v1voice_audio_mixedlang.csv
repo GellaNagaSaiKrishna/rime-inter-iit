@@ -1,0 +1,4 @@
+system,pair,n_replies,mixed_language_reading,translated_rate
+test_baseline_v1voice_audio,hi-en,50,0.485,0.42
+test_baseline_v1voice_audio,ta-en,50,0.2157,0.9
+test_baseline_v1voice_audio,all,100,0.3504,0.66

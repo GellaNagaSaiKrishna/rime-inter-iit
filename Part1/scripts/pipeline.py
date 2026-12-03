@@ -2,7 +2,7 @@
 Part 1 pipeline (Maithili): Vaani pool -> pipeline_manifest.csv.
 
     python Part1/scripts/pipeline.py run        # stages 1-4 on the untranscribed pool (GPU, HF_TOKEN)
-    python Part1/scripts/pipeline.py build      # stage 5: write outputs/manifests/pipeline_manifest.csv (CPU)
+    python Part1/scripts/pipeline.py build      # write outputs/manifests/pipeline_manifest.csv (CPU)
     python Part1/scripts/pipeline.py sample --seed N --out DIR   # Appendix A: 200 pairs from each manifest
 
 Pipeline 1 (transcribed pool): the OP2 rule below on outputs/pair_diagnostics.parquet, which holds
@@ -14,7 +14,8 @@ Pipeline 2 (untranscribed pool), resumable stages cached in UNTRANSCRIBED_WORK_D
 4. Selection: consensus CER <= 0.40, CTC posterior mean >= 0.90, >= 4 words, >= 1 distinctive
    Maithili marker, no Hindi auxiliaries or copulas; lowest CER first up to TARGET_HOURS.
    The Conformer hypothesis is the transcript.
-5. Build: Pipeline 1 rows (unchanged baseline rows) + stage 4 rows, sorted by pair_id.
+5. Build: the frozen manifest is Pipeline 1 alone (the data our final voice was trained on).
+   build --with-untranscribed adds the stage 4 rows (8,346 pairs; an experiment, not frozen).
 audio_sha256 is always the SHA-256 of the WAV file's bytes.
 """
 
@@ -312,10 +313,12 @@ def pipeline1_rows(baseline: pd.DataFrame) -> pd.DataFrame:
     return baseline[baseline["pair_id"].isin(keep)]
 
 
-def run_stage5_build(verify_audio: bool) -> None:
+def run_stage5_build(verify_audio: bool, with_untranscribed: bool) -> None:
     baseline = pd.read_csv(BASELINE_MANIFEST, dtype=str, keep_default_na=False)
     p1 = pipeline1_rows(baseline)
     p2 = pd.read_csv(UNTRANSCRIBED_GOLD, dtype=str, keep_default_na=False)
+    if not with_untranscribed:
+        p2 = p2.iloc[0:0]
     assert not set(p1["audio_sha256"]) & set(p2["audio_sha256"]), "audio in both pipelines"
     out = pd.concat([p1, p2])[COLUMNS].sort_values("pair_id", kind="stable").reset_index(drop=True)
     check_manifest(baseline, "baseline")
@@ -325,9 +328,9 @@ def run_stage5_build(verify_audio: bool) -> None:
             bad = [r.pair_id for r in df.itertuples() if file_sha256(resolve_audio(r.audio_path)) != r.audio_sha256]
             assert not bad, f"{name}: {len(bad)} audio hash mismatches, e.g. {bad[:3]}"
             print(f"[Stage 5] {name}: all {len(df)} audio hashes match")
-    sha = write_manifest(out, PIPELINE_MANIFEST)
+    sha = write_manifest(out, PIPELINE_MANIFEST if not with_untranscribed else MANIFESTS / "pipeline_manifest_with_untranscribed.csv")
     print(f"[Stage 5] Pipeline 1: {len(p1)} | Pipeline 2: {len(p2)} | total {len(out)}")
-    print(f"pipeline_manifest.csv          {sha}")
+    print(f"pipeline manifest              {sha}")
     print(f"baseline_pipeline_manifest.csv {file_sha256(BASELINE_MANIFEST)}")
 
 
@@ -376,6 +379,8 @@ def main():
     sub.add_parser("run", help="stages 1-4 on the untranscribed pool (GPU)")
     b = sub.add_parser("build", help="stage 5: write pipeline_manifest.csv")
     b.add_argument("--verify-audio", action="store_true", help="hash every audio file of both manifests")
+    b.add_argument("--with-untranscribed", action="store_true",
+                   help="also add Pipeline 2 (writes pipeline_manifest_with_untranscribed.csv; not frozen)")
     sm = sub.add_parser("sample", help="Appendix A sample of 200 pairs per manifest")
     sm.add_argument("--seed", type=int, required=True)
     sm.add_argument("--out", type=Path, required=True)
@@ -391,7 +396,7 @@ def main():
         run_stage4_select_and_export(s3_df)
         print(f"Copy {WORK_DIR}/untranscribed_gold_7h.csv to {UNTRANSCRIBED_GOLD}, then run `build`.")
     elif args.cmd == "build":
-        run_stage5_build(args.verify_audio)
+        run_stage5_build(args.verify_audio, args.with_untranscribed)
     else:
         run_sample(args.seed, args.out)
 

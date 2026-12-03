@@ -26,6 +26,37 @@ After the seed is released, sample 200 pairs from each manifest with Appendix A:
 python Part1/scripts/pipeline.py sample --seed <published seed> --out <outputs dir>/part1
 ```
 
+## Part 2: cross-lingual voice cloning (and the Maithili voice)
+
+Download the two frozen OmniVoice fine-tunes (our system `v1`, and the Part 1 voice-gain baseline) and check their hashes
+(details and links in `Part-2/finetune/README.md`):
+
+```
+V1_URL=<link> BASELINE_URL=<link> bash Part-2/finetune/fetch_checkpoints.sh
+```
+
+Synthesize the released Part 2 inputs with our system and with the baseline (stock OmniVoice), from the OmniVoice env
+(omnivoice 0.2.1):
+
+```
+python "Part-2/midterm phase-2/build_dev.py" --test-sets <released inputs>/part2/<team> [...] --out eval_manifest.csv
+python "Part-2/midterm phase-2/synth2.py" --backend omnivoice --checkpoint Part-2/finetune/checkpoints/v1/checkpoint-600 --manifest eval_manifest.csv --out <outputs dir>
+python "Part-2/midterm phase-2/synth2.py" --backend omnivoice --manifest eval_manifest.csv --out <outputs dir>
+```
+
+Part 1 voice gain: `build_dev.py --voice-test <sentences.csv> <speaker set dir> <speaker_id>`, then `synth2.py` with
+`--checkpoint .../v1/checkpoint-600` (ours) and `.../baseline/checkpoint-600` (baseline).
+
+## Part 3: facts, names and mixed-language replies
+
+```
+bash Part3/fetch_adapter.sh
+VOICE_PY=<omnivoice env python> VOICE_CKPT=Part-2/finetune/checkpoints/v1/checkpoint-600 \
+    bash Part3/run_final.sh <released part3 inputs> <pooled speaker enrollment.wav> <out dir>
+```
+
+Details, dev and test results: `Part3/README.md`.
+
 ## Part 4: automatic evaluator (Hindi, Tamil)
 
 Score a set (manifest in the official input format) with our evaluator and with the baseline:

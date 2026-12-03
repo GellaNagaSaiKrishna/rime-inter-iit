@@ -1,8 +1,8 @@
 {
   "pipeline_manifest": "outputs/manifests/pipeline_manifest.csv",
-  "pipeline_manifest_sha256": "c50dff2484832dd39d3f86842776c94039de4c8f92d06a4832c020fec6bd5c5d",
-  "pipeline_manifest_clips": 8346,
-  "pipeline_manifest_hours": 14.95,
+  "pipeline_manifest_sha256": "d0b904cdf8d988d17435d71a656ee324bfa3d00f3d98cd53e0b978f67dc4d79a",
+  "pipeline_manifest_clips": 4338,
+  "pipeline_manifest_hours": 7.56,
   "baseline_manifest": "references/original/baseline_artifacts/baseline_pipeline_manifest.csv",
   "baseline_manifest_sha256": "a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d",
   "baseline_manifest_clips": 10031,
@@ -17,7 +17,8 @@
   "pipeline2_untranscribed": {
     "rule": "Stage 1 clean 4-10 s speech + Stage 2 MMS-LID hin <= 0.15 + Stage 3 MMS-1B-all (mai) vs IndicConformer (mai) consensus CER <= 0.40 & CTC posterior mean >= 0.90 + Stage 4 >= 1 distinctive Maithili marker, no Hindi auxiliaries or copulas (HINDI_COPULA_RE); transcript = IndicConformer hypothesis",
     "clips": 4008,
-    "hours": 7.39
+    "hours": 7.39,
+    "status": "experiment, not in the frozen manifest; build --with-untranscribed gives 8,346 pairs, sha256 c50dff2484832dd39d3f86842776c94039de4c8f92d06a4832c020fec6bd5c5d"
   },
   "dev_audit_batch1": {
     "eval_n_reviewed": 196,

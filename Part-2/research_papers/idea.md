@@ -5,7 +5,7 @@ paper, the first section explains what the paper does and the second says what w
 
 Our current state, as context for every "what we can do" section:
 
-- **Model:** Maya3 (`maya-research/maya2-native`), a codec language model. It clones a voice with two conditioning
+- **Model:** maya2-native (`maya-research/maya2-native`), a codec language model. It clones a voice with two conditioning
   paths: an in-context audio prompt and an ECAPA speaker embedding.
 - **Baseline:** already at the real-recording ceiling on our 3 speakers.
 - **Main finding:** the speaker embedding carries identity, but it also costs Hindi intelligibility. Removing it
@@ -16,12 +16,12 @@ Our current state, as context for every "what we can do" section:
 | # | Paper | Venue | File | Role for us |
 |---|---|---|---|---|
 | 1 | Learning to Speak Fluently in a Foreign Language | Interspeech 2019 | `01_Zhang2019_...pdf` | adversarial speaker-language disentanglement |
-| 2 | VALL-E X | arXiv 2023 | `02_VALL-E_X_...pdf` | the closest architecture to Maya3; language-ID accent control |
+| 2 | VALL-E X | arXiv 2023 | `02_VALL-E_X_...pdf` | the closest architecture to maya2-native; language-ID accent control |
 | 3 | YourTTS | ICML 2022 | `03_YourTTS_...pdf` | speaker-embedding zero-shot; fine-tuning with under 1 min of speech |
 | 4 | XTTS | Interspeech 2024 | `04_XTTS_...pdf` | a multilingual zero-shot design and alternative baseline |
 | 5 | F5-TTS | arXiv 2024 | `05_F5-TTS_...pdf` | a non-autoregressive alternative (the base of IndicF5) |
 | 6 | kNN-VC | Interspeech 2023 | `06_kNN-VC_...pdf` | Post-processing route: voice conversion |
-| 7 | ECAPA-TDNN | Interspeech 2020 | `07_ECAPA-TDNN_...pdf` | the speaker encoder Maya3 conditions on |
+| 7 | ECAPA-TDNN | Interspeech 2020 | `07_ECAPA-TDNN_...pdf` | the speaker encoder maya2-native conditions on |
 | 8 | INLP (Null It Out) | ACL 2020 | `08_INLP_...pdf` | the tool for removing language from the speaker embedding |
 | 9 | LoRA | ICLR 2022 | `09_LoRA_...pdf` | cheap, frozen adaptation (Maithili, conditioning adapter) |
 | 10 | IndicVoices-R | NeurIPS 2024 (Datasets) | `10_IndicVoices-R_...pdf` | public Indian multi-speaker data for training and dev |
@@ -50,13 +50,13 @@ all training languages, in either a native or a foreign accent, chosen by the la
 
 ### What we can do in our project
 This is the clearest prior example of the Architecture route in the problem statement: separate "who is speaking"
-from "which language's sounds". Our ablation showed the same entanglement inside Maya3. The ECAPA speaker memory
+from "which language's sounds". Our ablation showed the same entanglement inside maya2-native. The ECAPA speaker memory
 carries identity but also something that hurts Hindi pronunciation, because removing it lowered Hindi CER from 0.038
 to 0.026.
 
 We can borrow the adversarial idea directly, in a cheap form that fits our compute and data:
 
-1. Freeze Maya3 and insert a small trainable adapter between the ECAPA embedding and the speaker-memory input.
+1. Freeze maya2-native and insert a small trainable adapter between the ECAPA embedding and the speaker-memory input.
 2. Train the adapter with two losses:
    - a speaker loss that keeps the adapted embedding close to the original for the same speaker;
    - an adversarial language classifier, through gradient reversal, that tries to predict the language of the clip
@@ -71,7 +71,7 @@ The experiment is a direct comparison: baseline, INLP-projected embedding, and a
 the same items with WavLM-SV and Whisper CER and placed on a similarity-versus-CER Pareto curve. The hypothesis is
 that removing language information from the speaker path lowers target-language CER at equal similarity. This
 paper's success with Tacotron is the reason to expect it to work, and our ablation is the evidence that the problem
-exists in Maya3.
+exists in maya2-native.
 
 ---
 
@@ -97,7 +97,7 @@ accent problem and can be used to control it. Experiments on English and Chinese
 speech from a single source-language utterance while keeping the speaker's voice.
 
 ### What we can do in our project
-Maya3 belongs to the same family. It is a codec language model (Mimi codec) that takes an in-context audio prompt
+maya2-native belongs to the same family. It is a codec language model (Mimi codec) that takes an in-context audio prompt
 in the reference language and tags the target span with a language token, so VALL-E X is the closest published
 description of how our baseline works. Our pre-registered hypothesis H1 came from this paper: the audio prompt
 should leak the source language's accent. Our ablation did not support it on our data. Dropping the audio prompt did
@@ -106,7 +106,7 @@ the report should cite VALL-E X when stating it.
 
 Three concrete uses:
 
-1. **Language-tag strength.** VALL-E X shows the language ID controls accent. Maya3 already has a language tag, so
+1. **Language-tag strength.** VALL-E X shows the language ID controls accent. maya2-native already has a language tag, so
    we can test whether repeating or emphasising the target tag in the prompt lowers CER for hard pairs such as Tamil
    speaker to Hindi. This is cheap and changes no weights.
 2. **Prompt language choice.** Our enrollment is one language only, but we can test prompting with only the part of
@@ -143,14 +143,14 @@ The results:
 
 ### What we can do in our project
 YourTTS is the main reference for speaker-embedding conditioning, which is exactly the path our ablation identified
-as the one carrying both identity and the intelligibility cost. Three ideas transfer to Maya3:
+as the one carrying both identity and the intelligibility cost. Three ideas transfer to maya2-native:
 
 1. **Speaker consistency loss.** If we train an adapter on the speaker path (paper 1 or 8), we should add a YourTTS
    style consistency term: the ECAPA embedding of generated speech should match the reference. This stops the
    language-removal step from also removing identity. We must use ECAPA or another encoder for this loss, not WavLM,
    because WavLM-SV is the official scorer.
 2. **Low-resource language from one speaker.** YourTTS learned a new language from a single-speaker dataset and still
-   cloned other voices into it. That is our Maithili situation: Maya3 has no Maithili, and Part 1 will produce a few
+   cloned other voices into it. That is our Maithili situation: maya2-native has no Maithili, and Part 1 will produce a few
    hours from a limited pool. It supports fine-tuning Maithili with LoRA (paper 9) and then cloning zero-shot into
    it.
 3. **Short adaptation.** YourTTS fine-tunes with under a minute of speech. The rules allow adaptation if it is frozen
@@ -191,10 +191,10 @@ XTTS matters to us in three ways:
    part of the report. It also confirms the gap our project addresses: open multilingual cloners are weakest on
    Indian languages.
 2. **A partial comparison point.** XTTS-v2 supports Hindi and English. Running it on our Hindi and English items
-   (not Tamil) with the same evaluation gives evidence that Maya3 is the stronger baseline, which judges may ask for.
+   (not Tamil) with the same evaluation gives evidence that maya2-native is the stronger baseline, which judges may ask for.
    It costs about an hour on our GPU.
 3. **Design lessons for low-resource languages.** XTTS describes how to add languages with unbalanced data. The same
-   problem appears when we add Maithili to Maya3 from a few hours of Part 1 data. We can follow its practice of
+   problem appears when we add Maithili to maya2-native from a few hours of Part 1 data. We can follow its practice of
    balancing language sampling during fine-tuning, so Maithili does not get drowned out and Hindi does not get
    forgotten. Forgetting matters here because Hindi is both a target language and the closest relative of Maithili.
 
@@ -223,19 +223,19 @@ natural and expressive zero-shot voice cloning, seamless code-switching and spee
 released. AI4Bharat's IndicF5 is built on this architecture for Indian languages.
 
 ### What we can do in our project
-F5-TTS is the main alternative to the Maya3 family, so it is useful in two ways:
+F5-TTS is the main alternative to the maya2-native family, so it is useful in two ways:
 
 1. **A second model family for the comparison.** Our conclusions about where language leaks are currently about one
    autoregressive codec LM. IndicF5 (F5-TTS trained on Indian languages) covers Hindi and Tamil, though not English.
    Running it on our Hindi and Tamil items checks whether the identity-versus-intelligibility trade-off we found is
-   specific to Maya3 or general. If the trade-off also appears in a flow-matching model, our lead contribution becomes
+   specific to maya2-native or general. If the trade-off also appears in a flow-matching model, our lead contribution becomes
    a more general claim.
-2. **Prompt-transcript sensitivity.** F5-TTS, like Maya3, needs the transcript of the reference audio, because the
+2. **Prompt-transcript sensitivity.** F5-TTS, like maya2-native, needs the transcript of the reference audio, because the
    reference is part of the sequence being infilled. We found that Whisper mis-transcribes our Hindi and Tamil
    enrollment, and these errors enter the prompt. F5-TTS gives a second model on which to measure how much prompt
    transcript errors hurt, and whether a better Indic ASR fixes it.
 3. **Speed and code-switching.** F5-TTS reports code-switching ability, which matters for Part 3 (mixed Hindi-English
-   and Tamil-English text in one cloned voice). If Maya3 struggles with code-mixed text, F5-style models are the
+   and Tamil-English text in one cloned voice). If maya2-native struggles with code-mixed text, F5-style models are the
    fallback to evaluate.
 
 We would not switch models before the freeze without clear evidence, but IndicF5 is the strongest candidate for a
@@ -262,7 +262,7 @@ as more reference audio becomes available. Code and models are released.
 
 ### What we can do in our project
 kNN-VC is the most practical candidate for the Post-processing route: generate with a strong native-speaker voice,
-then convert it to the target speaker. Our data already motivates this route. The Maya3 preset native voice had the
+then convert it to the target speaker. Our data already motivates this route. The maya2-native preset native voice had the
 best intelligibility of all systems (CER 0.018) but sounds like someone else (similarity 0.918). Converting it with
 the enrollment clip as reference could keep the native pronunciation and restore identity.
 
@@ -298,7 +298,7 @@ ECAPA-TDNN clearly outperformed earlier TDNN systems on the VoxCeleb test sets a
 Recognition Challenge, and it became a standard speaker encoder, available in SpeechBrain.
 
 ### What we can do in our project
-ECAPA-TDNN is not just a reference for us. It is inside our model. Maya3 computes a SpeechBrain ECAPA embedding of
+ECAPA-TDNN is not just a reference for us. It is inside our model. maya2-native computes a SpeechBrain ECAPA embedding of
 the reference clip and turns it into the speaker memory that conditions generation, the `spk` part of `icl_spk`. Our
 key finding is about this vector: it carries identity, and removing it lowers Hindi CER. Understanding what ECAPA
 encodes is therefore central.
@@ -339,7 +339,7 @@ it is cheap, transparent and easy to apply at inference.
 
 ### What we can do in our project
 INLP is our planned tool for the lead contribution, the language-neutral speaker embedding. The protected attribute
-becomes the language of the clip, and the representation is the 192-dimensional ECAPA embedding that Maya3 uses as
+becomes the language of the clip, and the representation is the 192-dimensional ECAPA embedding that maya2-native uses as
 speaker memory.
 
 1. **Collect** ECAPA embeddings of many speakers in Hindi, Tamil and English (and other Indian languages) from public
@@ -381,9 +381,9 @@ weights after training. Different LoRA modules can also be kept and swapped for 
 frozen base model. The paper releases a PyTorch package.
 
 ### What we can do in our project
-Maya3's backbone is a Transformer language model (it builds on Qwen3), so LoRA applies directly. We have two uses:
+maya2-native's backbone is a Transformer language model (it builds on Qwen3), so LoRA applies directly. We have two uses:
 
-1. **Teach Maya3 Maithili (required).** Maya3 has no Maithili, and the problem statement requires training the
+1. **Teach maya2-native Maithili (required).** maya2-native has no Maithili, and the problem statement requires training the
    Part 2 system on Part 1's data. The voice-gain test needs two identically trained versions: one on our pipeline
    manifest, one on the baseline manifest.
    - LoRA keeps this cheap enough to run twice on one RTX 5090 with the same seeds, steps and settings.

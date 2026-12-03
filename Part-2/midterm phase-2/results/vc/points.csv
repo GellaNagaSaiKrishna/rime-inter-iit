@@ -1,0 +1,10 @@
+set,system,points_raw,points_official
+fleurs,omnivoice_k0,3.2634,
+fleurs,omnivoice_native_k0,2.9056,
+fleurs,omnivoice_native+openvoice_k0,2.9642,
+fleurs,omnivoice_native+knnvc_k0,2.5739,
+fleurs,omnivoice+openvoice_k0,3.1241,
+fleurs,omnivoice_native_closest_k0,2.9135,
+fleurs,omnivoice_native_closest+openvoice_k0,2.9571,
+own,omnivoice_k0,3.4364,3.5
+own,omnivoice+openvoice_k0,3.4223,3.4994

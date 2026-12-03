@@ -6,3 +6,4 @@ Part3/answers/
 Part3/inputs/
 Part3/check/
 *.mp3
+.env

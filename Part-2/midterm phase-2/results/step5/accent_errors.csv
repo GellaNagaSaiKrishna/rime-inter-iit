@@ -1,0 +1,15 @@
+set,system,target_lang,errors,opportunities
+fleurs,fleurs_native_ref_k0,hi,32,200
+fleurs,fleurs_native_ref_k0,ta,24,40
+fleurs,omnivoice_k0,hi,17,200
+fleurs,omnivoice_k0,ta,5,40
+fleurs,omnivoice_native_k0,hi,22,200
+fleurs,omnivoice_native_k0,ta,6,40
+own,omnivoice_k0,hi,4,61
+own,omnivoice_k0,ta,1,11
+own,omnivoice_short_enroll_k0,hi,3,61
+own,omnivoice_short_enroll_k0,ta,2,11
+own,omnivoice_target_lang_k0,hi,3,61
+own,omnivoice_target_lang_k0,ta,2,11
+own,real,hi,19,61
+own,real,ta,4,11
