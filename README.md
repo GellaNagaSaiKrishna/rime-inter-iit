@@ -12,6 +12,20 @@ export HF_HOME=<disk with ~20 GB free>
 All Hugging Face models are pinned to exact revisions (`Part4/common/hf.py`, `Part4/naturalness/ridge.py`);
 `freeze.txt` lists the SHA-256 of every checkpoint.
 
+## Part 1: data pipeline (Maithili)
+
+Rebuild the frozen `pipeline_manifest.csv` and print both manifest hashes (details in `Part1/README.md`):
+
+```
+python Part1/scripts/pipeline.py build
+```
+
+After the seed is released, sample 200 pairs from each manifest with Appendix A:
+
+```
+python Part1/scripts/pipeline.py sample --seed <published seed> --out <outputs dir>/part1
+```
+
 ## Part 4: automatic evaluator (Hindi, Tamil)
 
 Score a set (manifest in the official input format) with our evaluator and with the baseline:

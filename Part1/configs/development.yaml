@@ -1,0 +1,15 @@
+# Development Pipeline Configuration (Stage 0 - Environment & Drive Inspection)
+environment:
+  local_root: "Part1"
+  colab_mount: "/content/drive"
+  drive_workspace_candidates:
+    - "/content/drive/MyDrive/Rime"
+    - "/content/drive/MyDrive/Rime/part1"
+    - "/content/drive/MyDrive/Part1"
+    - "/content/drive/MyDrive"
+
+verification:
+  audit_sample_size: 100
+  random_seed: 42
+  strict_hash_check: true
+  verify_wav_headers: true

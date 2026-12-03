@@ -1,0 +1,35 @@
+{
+  "pipeline_manifest": "outputs/manifests/pipeline_manifest.csv",
+  "pipeline_manifest_sha256": "c50dff2484832dd39d3f86842776c94039de4c8f92d06a4832c020fec6bd5c5d",
+  "pipeline_manifest_clips": 8346,
+  "pipeline_manifest_hours": 14.95,
+  "baseline_manifest": "references/original/baseline_artifacts/baseline_pipeline_manifest.csv",
+  "baseline_manifest_sha256": "a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d",
+  "baseline_manifest_clips": 10031,
+  "pipeline1_transcribed": {
+    "operating_point": "OP2_DistinctiveOrCleanUND",
+    "rule": "(((maithili_distinctive_hits >= 1) & (lexical_marker_ratio >= 0.55) & (hindi_aux_marker_hits == 0)) | ((text_lid_pred == \"und\") & (~has_hindi_surface) & (audio_lid_hin_prob <= 0.20) & (asr_cer <= 0.45))) & (speech_frame_ratio >= 0.50) & (clipping_fraction <= 0.001)",
+    "has_hindi_surface": "transcript matches HINDI_SURFACE_RE in scripts/pipeline.py",
+    "clips": 4338,
+    "hours": 7.5615,
+    "yield": 0.4325
+  },
+  "pipeline2_untranscribed": {
+    "rule": "Stage 1 clean 4-10 s speech + Stage 2 MMS-LID hin <= 0.15 + Stage 3 MMS-1B-all (mai) vs IndicConformer (mai) consensus CER <= 0.40 & CTC posterior mean >= 0.90 + Stage 4 >= 1 distinctive Maithili marker, no Hindi auxiliaries or copulas (HINDI_COPULA_RE); transcript = IndicConformer hypothesis",
+    "clips": 4008,
+    "hours": 7.39
+  },
+  "dev_audit_batch1": {
+    "eval_n_reviewed": 196,
+    "eval_n_resolved": 192,
+    "retained": 89,
+    "baseline_ps_precision": 0.7656,
+    "pipeline_ps_precision": 0.9775,
+    "pipeline_ps_ci95": [
+      0.9217,
+      0.9938
+    ],
+    "baseline_strict_precision": 0.599,
+    "pipeline_strict_precision": 0.8202
+  }
+}
