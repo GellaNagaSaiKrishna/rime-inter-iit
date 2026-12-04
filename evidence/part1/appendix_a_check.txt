@@ -1,0 +1,8 @@
+# Independent Appendix A check of outputs/part1/pairs/part1_sampled_pairs.csv (not using the frozen sampler)
+# manifests from code commit 43128ae (sha256 as in freeze.txt):
+d0b904cdf8d988d17435d71a656ee324bfa3d00f3d98cd53e0b978f67dc4d79a  pipeline_manifest.csv
+a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d  baseline_pipeline_manifest.csv
+# command: python evidence/part1/check_appendix_a.py SEED.txt pipeline_manifest.csv baseline_pipeline_manifest.csv outputs/part1/pairs/part1_sampled_pairs.csv
+pipeline: manifest 4338 pairs | submitted 200 | expected 200 | same set: True | same order: True | transcript+audio_sha match manifest: True
+baseline: manifest 10031 pairs | submitted 200 | expected 200 | same set: True | same order: True | transcript+audio_sha match manifest: True
+SEED 20261203 | RESULT: PASS
