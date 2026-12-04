@@ -1,0 +1,7 @@
+{
+ "ref_wav": "/home/rime/vedant/outputs/part3/speaker/5709_spk2.wav",
+ "ref_text": "On Sunday afternoon, the family usually sits together in the garden, drinking tea and talking about the week. The weather was pleasant and a light breeze moved the leaves while children played football nearby.",
+ "ref_lang": "en",
+ "whisper_language": "en",
+ "asr": "openai/whisper-large-v3@06f233fe06e710322aca913c1bc4249a0d71fce1"
+}

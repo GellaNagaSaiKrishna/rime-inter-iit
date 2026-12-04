@@ -1,0 +1,57 @@
+wrote /mnt/HDD/rime/p3run/eval/inputs.jsonl: 50 replies {'hi-en': 25, 'ta-en': 25}
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+wrote /mnt/HDD/rime/p3run/eval/system_rewrites.jsonl: 50 replies, model output kept for 32 (64%), rules fallback for 18; median 0.16 s per reply (batched)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+{'ref_wav': '/home/rime/vedant/outputs/part3/speaker/5709_spk2.wav', 'ref_text': 'On Sunday afternoon, the family usually sits together in the garden, drinking tea and talking about the week. The weather was pleasant and a light breeze moved the leaves while children played football nearby.', 'ref_lang': 'en', 'whisper_language': 'en', 'asr': 'openai/whisper-large-v3@06f233fe06e710322aca913c1bc4249a0d71fce1'}
+8511__hi-en-14 4.282
+6522__hi-en_10 0.568
+9984__hi_017 0.569
+8511__hi-en-44 0.933
+4860__hi_en_019 0.59
+1960__HI065 0.769
+6522__hi-en_39 0.697
+5709__hi-en-003 0.779
+7669__hi-en-027 0.584
+5624__hien-008 0.775
+2152__h_49 0.596
+2259__hien_045 0.587
+5709__hi-en-024 0.979
+7669__hi-en-022 0.587
+8914__HE_019 0.545
+5709__hi-en-015 0.814
+5624__hien-043 0.785
+7669__hi-en-041 0.771
+1960__HI091 0.682
+9309__R012 0.803
+7669__hi-en-010 0.607
+5624__hien-049 0.763
+9309__R055 0.811
+3962__rep_hi_026 0.606
+9984__hi_044 0.607
+9984__ta_019 0.758
+6522__ta-en_06 1.08
+9984__ta_039 0.671
+5624__taen-018 0.796
+2152__t_35 0.762
+8511__ta-en-30 0.818
+4860__ta_en_035 0.758
+1960__TA062 0.834
+1960__TA078 0.755
+2152__t_30 0.673
+8511__ta-en-3 0.812
+1960__TA106 0.765
+2259__taen_004 0.903
+7114__P3-T027 0.547
+2152__t_07 0.606
+5709__ta-en-029 1.413
+8511__ta-en-23 0.895
+6522__ta-en_04 0.824
+7669__ta-en-005 0.83
+9309__R046 0.805
+7669__ta-en-029 0.604
+4860__ta_en_049 0.582
+3962__rep_ta_008 0.606
+5624__taen-047 0.994
+4860__ta_en_012 0.593
+SYSTEM_DONE
