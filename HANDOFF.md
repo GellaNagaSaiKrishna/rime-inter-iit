@@ -24,6 +24,7 @@ State on 4 Dec 2026, 22:45 IST. Read this first if you pick up the end-term run.
 | What | Path |
 |---|---|
 | Released inputs (original, untouched) | `/home/rime/vedant/outputs/` (`TEAM_3089_inputs.zip` unpacked; seed `20261203`) |
+| Guidelines and report (copy of `/home/rime/vedant/report`) | `/mnt/HDD/rime/vedant-repos/report/`: `org-guidelines/` (problem statement, `Rime EndTerm Submission Guidelines.pdf`, `Rime End-Term Instructions for Teams.pdf`, Q&A), `final-report/` (branch `report`) |
 | Working folder per instructions (`corpus/` next to the package) | `/mnt/HDD/rime/endterm_work/` (corpus from the Drive link, 2.09 GB, all Part 4 paths verified) |
 | Code used for the run | `/mnt/HDD/rime/vedant-repos/frozen/`, branch `endterm-run` (pushed to origin) |
 | Outputs, evidence, viewer, this file | `/mnt/HDD/rime/vedant-repos/outputs/`, branch `outputs` (orphan, pushed to origin) |
@@ -98,7 +99,7 @@ Write the measurements to `evidence/` (for `evaluation.zip`). Existing scorers t
 2. `endterm-run` and `outputs` pushed to origin (4 Dec). Repo must stay private: outputs contain other teams' inputs
    and clones of pooled speakers' voices, so never publish.
 3. `code.zip` = `git archive` of `endterm-run` (frozen + new files). `evaluation.zip` = `evidence/` + the measurements.
-4. Final report draft: `/home/rime/vedant/report/final-report`, branch `report`, committed `69a0144`, not pushed.
+4. Final report draft: `/home/rime/vedant/report/final-report` (copy in `/mnt/HDD/rime/vedant-repos/report/final-report`), branch `report`, committed `69a0144`, not pushed. Edit one of the two, not both.
 
 ## Other context
 
