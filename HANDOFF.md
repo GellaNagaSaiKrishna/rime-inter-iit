@@ -99,3 +99,9 @@ Done and checked against the released ID lists: Part 1 (400 pairs + 30/30), Part
 - The internet link here is ~11 MB/s; Hugging Face Xet downloads stalled, plain HTTP (`HF_HUB_DISABLE_XET=1`) works.
 - In shell commands, do not `pkill -f <pattern>` with a pattern that also appears in your own command line: it kills
   the shell running it. Kill by PID from `ps` instead.
+
+## outputs.zip (built 4 Dec 22:30)
+
+- `outputs.zip`: 713 files, 168 MB; SHA-256 `9aa66254acb52abd87a13be2cdd46f7be893d3fa1ae95246df4534a555320380` (in `outputs_hash.txt`).
+- Built from outputs branch commit `e3372f7` with `make_outputs_zip.sh`; every file checked byte-identical to `outputs/`.
+- Copies: `/mnt/HDD/rime/vedant-repos/outputs/` and `/mnt/HDD/rime/endterm_work/`. Not yet submitted. If the judges ask for a change (e.g. `unclear` in Part 4 non-minimal-pair rows), regenerate and rebuild before submitting: the hash locks the zip.
