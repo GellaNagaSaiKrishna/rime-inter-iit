@@ -52,7 +52,7 @@ if section == "Part 1: voice test":
     rows = [r for r in rows if only == "all" or (r["scored_for_you"] == "yes") == (only == "scored for us")]
     st.caption(f"{len(rows)} sentences")
     for r in rows:
-        name = r["pooled_id"].replace("/", "__") + ".wav"
+        name = r["pooled_id"] + ".wav"
         st.markdown(f"### {r['pooled_id']}" + ("" if r["scored_for_you"] == "yes" else "  (our own, not scored for us)"))
         st.markdown(f"**Text:** {r['text']}")
         left, right = st.columns(2)
@@ -96,8 +96,8 @@ else:
     speaker_card(spk["pooled_speaker_id"], str(REL / "part3" / spk["enrollment_audio"]), spk["enrollment_language"],
                  ref.get("ref_text", ""))
     P3 = OUT / "part3"
-    system = jsonl(P3 / "system_rewrites.jsonl", LIVE3 / "system_rewrites.jsonl")
-    baseline = jsonl(P3 / "baseline_rewrites.jsonl", LIVE3 / "baseline_rewrites.jsonl")
+    system = jsonl(EVID / "part3" / "system_rewrites.jsonl", LIVE3 / "system_rewrites.jsonl")
+    baseline = jsonl(EVID / "part3" / "baseline_rewrites.jsonl", LIVE3 / "baseline_rewrites.jsonl")
     c1, c2, c3 = st.columns(3)
     pair = c1.selectbox("Language pair", ["all", "hi-en", "ta-en"])
     verified = c2.selectbox("Our rewrite", ["all", "model output kept", "rules fallback"])
@@ -115,14 +115,14 @@ else:
         with left:
             st.markdown("**Ours**" + ("" if s["verified"] else f"  (rules fallback: {s['why']})"))
             st.write(s["rewrite"])
-            w = first(P3 / "system" / f"{i}.wav", LIVE3 / "part3" / "system" / f"{i}.wav")
+            w = first(P3 / "system" / (i.replace("__", "/") + ".wav"), LIVE3 / "part3" / "system" / f"{i}.wav")
             if w:
                 st.audio(w)
         with right:
             st.markdown("**Baseline (sarvam-m)**")
             b = baseline.get(i)
             st.write(b["rewrite"] if b else "not generated yet")
-            w = first(P3 / "baseline" / f"{i}.wav", LIVE3 / "part3" / "baseline" / f"{i}.wav")
+            w = first(P3 / "baseline" / (i.replace("__", "/") + ".wav"), LIVE3 / "part3" / "baseline" / f"{i}.wav")
             if w:
                 st.audio(w)
         st.divider()
