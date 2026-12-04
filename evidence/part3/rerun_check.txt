@@ -1,0 +1,11 @@
+# Part 3: rerun of the frozen text steps vs the locked rewrites (evidence/part3/run_system.sh, run_baseline.sh)
+# code commit 43128ae (endterm-run adds infer_frontend_guarded.py); RTX 5090, venv part3 (transformers 4.57.6, torch 2.8.0+cu128)
+# system:   python infer_frontend_guarded.py --adapter lora_out --inputs inputs.jsonl --out system_rewrites.jsonl
+#           Qwen2.5-1.5B-Instruct + LoRA lora_out (step 1500), greedy (do_sample=False), fixed length-sorted batches, fp16
+# baseline: python rewrite.py --inputs inputs.jsonl --out baseline_rewrites.jsonl
+#           sarvamai/sarvam-m@01534a53c46f, 4-bit NF4, Appendix C prompt, greedy, num_beams=1, max_new_tokens=1024, thinking off
+inputs.jsonl: byte-identical to evidence/part3/inputs.jsonl
+system:   50/50 rows; rewrite, model_rewrite, verified, why identical; only llm_seconds (timing) differs in 34 rows. PASS
+baseline: 50/50 rows; every text field identical; only llm_seconds (timing) differs in 50 rows; meta.json identical. PASS
+# Synthesis from these rewrites uses the same OmniVoice v1 checkpoint and per-reply seed crc32(id) % 2**31 as Part 2,
+# which reproduced byte for byte (evidence/part2/rerun_check.txt), so identical text gives identical audio.

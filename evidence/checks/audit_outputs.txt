@@ -1,0 +1,26 @@
+# outputs.zip audit: sha256 9aa66254acb52abd87a13be2cdd46f7be893d3fa1ae95246df4534a555320380 (= outputs_hash.txt), zip contents byte-identical to outputs/
+PASS P1 pairs: 400 rows, 200 pipeline + 200 baseline 
+PASS P1 pairs: every audio exists and matches audio_sha256 
+PASS P1 pairs: no extra audio 
+PASS P1 voice system: 30 files named exactly <pooled_id>.wav = 30 inputs 
+PASS P1 voice baseline: 30 files named exactly <pooled_id>.wav = 30 inputs 
+PASS P2 system: 75 files named exactly <pooled_id>.wav = 75 inputs 
+PASS P2 baseline: 75 files named exactly <pooled_id>.wav = 75 inputs 
+PASS P3 system: 50 files named exactly <pooled_id>.wav = 50 inputs 
+PASS P3 baseline: 50 files named exactly <pooled_id>.wav = 50 inputs 
+PASS Audio: 310 generated WAVs readable, sample rates [24000] 
+PASS Audio: none empty/silent/<1 s/NaN/clipped []
+PASS P4 system: columns exactly clip_id,criterion,score,predicted_word 
+PASS P4 system: 11160 rows = every clip x 3 criteria, no duplicates 
+PASS P4 system: clip_id is the pooled ID (team/item) everywhere 
+PASS P4 system: every score numeric and finite 
+PASS P4 system: minimal-pair predicted_word is target, contrast or unclear []
+INFO P4 system: non-minimal-pair rows with empty predicted_word: 5454
+PASS P4 baseline: columns exactly clip_id,criterion,score,predicted_word 
+PASS P4 baseline: 11160 rows = every clip x 3 criteria, no duplicates 
+PASS P4 baseline: clip_id is the pooled ID (team/item) everywhere 
+PASS P4 baseline: every score numeric and finite 
+PASS P4 baseline: minimal-pair predicted_word is target, contrast or unclear []
+INFO P4 baseline: non-minimal-pair rows with empty predicted_word: 5454
+PASS No stray files (only .wav and .csv) []
+OVERALL PASS
