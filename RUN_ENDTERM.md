@@ -1,28 +1,85 @@
 # End-term run: how the submitted outputs were produced
 
-This file was added after the freeze. It records the exact commands we ran on the released end-term inputs, and the one
-post-freeze change.
+This file was added after the freeze. It records the exact commands we ran on the released end-term inputs, the input
+conversions they needed, and the one change to how Part 3 runs.
 
-## Frozen code and the one change
+## Frozen code and what was added
 
 - Frozen commit (in `freeze.txt`): `43128ae91b7bca1201138b423652ec2ca4653eb2`.
-- Post-freeze commits (branch `endterm-run`) only add new files: `Part3/infer_frontend_guarded.py`,
-  `Part3/convert_replies.py`, `Part-2/convert_voice_test.py` and this note. No frozen file is modified: `git diff --stat 43128ae HEAD` lists only them.
-- Why: released Part 3 reply `2259/hien_045` contains "H.No. 2/14". The frozen date rule (`Part3/rules_frontend.py`)
-  reads any d/m as a date, so it looks up month 14 and raises `IndexError`. That stops the whole Part 3 run, for our
-  system and the baseline.
-- The fix: the wrapper runs the frozen `infer_frontend.py` unchanged, but leaves a d/m match as it is when it is not
-  a valid date (day not 1-31 or month not 1-12). Every valid date goes through the frozen code.
-- Effect: re-running the frozen verifier on the same model outputs gives identical results for 49 of 50 replies; the
-  frozen code crashes on the 50th (`2259/hien_045`), which the wrapper reads as "H.No. दो/चौदह" (*do/chaudah*).
-  The check is in `evaluation.zip` (`part3/identical_check.txt`).
-- All checkpoints used match the SHA-256 hashes in `freeze.txt`.
+- Post-freeze commits (branch `endterm-run`) only add new files. No frozen file is modified:
+  `git diff --stat 43128ae HEAD` lists only these.
+
+| New file | Why |
+|---|---|
+| `Part3/infer_frontend_guarded.py` | Runs the frozen `Part3/infer_frontend.py` with one guard (below) |
+| `Part-2/convert_voice_test.py` | Part 1 voice-test inputs into the layout of the frozen `build_dev.py --voice-test` |
+| `Part-2/convert_test_items.py` | Part 2 `items.csv` into the per-team layout of the frozen `build_dev.py --test-sets` |
+| `Part3/convert_replies.py` | Part 3 `replies.csv` column names for the frozen `prepare_inputs.py` |
+| `Part4/convert_clips.py` | Part 4 `clips.csv` column names for the frozen `evaluate.py` |
+| `RUN_ENDTERM.md` | This note |
+
+The conversions only rename columns or split one file into per-team folders. Texts, items and order are unchanged,
+and each script asserts this. They are needed because the released CSVs use other column names than our frozen code
+reads, and because bare item IDs repeat across teams, so every conversion keys items by the pooled ID.
+
+The Part 3 guard: released reply `2259/hien_045` contains "H.No. 2/14". The frozen date rule
+(`Part3/rules_frontend.py`) reads any d/m as a date, looks up month 14 and raises `IndexError`, which stops the whole
+Part 3 run. `infer_frontend_guarded.py` leaves a d/m match unchanged when it is not a valid date (day not 1-31 or month
+not 1-12); every valid date goes through the frozen code. Re-running the frozen verifier on the same model outputs
+gives identical results for the other 49 replies; the frozen code crashes on `2259/hien_045`, which is now read as
+"H.No. दो/चौदह" (*do/chaudah*). The check is in `evaluation.zip` (`part3/identical_check.txt`).
+
+All checkpoints used match the SHA-256 hashes in `freeze.txt`. Hardware: one RTX 5090 (shared). Every input is
+generated once.
+
+## Output names
+
+Every output is named after its pooled ID as released, `team/item`, as a folder and a file: `<team>/<item>.wav`. Our
+scripts write `<team>__<item>.wav` in two places (Part 1 voice test, Part 3); those files were moved, unchanged, to
+`<team>/<item>.wav` when copied into `outputs.zip`. Part 1 sampled pairs keep our manifests' `pair_id`s.
+
+```
+outputs.zip
+  part1/pairs/part1_sampled_pairs.csv        pipeline, pair_id, transcript, audio_path, audio_sha256 (200 + 200)
+  part1/pairs/audio/{pipeline,baseline}/     the 400 sampled clips
+  part1/voice/{system,baseline}/<team>/<item>.wav     30 + 30
+  part2/{system,baseline}/<team>/<item>.wav           75 + 75
+  part3/{system,baseline}/<team>/<item>.wav           50 + 50
+  part4/{system,baseline}_scores.csv         clip_id (pooled), criterion, score, predicted_word
+```
+
+## Part 1
+
+Seed 20261203 (`SEED.txt`). Bare `sentence_id`s repeat across teams (`mai_059`, `mai_031`), so the conversion uses the
+pooled ID as the sentence ID.
+
+```bash
+python Part1/scripts/pipeline.py sample --seed 20261203 --out <out>/pairs          # 200 + 200 pairs, with audio
+python Part-2/convert_voice_test.py <released>/part1 <out>/voice_input              # prints: <sentences csv> <speaker dir> <speaker id>
+cd "Part-2/midterm phase-2"
+python build_dev.py --voice-test <sentences csv> <speaker dir> t03 --out <out>/voice.csv
+python synth2.py --backend omnivoice --checkpoint <ckpt>/v1/checkpoint-600 --manifest <out>/voice.csv --out <out>/voice        # our system
+python synth2.py --backend omnivoice --checkpoint <ckpt>/baseline/checkpoint-600 --manifest <out>/voice.csv --out <out>/voice  # voice-gain baseline
+```
+
+Both voices use the same prompt: the 0-9.28 s window of `1960/t03`'s Tamil clip and its Whisper transcript. All 30
+sentences are read, including our own 8.
+
+## Part 2
+
+75 items, 34 pooled speakers. `build_dev.py --test-sets` names each item `<team>/<item_id>`, which is the pooled ID.
+
+```bash
+python Part-2/convert_test_items.py <released>/part2 <out>/items      # prints the 14 team folders
+cd "Part-2/midterm phase-2"
+python build_dev.py --test-sets <the 14 team folders> --out <out>/eval_manifest.csv
+python synth2.py --backend omnivoice --checkpoint <ckpt>/v1/checkpoint-600 --manifest <out>/eval_manifest.csv --out <out>/gen   # our system
+python synth2.py --backend omnivoice --manifest <out>/eval_manifest.csv --out <out>/gen                                         # baseline: stock OmniVoice c5fdb5cc
+```
 
 ## Part 3
 
-The released `part3/replies.csv` uses the columns `pooled_id`, `language_pair` and `text`; our frozen
-`prepare_inputs.py` reads `id`, `pair` and `text`, and bare `reply_id`s repeat across teams (`ta-en-029`). We copy
-the file with the two columns renamed. Texts, rows and order are unchanged; the script checks this.
+Bare `reply_id`s repeat across teams (`ta-en-029`), so the conversion uses the pooled ID.
 
 ```bash
 cd Part3
@@ -41,32 +98,17 @@ done
 
 These are the steps of `run_final.sh`, with `infer_frontend_guarded.py` in place of `infer_frontend.py`.
 Environments: the main env from `Part3/requirements.txt` (transformers 4.57.6, peft 0.22.0, bitsandbytes 0.50.2,
-torch 2.8.0+cu128) and the OmniVoice env (omnivoice 0.2.1, torch 2.8.0+cu128). One RTX 5090. Every reply is
-generated once; the voice seed is CRC32(id) as in `freeze.txt`.
+torch 2.8.0+cu128) and the OmniVoice env (omnivoice 0.2.1, torch 2.8.0+cu128). The voice seed is CRC32(id). The
+baseline needs about 15 GB of free GPU memory for `sarvam-m` in 4-bit; with less, bitsandbytes refuses to load.
 
-Outputs: `outputs.zip` `part3/system/<team>__<reply>.wav` and `part3/baseline/<team>__<reply>.wav` (pooled ID with
-`/` written as `__`), plus both rewrite files.
+## Part 4
 
-## Part 1
-
-Seed 20261203 (`SEED.txt`). The released `part1/sentences.csv` and `part1/speaker.csv` use pooled IDs and other
-column names than the frozen `build_dev.py --voice-test` reads, and bare `sentence_id`s repeat across teams
-(`mai_059`, `mai_031`), which would make two outputs overwrite two others. `convert_voice_test.py` copies them into the
-layout `build_dev.py` reads, with the pooled ID (`/` as `__`) as the sentence ID. Texts and order are unchanged.
+3,720 clips. Paths in `clips.csv` are relative to the working folder (the package unpacked next to `corpus/`).
 
 ```bash
-python Part1/scripts/pipeline.py sample --seed 20261203 --out <out>/pairs          # 200 + 200 pairs, with audio
-python Part-2/convert_voice_test.py <released>/part1 <out>/voice_input              # prints: <sentences csv> <speaker dir> <speaker id>
-cd "Part-2/midterm phase-2"
-python build_dev.py --voice-test <sentences csv> <speaker dir> t03 --out <out>/voice.csv
-python synth2.py --backend omnivoice --checkpoint <ckpt>/v1/checkpoint-600 --manifest <out>/voice.csv --out <out>/voice        # our system
-python synth2.py --backend omnivoice --checkpoint <ckpt>/baseline/checkpoint-600 --manifest <out>/voice.csv --out <out>/voice  # voice-gain baseline
+python Part4/convert_clips.py <working folder>/part4/clips.csv clips_converted.csv
+python Part4/evaluate.py --manifest clips_converted.csv --audio-root <working folder> --out part4_ours.csv     --system ours     --seed 0
+python Part4/evaluate.py --manifest clips_converted.csv --audio-root <working folder> --out part4_baseline.csv --system baseline --seed 0
 ```
 
-Both voices use the same prompt: the 0-9.28 s window of `1960/t03`'s Tamil clip and its Whisper transcript. All 30
-sentences are read, including our own 8. Outputs: `outputs.zip` `part1/pairs/` (`part1_sampled_pairs.csv` with the
-`pipeline` column, and the audio of all 400 pairs) and `part1/voice/{system,baseline}/<team>__<sentence>.wav`.
-
-## Parts 2 and 4
-
-To be added when they are run.
+`predicted_word` is filled for every minimal-pair clip (target word, contrast word or `unclear`).
