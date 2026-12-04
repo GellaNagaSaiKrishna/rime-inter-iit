@@ -1,0 +1,6 @@
+75 evaluation items from 14 test sets -> /mnt/HDD/rime/p2run/eval_manifest.csv
+[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+{"backend": "omnivoice", "tag": "omnivoice_v1", "repo": "k2-fsa/OmniVoice", "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4", "clips": 75, "gpu_seconds": 73.2} failures: 0
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+{"backend": "omnivoice", "tag": "omnivoice", "repo": "k2-fsa/OmniVoice", "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4", "clips": 75, "gpu_seconds": 93.5} failures: 0
+PART2_DONE
