@@ -1,0 +1,8 @@
+Wrote 400 pairs to /mnt/HDD/rime/p1run/pairs
+PAIRS_DONE
+30 Maithili voice-test items in 1960/t03's voice -> /mnt/HDD/rime/p1run/voice.csv
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+{"backend": "omnivoice", "tag": "omnivoice_v1", "repo": "k2-fsa/OmniVoice", "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4", "clips": 30, "gpu_seconds": 38.4} failures: 0
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+{"backend": "omnivoice", "tag": "omnivoice_baseline", "repo": "k2-fsa/OmniVoice", "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4", "clips": 30, "gpu_seconds": 27.5} failures: 0
+PART1_DONE
