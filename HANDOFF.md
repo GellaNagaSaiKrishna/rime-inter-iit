@@ -25,8 +25,8 @@ State on 4 Dec 2026, 22:45 IST. Read this first if you pick up the end-term run.
 |---|---|
 | Released inputs (original, untouched) | `/home/rime/vedant/outputs/` (`TEAM_3089_inputs.zip` unpacked; seed `20261203`) |
 | Working folder per instructions (`corpus/` next to the package) | `/mnt/HDD/rime/endterm_work/` (corpus from the Drive link, 2.09 GB, all Part 4 paths verified) |
-| Code used for the run | `/mnt/HDD/rime/vedant-repos/frozen/`, branch `endterm-run` (local only, not pushed) |
-| Outputs, evidence, viewer, this file | `/mnt/HDD/rime/vedant-repos/outputs/`, branch `outputs` (orphan, local only, not pushed) |
+| Code used for the run | `/mnt/HDD/rime/vedant-repos/frozen/`, branch `endterm-run` (pushed to origin) |
+| Outputs, evidence, viewer, this file | `/mnt/HDD/rime/vedant-repos/outputs/`, branch `outputs` (orphan, pushed to origin) |
 | Run folders (raw, before copying) | `/mnt/HDD/rime/p1run/`, `p2run/`, `p3run/`, `p4run/` (all under `/mnt/HDD/rime/`) |
 | Checkpoints | v1 `/mnt/HDD/rime/p1p2/exp/v1/checkpoint-600`, voice-gain baseline `/mnt/HDD/rime/p1p2/exp/baseline/checkpoint-600` (hashes match `freeze.txt`) |
 | Envs (under `/mnt/HDD/rime/venvs/`) | `part3` (Part 3 main: transformers 4.57.6, peft 0.22.0, bitsandbytes, torchaudio 2.8), `p2-omnivoice` (voice), `rime-inter-iit` (Part 1 sampling, Part 4, ASR), `viewer` (Streamlit, gdown) |
@@ -95,8 +95,8 @@ Write the measurements to `evidence/` (for `evaluation.zip`). Existing scorers t
 1. Judges (Discord): asked to approve the input conversions (Parts 1-4) and the Part 3 wrapper, and whether Part 4
    non-minimal-pair rows need `unclear` in `predicted_word` (currently empty, as the frozen evaluator writes). If they
    want `unclear`, add a small post-freeze wrapper that fills it, regenerate, rebuild the zip.
-2. Push `endterm-run` and `outputs`? Repo is private; outputs contain other teams' inputs and clones of pooled
-   speakers' voices, so never publish.
+2. `endterm-run` and `outputs` pushed to origin (4 Dec). Repo must stay private: outputs contain other teams' inputs
+   and clones of pooled speakers' voices, so never publish.
 3. `code.zip` = `git archive` of `endterm-run` (frozen + new files). `evaluation.zip` = `evidence/` + the measurements.
 4. Final report draft: `/home/rime/vedant/report/final-report`, branch `report`, committed `69a0144`, not pushed.
 
@@ -106,6 +106,10 @@ Write the measurements to `evidence/` (for `evaluation.zip`). Existing scorers t
   `cd /mnt/HDD/rime/vedant-repos/outputs && /mnt/HDD/rime/venvs/viewer/bin/streamlit run viewer.py --server.port 8599 --server.address 0.0.0.0`
 - `main` on GitHub has two post-freeze commits by Daksh (old `rime_track1_part1_maithili/` with an 8,346-clip manifest).
   The frozen manifest is v1 (4,338 clips, `d0b904cd...`); build `code.zip` from `endterm-run`, not `main`.
+- `origin/output` (Daksh, `5098e8a`, `TEAM_3089_outputs/part1/`) is NOT the same Part 1 sample as `outputs`. Baseline
+  200 pairs: identical (ids, order, transcripts, audio bytes). Pipeline 200: 83 differ, because he sampled from his
+  post-freeze 8,346-clip manifest (`rime_track1_part1_maithili/`); all 200 of ours come from the frozen v1 manifest
+  (`d0b904cd...`). The 317 shared pairs are byte-identical. Submit `outputs`, not `output`.
 - The GPU (RTX 5090, 32.6 GB) is shared with other teams' jobs. The Part 3 baseline (`sarvam-m` 4-bit) needs ~15 GB free;
   with less, bitsandbytes refuses to load (`/mnt/HDD/rime/p3run/retry_baseline.sh` waits for memory and retries).
 - The internet link here is ~11 MB/s; Hugging Face Xet downloads stalled, plain HTTP (`HF_HUB_DISABLE_XET=1`) works.
