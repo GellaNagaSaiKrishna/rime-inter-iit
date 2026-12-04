@@ -106,7 +106,7 @@ Write the measurements to `evidence/` (for `evaluation.zip`). Existing scorers t
   `cd /mnt/HDD/rime/vedant-repos/outputs && /mnt/HDD/rime/venvs/viewer/bin/streamlit run viewer.py --server.port 8599 --server.address 0.0.0.0`
 - `main` on GitHub has two post-freeze commits by Daksh (old `rime_track1_part1_maithili/` with an 8,346-clip manifest).
   The frozen manifest is v1 (4,338 clips, `d0b904cd...`); build `code.zip` from `endterm-run`, not `main`.
-- `origin/output` (Daksh, `5098e8a`, `TEAM_3089_outputs/part1/`) is NOT the same Part 1 sample as `outputs`. Baseline
+- `origin/output` (Daksh, `5098e8a`, `TEAM_3089_outputs/part1/`; deleted from origin 4 Dec, kept locally as `backup/daksh-output`) was NOT the same Part 1 sample as `outputs`. Baseline
   200 pairs: identical (ids, order, transcripts, audio bytes). Pipeline 200: 83 differ, because he sampled from his
   post-freeze 8,346-clip manifest (`rime_track1_part1_maithili/`); all 200 of ours come from the frozen v1 manifest
   (`d0b904cd...`). The 317 shared pairs are byte-identical. Submit `outputs`, not `output`.
