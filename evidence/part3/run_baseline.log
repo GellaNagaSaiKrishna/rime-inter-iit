@@ -1,0 +1,151 @@
+model-00001-of-00010.safetensors: OK
+model-00002-of-00010.safetensors: OK
+model-00003-of-00010.safetensors: OK
+model-00004-of-00010.safetensors: OK
+model-00005-of-00010.safetensors: OK
+model-00006-of-00010.safetensors: OK
+model-00007-of-00010.safetensors: OK
+model-00008-of-00010.safetensors: OK
+model-00009-of-00010.safetensors: OK
+model-00010-of-00010.safetensors: OK
+sha256sum: WARNING: 1 line is improperly formatted
+SHARDS_OK
+The tokenizer you are loading from 'sarvamai/sarvam-m' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+---- rendered chat template ----
+<s>[SYSTEM_PROMPT]You are a helpful assistant.[/SYSTEM_PROMPT][INST]Rewrite the agent reply below so that a text-to-speech system can read it aloud correctly.
+Rules:
+1. Keep the meaning and the word order. Don't add, remove or translate anything.
+2. Write Hindi words in Devanagari and Tamil words in Tamil script. English words may stay in Latin letters or be written as they sound in the reply's Indian script. A word may keep an English stem with a Tamil suffix, as in meeting-ல.
+3. Write every amount, date, time and other number as the words a fluent bilingual speaker would say on a phone call, using Indian conventions such as lakh and crore.
+4. Read IDs character by character: letters as English letter names, digits as number words, "@" as "at the rate" and "." as "dot".
+5. Keep names as they are said, written in the script of the language they come from.
+6. Output only the rewritten reply.
+
+Reply:
+<REPLY>[/INST]
+--------------------------------
+[8511__hi-en-14] 10.0s  ' डॉक्टर व्यास का डेढ़ बजे वाला स्लॉट भर गया है, अब सव्वा तीन बजे या पौने पांच बजे में से च'
+[6522__hi-en_10] 6.6s  ' सर, आपके कार्ड पर हर दस हज़ार रुपए खर्च पर एक एयर माइल मिलती है। जैसे ही पॉइंट्स मिले, आपक'
+[9984__hi_017] 8.4s  ' प्रिया बहन, एस आर एन वन जीरो टू नाइन थ्री एट का डॉक्यूमेंट क्वेरी रिजॉल्व हो गया है, पोर्'
+[8511__hi-en-44] 33.1s  " अनन्या शाह, आपका शेंगन वीजा एप्लीकेशन 'डिसीजन मेड' स्टेटस में है, और आप अपना पासपोर्ट ज़े"
+[4860__hi_en_019] 17.9s  ' आपका एफडी तीन लाख रुपये का है और पंद्रह अगस्त दो हज़ार सत्ताईस को मेच्योर होगा, उसके बाद ऑ'
+[1960__HI065] 47.6s  ' आपने शून्य शून्य शून्य शून्य शून्य शून्य शून्य शून्य नौ, पी आई एन सेट किया है; सुरक्षा के'
+[6522__hi-en_39] 32.4s  ' श्रीमती जहनवी जंगीर, आपका एफ वाई दो हज़ार पच्चीस बाईस का प्रॉपर्टी टैक्स दो लाख चार हज़ार आ'
+[5709__hi-en-003] 41.4s  ' आपके अकाउंट से चार सौ निन्यानवे रुपये का यू पी आई कलेक्ट रिक्वेस्ट रोहित मल्होत्रा ने भेज'
+[7669__hi-en-027] 21.8s  ' आपको हेल्प चाहिए तो कस्टमर डॉट केयर एट द रेट एयरटेल डॉट इन पर मेल करें। आप लोग ऐप में लॉग'
+[5624__hien-008] 37.4s  ' लॉकर रेंट तीन हज़ार चार सौ पचास रुपये पाँच दशमलव एक दो दो सात तक ड्यू है। ब्रांच नाइनथ ऑक'
+[2152__h_49] 19.1s  ' अंकुर का अनुदान आठ तिहाई लाख रुपये के रूप में दर्ज है और इसे राउंड नहीं किया गया है जबकि '
+[2259__hien_045] 23.0s  ' ऑर्डर तीस नवंबर तक एक लाख दस हज़ार चौबीस पिन कोड पर डिलीवर हो जाएगा। एड्रेस में एच नंबर द'
+[5709__hi-en-024] 66.9s  ' श्रीमती पद्मिनी कृष्णमूर्ति, आपके क्रेडिट कार्ड एंडिंग फाइव जीरो सिक्स थ्री का आउटस्टैंडि'
+[7669__hi-en-022] 23.3s  ' मुख्य गेट के पास बैगेज काउंटर पर अपना बैग ड्रॉप कर दीजिए। आपका फ्लाइट पी एन आर बी सेवन के'
+[8914__HE_019] 15.0s  ' रिपोर्ट लैब ए एट हाउज जीरो फोर कोड से पोर्टल पर अपलोड हो गई है, लॉगिन करके देख लीजिए।'
+[5709__hi-en-015] 52.5s  ' श्री राघवेंद्र राव, आपका वीजा एप्लीकेशन दो हफ़्ते में प्रोसेस होगा। फीस छह हज़ार आठ सौ रु'
+[5624__hien-043] 38.9s  ' आधार अपडेट सत्रह दशमलव शून्य तीन दो शून्य छब्बीस को एक्सेप्ट हुआ। नया कार्ड सात से बारह ह'
+[7669__hi-en-041] 26.3s  ' नमस्ते मिस्टर वेंकटेश, आप मत घबराइए, मैंने आपका पॉलिसी रिन्यूअल प्रोसेस कर दिया है। आपका '
+[1960__HI091] 28.5s  ' छह दशमलव शून्य दो दो करोड़ रुपये का एक्सपोज़र रिपोर्ट हुआ; अप्रूव्ड लिमिट छह करोड़ बाईस ल'
+[9309__R012] 34.3s  ' स्थिति ये है कि पुष्पलता देशपांडे जी की सर्जरी बारह डिसेम्बर से उन्नीस डिसेम्बर शिफ्ट हो '
+[7669__hi-en-010] 27.8s  ' आप हमारी ऐप डाउनलोड करके व्हीकल एम एच फिफ्टीन डी के फोर जीरो सेवन टू का रजिस्ट्रेशन स्टेट'
+[5624__hien-049] 41.7s  ' पासपोर्ट अपॉइंटमेंट तेईस नवंबर दो हजार छब्बीस को एक पैंतालीस बजे है, ए आर एन दो आठ नौ शून'
+[9309__R055] 56.9s  ' मैडम, बी इ एस सी ओ एम बिल तीन हज़ार दो सौ बीस रुपये पचास पैसे छब्बीस अक्टूबर छब्बीस को पे '
+[3962__rep_hi_026] 22.3s  ' आपके इलेक्ट्रिसिटी बिल का दो दशमलव पाँच लाख रुपये पेमेंट पेंडिंग है। आज चार तीस पी एम से '
+[9984__hi_044] 23.9s  ' कार्तिक जी, आपका एल पी जी कनेक्शन डी एल एक नौ दो आठ तीन सात पर, चार सौ पचास रुपये की सब्स'
+[9984__ta_019] 39.0s  ' மீरा, ஐ एम पी எஸ், டிரான்ஸாக்ஷன் எட்டு நான்கு ஏழு ஐந்து ஆறு ஒன்று, பேமெண்ட், பூஜ்ஜியம் இர'
+[6522__ta-en_06] 70.8s  ' உங்க பார்சல், டிராக்கிங் நம்பர் டி எல் ஃபோர் ஃபோர் செவென் ஒன், ஜீரோ நைன் டூ எய்ட், த்ரீ த'
+[9984__ta_039] 29.1s  ' ராஜேஷ் சார், டோக்கன் எட்டு நான்கு ஏழு இரண்டு ஒன்பது ஒன்று ரெஃபரன்ஸ்-ல டிரைவிங் லைசென்ஸ் ப'
+[5624__taen-018] 26.0s  ' फिजियोथेरेपी पैकेज उन्नीस सौ निन्यानवे रुपये स्लैश, पांच से छह सेशन्स।  \nमுதல் सेशन छह बा'
+[2152__t_35] 18.6s  ' சீர்கழி சுற்றுலா ஒன் ஆன் து फோர் மணி நேரம் நீள்கிறது என்றும், தொடக்கம் ஒன் போइंट் ஃபோர் ஃ'
+[8511__ta-en-30] 32.8s  ' कातिर, आज आपने ग्यारह हज़ार चार सौ बयासी स्टेप्स चले हैं; मॉर्निंग वॉक एक घंटा बारह मिनट म'
+[4860__ta_en_035] 14.5s  ' बस रात नौ बीस मिनट पर चलेगी, सीट बाईस, तेईस आपके लिए बुक कर ली हैं, टोटल एक हज़ार एक सौ अ'
+[1960__TA062] 38.2s  ' सात लाख सात हज़ार सात सौ सात रुपये डॉट सात सात आर टी जी एस सात बजे सात मिनट पी एम  के लिए'
+[1960__TA078] 49.7s  ' இந்த ருபாய் பூஜ்ஜியம் புள்ளி ஒன்பது ஒன்பது டெஸ்ட் கிரெடிட் தொண்ணூறு ஒன்பது பைசா; பி ஏ ஸ்ல'
+[2152__t_30] 21.6s  ' குட்டிரலம் வண்டியின் சராசரி வேகம் நாற்பது கிலோமீட்டர் பெர் ஆர் என்றும், வாகனம் டி என் ஏழு'
+[8511__ta-en-3] 47.0s  ' உங்க வெஹிகிள், டி என் ஜீரோ நைன் சி க்யூ ஜீரோ ஜீரோ ஜீரோ செவன்-க்கு ஃபிட்னஸ் சர்டிஃபிகேட் ந'
+[1960__TA106] 22.7s  ' यழिनी यू पी आई हैंडल के लिए सात हज़ार निन्यानवे रुपये पचास पैसे रिफंड इनिशिएट कर दिया है,'
+[2259__taen_004] 52.7s  ' இன்னைக்கு டுவென்டி டூ கேரட் ஒரு பவுன் ருபாய் ஃபிஃப்டி எய்ட் தௌசண்ட் நைன் ஹண்ட்ரட் சிக்ஸ்ட'
+[7114__P3-T027] 9.5s  ' रिपोर्ट कलेक्शन काउंटर चार तीस पी एम के लिए बंद होगा, उसके अंदर ही ले लीजिए।'
+[2152__t_07] 13.3s  ' मणिवन्नन रसीद में एक लाख नौ रुपये नौ पैसे और तारीख नौ बारह स्लैश दो हजार सत्ताईस हैं।'
+[5709__ta-en-029] 88.8s  ' திருமதி मीனாட்சி சுந்தரம், உங்க பான், बी के எக்ஸ் पी எஸ் இரண்டு ஒன்பது ஒன்று மூன்று எல், '
+[8511__ta-en-23] 74.5s  ' உங்க கார், டி என் இருபத்தி இரண்டு, பி ஜெட் ஆயிரத்தி தொள்ளாயிரத்தி தொண்ணூற்றி ஒன்பது, க்கு'
+[6522__ta-en_04] 40.0s  ' அறிவு சார், இந்த மாதம் ரேஷன்-ல அரிசி இருபது கிலோகிராம்-உம், சர்க்கரை இரண்டு கிலோகிராம்-உம'
+[7669__ta-en-005] 46.8s  ' वणक्कम, உंग रिक्वेस्ट ट्वென்டी सेवन्थ் मार्च ट्वென்டி ट्वென்டி சிக்ஸ் அன்று மாலை நாலு முப'
+[9309__R046] 29.9s  ' प्लेटफॉर्म चेंज अपडेट, ट्रेन वन सिक्स सेवन टू थ्री अनंतपुरी एक्सप्रेस अब प्लेटफॉर्म सेवन '
+[7669__ta-en-029] 22.2s  ' வணக்கம், நீங்க அப்ளை பண்ண ஏழு லட்சம் பெர்சனல் லோன் ப்ராசஸ் ஆயிட்டு இருக்கு. அதுக்கு முன்ன'
+[4860__ta_en_049] 14.9s  ' ரேஷன் கார்ட் வைஷ்ணவி பேர்ல அப்டேட் ஆயிடுச்சு, பந்தினைந்தாம் தேதியிலிருந்து ரேஷன் வாங்கலாம'
+[3962__rep_ta_008] 26.4s  ' உங்கள் மின்சார விநியோக கம்ப்ளெயிண்ட் நம்பர் ஒன் டூ செவென் ரெஜிஸ்டர் ஆகிவிட்டது. அப்டேட் ம'
+[5624__taen-047] 42.1s  ' प्रॉपर्टी टैक्स एक हज़ार नौ सौ निन्यानवे रुपये, लास्ट डेट इक्कीस डॉट इलेवन डॉट दो हज़ार सत्'
+[4860__ta_en_012] 21.6s  ' உங்க கார்ட்-ல நைன்டி நைன் பாயிண்ட் ஃபைவ் ஜீரோ ஆட்டோ டெபிட் ஆயிருக்கு, அது சப்ஸ்கிரிப்ஷன் '
+{
+  "model": "sarvamai/sarvam-m",
+  "revision": "01534a53c46f2788e392dbb3d994e0fa8f04d3fd",
+  "precision": "nf4",
+  "gen_kwargs": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 1024
+  },
+  "enable_thinking": false,
+  "system_message": null,
+  "prompt_sha256": "cf3434a19988e01e426fde3e5a3d0743eb59b3a7a248d3616bc6d9415e089491",
+  "transformers": "4.57.6",
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "python": "3.12.3",
+  "n_rows": 50,
+  "chat_example": "<s>[SYSTEM_PROMPT]You are a helpful assistant.[/SYSTEM_PROMPT][INST]Rewrite the agent reply below so that a text-to-speech system can read it aloud correctly.\nRules:\n1. Keep the meaning and the word order. Don't add, remove or translate anything.\n2. Write Hindi words in Devanagari and Tamil words in Tamil script. English words may stay in Latin letters or be written as they sound in the reply's Indian script. A word may keep an English stem with a Tamil suffix, as in meeting-\u0bb2.\n3. Write every amount, date, time and other number as the words a fluent bilingual speaker would say on a phone call, using Indian conventions such as lakh and crore.\n4. Read IDs character by character: letters as English letter names, digits as number words, \"@\" as \"at the rate\" and \".\" as \"dot\".\n5. Keep names as they are said, written in the script of the language they come from.\n6. Output only the rewritten reply.\n\nReply:\n<REPLY>[/INST]"
+}
+8511__hi-en-14 2.305
+6522__hi-en_10 1.395
+9984__hi_017 1.426
+8511__hi-en-44 1.892
+4860__hi_en_019 1.443
+1960__HI065 2.175
+6522__hi-en_39 1.861
+5709__hi-en-003 1.984
+7669__hi-en-027 1.57
+5624__hien-008 1.949
+2152__h_49 1.623
+2259__hien_045 1.403
+5709__hi-en-024 2.303
+7669__hi-en-022 1.619
+8914__HE_019 1.397
+5709__hi-en-015 2.192
+5624__hien-043 1.962
+7669__hi-en-041 2.223
+1960__HI091 1.861
+9309__R012 1.991
+7669__hi-en-010 1.819
+5624__hien-049 2.004
+9309__R055 2.463
+3962__rep_hi_026 1.763
+9984__hi_044 1.868
+9984__ta_019 2.046
+6522__ta-en_06 2.71
+9984__ta_039 1.839
+5624__taen-018 1.807
+2152__t_35 1.018
+8511__ta-en-30 1.213
+4860__ta_en_035 0.861
+1960__TA062 1.209
+1960__TA078 1.309
+2152__t_30 1.137
+8511__ta-en-3 1.339
+1960__TA106 1.134
+2259__taen_004 1.446
+7114__P3-T027 0.837
+2152__t_07 0.869
+5709__ta-en-029 2.359
+8511__ta-en-23 1.658
+6522__ta-en_04 1.312
+7669__ta-en-005 1.333
+9309__R046 1.135
+7669__ta-en-029 0.955
+4860__ta_en_049 0.836
+3962__rep_ta_008 1.096
+5624__taen-047 1.331
+4860__ta_en_012 0.889
+system 50 of 50 WAVs 
+baseline 50 of 50 WAVs 
+BASELINE_DONE
