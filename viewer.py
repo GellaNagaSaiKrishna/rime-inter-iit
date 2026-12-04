@@ -59,11 +59,17 @@ if section == "Part 1: voice test":
         with left:
             st.markdown("**Ours (OmniVoice fine-tuned on the pipeline manifest)**")
             f = OUT / "part1" / "voice" / "system" / name
-            st.audio(str(f)) if f.exists() else st.write("missing")
+            if f.exists():
+                st.audio(str(f))
+            else:
+                st.write("missing")
         with right:
             st.markdown("**Voice-gain baseline (same recipe on the baseline manifest)**")
             f = OUT / "part1" / "voice" / "baseline" / name
-            st.audio(str(f)) if f.exists() else st.write("missing")
+            if f.exists():
+                st.audio(str(f))
+            else:
+                st.write("missing")
         st.divider()
 
 elif section == "Part 1: sampled pairs":
