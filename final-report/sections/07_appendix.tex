@@ -31,10 +31,10 @@ Signal (Higher = Valid) & AUC-ROC & Adj. Spearman $\rho$ \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:p1-untrans} details the yield and compute across the four-stage untranscribed expansion pipeline on \texttt{ARTPARK-IISc/Vaani} (\texttt{Maithili}, revision \texttt{9e6ed4f94f7060e633cbc500480623ae7521522c}). The entire pipeline is reproduced in one command via \texttt{scripts/run\_pipeline.py}, which also enforces \texttt{Rime.pdf} schema compliance (unique \texttt{pair\_id}, unique \texttt{audio\_sha256}, sorted order, UTF-8 LF).
+Table~\ref{tab:p1-untrans} details the yield and compute across the production transcribed pipeline (v1) and the excluded untranscribed expansion ablation (v2) on \texttt{ARTPARK-IISc/Vaani} (\texttt{Maithili}, revision \texttt{9e6ed4f94f7060e633cbc500480623ae7521522c}).
 
 \begin{table}[h]
-\caption{Part~1 compute and yield across transcribed ($1\times$ NVIDIA T4, Google Colab) and untranscribed ($1\times$ NVIDIA RTX 5090 Ti) pipelines ($5.25$ GPU-hours total).}
+\caption{Part~1 compute and yield across production transcribed (v1, $1\times$ NVIDIA T4) and excluded untranscribed ablation (v2, $1\times$ NVIDIA RTX 5090 Ti) pipelines ($5.25$ GPU-hours total).}
 \label{tab:p1-untrans}
 \centering
 \footnotesize
@@ -43,10 +43,10 @@ Table~\ref{tab:p1-untrans} details the yield and compute across the four-stage u
 Stage & Clips & Hours & GPU-Hours \\
 \midrule
 Transcribed Pool (Diagnostics, LID, ASR) & 10,031 & 18.44 & 4.00 (T4) \\
-Untranscribed Stream (Stage 1 Acoustic) & 18,993 & 35.61 & 0.00 (CPU) \\
-Untranscribed Stages 2--4 (LID, 2-ASR, Export) & 4,008 & 7.39 & 1.25 (5090 Ti) \\
+\textbf{Final Production Manifest (v1, \texttt{OP2})} & \textbf{4,338} & \textbf{7.56} & \textbf{4.00 (T4)} \\
 \midrule
-\textbf{Final Merged Manifest} & \textbf{8,346} & \textbf{14.95} & \textbf{5.25 Total} \\
+Untranscribed Stream (Stage 1 Acoustic) & 18,993 & 35.61 & 0.00 (CPU) \\
+Untranscribed v2 Ablation (Excluded from Prod) & 4,008 & 7.39 & 1.25 (5090 Ti) \\
 \bottomrule
 \end{tabular}
 \end{table}
