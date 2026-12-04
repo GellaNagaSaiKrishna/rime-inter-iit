@@ -1,0 +1,26 @@
+3720 clips ({'hindi': 1863, 'tamil': 1857}), 1902 minimal-pair items
+
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+
+Notes:
+Using cache found in /mnt/HDD/rime/torch/hub/tarepan_SpeechMOS_v1.2.0
+  WeightNorm.apply(module, name, dim)
+
+
+wrote 11160 rows to /mnt/HDD/rime/p4run/part4_ours.csv; median fallbacks (missing input): {'naturalness': 0, 'pronunciation': 0, 'speaker_similarity': 0}
+PART4_ours_DONE 21:21
+Using cache found in /mnt/HDD/rime/torch/hub/tarepan_SpeechMOS_v1.2.0
+  WeightNorm.apply(module, name, dim)
+3720 clips ({'hindi': 1863, 'tamil': 1857}), 1902 minimal-pair items
+
+[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+
+  key_padding_mask = _canonical_mask(
+  std_features.append(hidden_states[i, :length].std(dim=0))
+wrote 11160 rows to /mnt/HDD/rime/p4run/part4_baseline.csv; median fallbacks (missing input): {'naturalness': 0, 'pronunciation': 0, 'speaker_similarity': 1}
+PART4_baseline_DONE 22:15
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+AssertionError

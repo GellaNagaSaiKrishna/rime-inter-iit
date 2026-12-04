@@ -55,13 +55,13 @@ outputs/                          = content of outputs.zip (build: bash make_out
   part1/voice/{system,baseline}/  <team>/<item>.wav, 30 + 30 (speaker 1960/t03)
   part2/{system,baseline}/        <team>/<item>.wav, 75 + 75 (system = v1 fine-tune, baseline = stock OmniVoice c5fdb5cc)
   part3/system/                   <team>/<item>.wav, 50 (speaker 5709/spk2)
-  part3/baseline/                 EMPTY until the baseline run finishes (see below)
-  part4/                          NOT DONE
+  part3/baseline/                 <team>/<item>.wav, 50
+  part4/{system,baseline}_scores.csv   3,720 clips x 3 criteria each; predicted_word on the 1,902 minimal-pair clips
 evidence/part{1,2,3}/             conversion inputs, run scripts and logs, prompts, rewrites, identical-output check (for evaluation.zip)
 viewer.py                         Streamlit viewer (Part 1 voice, Part 1 pairs, Part 3)
 ```
 
-Done and checked against the released ID lists: Part 1 (400 pairs + 30/30), Part 2 (75/75), Part 3 system (50/50).
+Done and checked against the released ID lists: Part 1 (400 pairs + 30/30), Part 2 (75/75), Part 3 (50/50 + 50/50), Part 4 (3,720 x 3, both).
 
 ## Running now: Part 3 baseline
 
