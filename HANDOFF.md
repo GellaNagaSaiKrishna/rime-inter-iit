@@ -5,7 +5,7 @@ State on 4 Dec 2026, 22:45 IST. Read this first if you pick up the end-term run.
 
 ## Deadlines
 
-- Outputs lock: **5 Dec 2026, 12:00 PM IST (noon)**, confirmed with a judge (the package README says 11:59 PM; noon applies). Submit `outputs.zip` + `outputs_hash.txt`.
+- Outputs lock: **5 Dec 2026, 9:00 PM IST** (extended from noon, which a judge had confirmed earlier; the package README says 11:59 PM). Submit `outputs.zip` + `outputs_hash.txt`.
 - End-term submission (report, code.zip, outputs.zip, evaluation.zip, data_manifest.csv, demo.mp4, summary.md): ask the
   team for the final date; `outputs.zip` must still match the locked hash.
 

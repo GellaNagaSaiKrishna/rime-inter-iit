@@ -52,7 +52,7 @@ Minimal-pair clip = has a `target_word` and a `contrast` (e.g. भात vs ब�
 
 [x] rerun gives same output (not run; code has no sampling, seed 0, greedy Whisper, so it should)
 
-## Outputs lock checklist (deadline 5 Dec 2026, 12:00 noon IST, confirmed with judge)
+## Outputs lock checklist (deadline 5 Dec 2026, 9:00 PM IST, extended from noon)
 
 Done:
 - [x] All outputs generated with frozen code: Part 1 (400 pairs + 30/30 voice), Part 2 (75/75), Part 3 (50/50), Part 4 (2 x 11,160 rows)
@@ -64,9 +64,9 @@ Done:
 - [x] Corpus on Drive unchanged for us (checked 5 Dec): `UPLOAD_TO_DRIVE.zip` re-downloaded, same SHA-256 `52cb1f82...` as our copy, same 4,662 files as `endterm_work/corpus/`. New `changes/` folder has 7 zips for Track 2 teams only (2477, 4389, 6621, 6739, 7532, 7882, 9786), each just `captioner/clips.csv`, `generator/descriptions.csv`, `selection.json`; nothing for Track 1, so outputs stay as they are
 
 Remaining:
-- [ ] Judges: does Part 4 need `unclear` in `predicted_word` for the 1,818 non-minimal-pair clips (now empty)? If yes: post-freeze wrapper, regenerate both Part 4 CSVs, rebuild zip, new hash (~15 min, no GPU). If no answer by ~11:00, submit as is.
+- [ ] Judges: does Part 4 need `unclear` in `predicted_word` for the 1,818 non-minimal-pair clips (now empty)? If yes: post-freeze wrapper, regenerate both Part 4 CSVs, rebuild zip, new hash (~15 min, no GPU). If no answer by ~19:00, submit as is.
 - [ ] Judges: approval of the input conversions (Parts 1-4) and the Part 3 date-rule wrapper (asked on Discord, no answer yet; doesn't block the lock)
-- [ ] Submit `outputs.zip` + `outputs_hash.txt` on the official link before 12:00 noon
+- [ ] Submit `outputs.zip` + `outputs_hash.txt` on the official link before 9:00 PM
 - [ ] After submitting: never rebuild or touch `outputs.zip` (rebuilding can change the hash even with the same files); keep the submitted copy for the end-term upload
 
 ## Answers: what is released and why it can't be used for tuning
