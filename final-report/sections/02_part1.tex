@@ -7,7 +7,7 @@ Part~1 is an automatic pipeline that turns crowd-sourced Vaani recordings~\cite{
 \subsection{Prior Work, Gap, and Hypothesis}
 \label{sec:part1_framing}
 
-Large Indic and multilingual corpora filter found speech so that transcripts match the audio~\cite{mms,indicvoicesr}. Vaani~\cite{vaani} has $465.51$ hours ($259{,}081$ clips) of spontaneous Maithili speech, but after the prescribed tag-stripping baseline, the $10{,}031$ transcribed clips ($18.44$ hours) still contain Hindi speech, transcripts that do not match the audio, and acoustic defects. Gap: no published filter checks crowd-sourced Maithili pairs for language with both grammar and audio cues.
+Large Indic and multilingual corpora filter found speech so that transcripts match the audio~\cite{mms,indicvoicesr}. Vaani~\cite{vaani} has $465.51$ hours ($259{,}081$ clips) of spontaneous Maithili speech, but after the prescribed tag-stripping baseline, the $10{,}031$ transcribed clips ($18.06$ hours) still contain Hindi speech, transcripts that do not match the audio, and acoustic defects. Gap: no published filter checks crowd-sourced Maithili pairs for language with both grammar and audio cues.
 
 Hypothesis: closed-class Maithili grammar markers, combined with audio LID, an ASR check and acoustic thresholds, remove Hindi and damaged clips from the transcribed pool and raise precision without hurting the Part~2 voice.
 
@@ -25,7 +25,7 @@ Choices where the problem statement is silent. (1) Transcripts stay in Devanagar
 \subsection{Baselines and Controlled Comparisons}
 \label{sec:part1_eval}
 
-The baseline manifest (\texttt{baseline\_pipeline\_manifest.csv}, $10{,}031$ pairs, $18.44$ hours, SHA-256 \texttt{a5cee32e...}) applies only the six prescribed tag-stripping steps. For precision, a native Maithili annotator reviewed $196$ of the $200$ baseline pairs that Appendix~A selects with seed 42 ($192$ resolved, $4$ uncertain). For voice gain, the same Part~2 recipe, hyperparameters and seed are trained on each manifest, so only the data changes. Our contributed test set has $100$ new Devanagari sentences ($9$--$15$ words, mean $12.0$) not taken from Vaani, with English loanwords ($34$), numbers and prices ($20$), questions ($15$) and local names ($12$).
+The baseline manifest (\texttt{baseline\_pipeline\_manifest.csv}, $10{,}031$ pairs, $18.06$ hours, SHA-256 \texttt{a5cee32e...}) applies only the six prescribed tag-stripping steps. For precision, a native Maithili annotator reviewed $196$ of the $200$ baseline pairs that Appendix~A selects with seed 42 ($192$ resolved, $4$ uncertain). For voice gain, the same Part~2 recipe, hyperparameters and seed are trained on each manifest, so only the data changes. Our contributed test set has $100$ new Devanagari sentences ($9$--$15$ words, mean $12.0$) not taken from Vaani, with English loanwords ($34$), numbers and prices ($20$), questions ($15$) and local names ($12$).
 
 \subsection{Results, Errors, and Limits}
 \label{sec:part1_results}
@@ -42,7 +42,7 @@ We count a pair as correct under the problem statement's rule, where Hindi or En
 \toprule
 Rule & Precision & 95\% CI & Strict & Clips (hours) \\
 \midrule
-Baseline & 0.766 & [0.701, 0.820] & 0.599 & 10,031 (18.44) \\
+Baseline & 0.766 & [0.701, 0.820] & 0.599 & 10,031 (18.06) \\
 Anti-Hindi & 0.879 & [0.800, 0.929] & 0.717 & 5,050 (8.52) \\
 Rescue, tight & 0.943 & [0.882, 0.974] & 0.774 & 5,573 (9.78) \\
 All signals & 0.972 & [0.904, 0.992] & 0.778 & 3,816 (6.63) \\
