@@ -17,6 +17,7 @@ conversions they needed, and the one change to how Part 3 runs.
 | `Part3/convert_replies.py` | Part 3 `replies.csv` column names for the frozen `prepare_inputs.py` |
 | `Part4/convert_clips.py` | Part 4 `clips.csv` column names for the frozen `evaluate.py` |
 | `Part-2/score_endterm.py` | Part 2 automatic measures on the locked outputs, after the answers (below); reads only |
+| `Part-2/checks_endterm.py` | Extra (non-official) Part 2 checks for the report: language ID and the digit-item split; reads only |
 | `RUN_ENDTERM.md` | This note |
 
 The conversions only rename columns or split one file into per-team folders. Texts, items and order are unchanged,
@@ -130,3 +131,10 @@ python Part-2/score_endterm.py --items <released>/part2/items.csv --references <
 
 Writes `per_item.csv` (similarity, transcript and CER for each item and condition), `summary.csv` and
 `points.json`; the run is in `evaluation.zip` (`part2/scores_endterm/`).
+
+Extra checks for the report (Whisper language ID as in the frozen `eval2.py`, wrong-language outputs, CER on items
+with digits or symbols; CI keys `part2_p_target/<lang>` and `part2_wrong_language/<lang>` are our own):
+
+```bash
+python Part-2/checks_endterm.py --per-item <out>/per_item.csv --seed 20261203 --out <out_checks>
+```
