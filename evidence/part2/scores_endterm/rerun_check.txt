@@ -1,0 +1,6 @@
+Determinism check, 2026-12-06T08:59Z: Part-2/score_endterm.py run twice with the command in command.sh (second run output to a scratch folder).
+Result: per_item.csv, summary.csv and points.json byte-identical in both runs.
+1e553b5681e6a531ecad68291976ac0f09af067c9c79c43d8dfdf0a127849daa  per_item.csv
+1d15072b866729c2953094937642076545c7e3097af392ebc243eb65c885b2d2  summary.csv
+d81e85b49e4b550ab59157ccf7a05d59f3aa2638781ec3f19956fb2d065d214a  points.json
+GPU: NVIDIA GeForce RTX 5090; code: endterm-run c394a5d + new file Part-2/score_endterm.py (sha256 88337743389e790b2dfd28bb1101d234c1e12e89d6559e5a58ac4ff339efd7ad)

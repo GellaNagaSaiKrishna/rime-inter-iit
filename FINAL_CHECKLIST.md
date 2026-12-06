@@ -54,7 +54,7 @@ Ties: fewer total GPU-hours ranks higher, so report them accurately.
 
 ## 2. code.zip (reproducibility, 10 points)
 
-Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 6 new files), not `main`.
+Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 7 new files), not `main`.
 
 - [x] Frozen source, `freeze.txt`, `RUN_ENDTERM.md` (commands for all four parts)
 - [x] Pinned dependencies: `pyproject.toml` + `uv.lock`, `Part1/requirements.txt`, `Part3/requirements.txt`
@@ -70,8 +70,8 @@ Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 6 new files), n
 ## 3. evaluation.zip (measurements and evidence)
 
 - [x] Run evidence for Parts 1-4 (`evidence/part*`), Appendix A check, rerun checks, outputs audit
-- [ ] Wait for the answers package (Part 2 reference recordings, Part 3 accepted-reading index, Part 4 clip metadata); not received yet
-- [ ] Part 2 speaker similarity (WavLM-SV) and intelligibility (Whisper-large-v3 CER, NFC, lowercase, no punctuation, collapsed whitespace), system and baseline, each language, with Appendix A bootstrap CIs (keys `part2_speaker_similarity/<lang>`, `part2_intelligibility/<lang>`, 1,000 replicates, positions 24 and 974); per-item values, transcripts, logs
+- [x] Answers package received 6 Dec 2026, IDs checked (`evidence/answers_manifest.txt`)
+- [x] Part 2 speaker similarity (WavLM-SV) and intelligibility (Whisper-large-v3 CER, NFC, lowercase, no punctuation, collapsed whitespace), system and baseline, each language, with Appendix A bootstrap CIs (keys `part2_speaker_similarity/<lang>`, `part2_intelligibility/<lang>`, 1,000 replicates, positions 24 and 974); per-item values, transcripts, logs (`evidence/part2/scores_endterm/`, `Part-2/score_endterm.py`)
 - [ ] Optional: Part 3 ASR check of facts against accepted readings; Part 4 scores by `system_id` and pairwise order from clip metadata (own analysis, not official)
 - [ ] Any commercial API comparison: provider, model/version, settings, run date, returned outputs
 - [ ] Build `evaluation.zip` = `evidence/` + measurements

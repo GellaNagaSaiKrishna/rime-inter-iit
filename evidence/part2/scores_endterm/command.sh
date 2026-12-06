@@ -1,0 +1,2 @@
+# run from /mnt/HDD/rime/vedant-repos/frozen, branch endterm-run
+HF_HOME=/mnt/HDD/rime/hf HF_HUB_OFFLINE=1 /mnt/HDD/rime/venvs/p2-omnivoice/bin/python Part-2/score_endterm.py --items /mnt/HDD/rime/endterm_work/part2/items.csv --references /mnt/HDD/rime/answers_dl/team/part2/references.csv --system /mnt/HDD/rime/vedant-repos/outputs/outputs/part2/system --baseline /mnt/HDD/rime/vedant-repos/outputs/outputs/part2/baseline --seed 20261203 --out /mnt/HDD/rime/vedant-repos/outputs/evidence/part2/scores_endterm
