@@ -14,9 +14,10 @@ Table~\ref{tab:p1-signals} reports the single-signal discriminative power across
 \label{tab:p1-signals}
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Signal (Higher = Valid) & AUC-ROC & Adj. Spearman $\rho$ \\
+Signal (higher = valid) & AUC & Adj.\ $\rho$ \\
 \midrule
 \texttt{lexical\_marker\_ratio} (True) & 0.8392 & 0.5359 \\
 \texttt{maithili\_distinctive\_hits} (True) & 0.7517 & 0.4225 \\
@@ -37,15 +38,16 @@ Table~\ref{tab:p1-untrans} details the yield and compute across the production t
 \label{tab:p1-untrans}
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Stage & Clips & Hours & GPU-Hours \\
+Stage & Clips & Hours & GPU-h \\
 \midrule
-Transcribed Pool (Diagnostics, LID, ASR) & 10,031 & 18.44 & 4.00 (T4) \\
-\textbf{Final Production Manifest (v1, \texttt{OP2})} & \textbf{4,338} & \textbf{7.56} & \textbf{4.00 (T4)} \\
+Transcribed pool (diag., LID, ASR) & 10,031 & 18.44 & 4.00 (T4) \\
+\textbf{Final manifest (v1, \texttt{OP2})} & \textbf{4,338} & \textbf{7.56} & \textbf{4.00 (T4)} \\
 \midrule
-Untranscribed Stream (Stage 1 Acoustic) & 18,993 & 35.61 & 0.00 (CPU) \\
-Untranscribed v2 Ablation (Excluded from Prod) & 4,008 & 7.39 & 1.25 (5090 Ti) \\
+Untranscribed, stage 1 (acoustic) & 18,993 & 35.61 & 0 (CPU) \\
+Untranscribed v2 (not frozen) & 4,008 & 7.39 & 1.25 (5090) \\
 \bottomrule
 \end{tabular}
 \end{table}
