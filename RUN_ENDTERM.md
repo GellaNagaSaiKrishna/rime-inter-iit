@@ -5,25 +5,29 @@ conversions they needed, and the one change to how Part 3 runs.
 
 ## Frozen code and what was added
 
-- Frozen commit (in `freeze.txt`): `43128ae91b7bca1201138b423652ec2ca4653eb2`. The `freeze.txt` in this archive is
-  the submitted one, from commit `6d29ef3`, which changes only the three "code commit" lines of `freeze.txt` to name
-  `43128ae` (a commit cannot hold its own hash). Every other frozen file is as in `43128ae`.
-- Post-freeze commits (branch `endterm-run`) only add new files. No frozen file is modified:
-  `git diff --stat 6d29ef3 HEAD` lists only these.
-- Left out of `code.zip` because they are documents that no code reads: `midterm-report/`, `one-week-report/`,
-  `org-guidelines/`, `Part-2/research_papers/`, the organizer PDFs in `Part-2/`, and the LaTeX report folders
-  `Part-2/midterm phase-1/report/`, `Part-2/midterm phase-2/report*/` and `Part-2/part-2 submissions/report.pdf`.
+- Frozen commit: `43128ae91b7bca1201138b423652ec2ca4653eb2`. Every file of the frozen commit that is in `code.zip`,
+  `freeze.txt` included, is byte-identical to `43128ae`. Files were only added after the freeze, none was modified or
+  deleted: `git diff --name-status 43128ae HEAD` lists eight `A` lines and nothing else.
+- `freeze.txt` here is the one inside `43128ae`, whose "code commit" lines name its parent `afc9931` because a commit
+  cannot contain its own hash. The `freeze.txt` we submitted at the freeze (commit `6d29ef3`) is this file with those
+  three lines naming `43128ae`, and nothing else changed. Checkpoint hashes, commands and seeds are the same in both.
+- Left out of `code.zip`: 75 document files that no code reads (24 PDF, 19 LaTeX sources, 12 fonts and other LaTeX
+  build files). They are `midterm-report/`, `one-week-report/` (its LaTeX and `build.sh`), `org-guidelines/`,
+  `Part-2/research_papers/`, the organizer PDFs in `Part-2/`, `Part-2/midterm phase-1/report/`,
+  `Part-2/midterm phase-2/report*/` and `Part-2/part-2 submissions/report.pdf`.
 
-| New file | Why |
-|---|---|
-| `Part3/infer_frontend_guarded.py` | Runs the frozen `Part3/infer_frontend.py` with one guard (below) |
-| `Part-2/convert_voice_test.py` | Part 1 voice-test inputs into the layout of the frozen `build_dev.py --voice-test` |
-| `Part-2/convert_test_items.py` | Part 2 `items.csv` into the per-team layout of the frozen `build_dev.py --test-sets` |
-| `Part3/convert_replies.py` | Part 3 `replies.csv` column names for the frozen `prepare_inputs.py` |
-| `Part4/convert_clips.py` | Part 4 `clips.csv` column names for the frozen `evaluate.py` |
-| `Part-2/score_endterm.py` | Part 2 automatic measures on the locked outputs, after the answers (below); reads only |
-| `Part-2/checks_endterm.py` | Extra (non-official) Part 2 checks for the report: language ID and the digit-item split; reads only |
-| `RUN_ENDTERM.md` | This note |
+The eight added files. None changes a model, a checkpoint, a prompt, a seed or a frozen script.
+
+| Added file | What it contains | Why it was needed | Effect on the locked outputs |
+|---|---|---|---|
+| `Part-2/convert_voice_test.py` | Reads the released `part1/sentences.csv` and `speaker.csv` and writes the CSV and speaker folder that frozen `build_dev.py --voice-test` expects; asserts that sentences, IDs and order are unchanged | The released Part 1 files use other column names than our frozen code | None beyond the renaming: the frozen code reads the same 30 sentences |
+| `Part-2/convert_test_items.py` | Splits the released `part2/items.csv` into the per-team folders that frozen `build_dev.py --test-sets` reads, keyed by pooled ID; asserts that items and texts are unchanged | Released column names differ, and bare item IDs repeat across teams | None beyond the renaming |
+| `Part3/convert_replies.py` | Renames `pooled_id` to `id` and `language_pair` to `pair` in the released `part3/replies.csv` for frozen `prepare_inputs.py` | Released column names differ | None beyond the renaming |
+| `Part4/convert_clips.py` | Renames `pooled_id` to `clip_id`, `corpus_audio` to `audio_path` and `corpus_reference_audio` to `reference_audio_path` in the released `part4/clips.csv` for frozen `evaluate.py` (the input contract of the problem statement) | Released column names differ from the contract | None beyond the renaming |
+| `Part3/infer_frontend_guarded.py` | 24 lines: imports frozen `rules_frontend.py`, wraps its date rule so that a day/month match that is not a valid date (day not 1-31 or month not 1-12) is left unchanged, then runs frozen `infer_frontend.py` unchanged | Released reply `2259/hien_045` ("H.No. 2/14") made the frozen date rule raise `IndexError` and stop the whole Part 3 run (below) | Changes one reply, `2259/hien_045`, which the frozen code could not produce at all; the other 49 system rewrites are identical to the frozen code's |
+| `Part-2/score_endterm.py` | Part 2 automatic measures on the locked outputs after the answers release: WavLM-SV similarity, Whisper-large-v3 CER, Appendix A bootstrap; imports the frozen models and helpers | Required end-term measurement | None: reads outputs only |
+| `Part-2/checks_endterm.py` | Extra Part 2 checks for the report (Whisper language ID, CER on items with and without digits) | Report analysis | None: reads outputs only |
+| `RUN_ENDTERM.md` | This note: commands, conversions, the Part 3 guard, output names | Documents the end-term run | None |
 
 The conversions only rename columns or split one file into per-team folders. Texts, items and order are unchanged,
 and each script asserts this. They are needed because the released CSVs use other column names than our frozen code
@@ -34,7 +38,7 @@ The Part 3 guard: released reply `2259/hien_045` contains "H.No. 2/14". The froz
 Part 3 run. `infer_frontend_guarded.py` leaves a d/m match unchanged when it is not a valid date (day not 1-31 or month
 not 1-12); every valid date goes through the frozen code. Re-running the frozen verifier on the same model outputs
 gives identical results for the other 49 replies; the frozen code crashes on `2259/hien_045`, which is now read as
-"H.No. दो/चौदह" (*do/chaudah*). The check is in `evaluation.zip` (`part3/identical_check.txt`).
+"H.No. दो/चौदह" (*do/chaudah*). The check is in `evaluation.zip` (`part3_wrapper_check/identical_check.txt`).
 
 All checkpoints used match the SHA-256 hashes in `freeze.txt`. Hardware: one RTX 5090 (shared). Every input is
 generated once.

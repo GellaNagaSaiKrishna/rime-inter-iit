@@ -3,7 +3,7 @@
 # match the SHA-256 below.
 
 ## Part 1: Maithili data pipeline
-code commit: 43128ae91b7bca1201138b423652ec2ca4653eb2
+code commit: afc993175c0fce6e34c180217c4856d58e696610
 manifests (sha256  file  pairs):
 d0b904cdf8d988d17435d71a656ee324bfa3d00f3d98cd53e0b978f67dc4d79a  Part1/outputs/manifests/pipeline_manifest.csv  4338 (7.56 h)
 a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d  Part1/references/original/baseline_artifacts/baseline_pipeline_manifest.csv  10031 (18.06 h)
@@ -28,7 +28,7 @@ ee246a9bd9fbc6daa375e5845ad9b0140d673c6e06647732a65c050a9e008b49  facebook/mms-1
 (the system checkpoint and the audio tokenizer are listed in the Part 2 block)
 
 ## Part 2: cross-lingual voice cloning
-code commit: 43128ae91b7bca1201138b423652ec2ca4653eb2
+code commit: afc993175c0fce6e34c180217c4856d58e696610
 system:   OmniVoice (k2-fsa/OmniVoice@c5fdb5ccb189) fine-tuned on Part 1 pipeline_manifest.csv (Maithili) plus a fixed
           Hindi/Tamil/English replay set (950 FLEURS dev clips): bash Part-2/finetune/train.sh v1
           (train_partial.py: top 8 of 28 layers + audio layers, 600 steps, lr 1e-4, batch 4096 tokens x 2, seed 42,
@@ -48,7 +48,7 @@ fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d  k2-fsa/OmniVoi
 a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95  openai/whisper-large-v3@06f233fe06e7  model.safetensors (prompt transcription)
 
 ## Part 3: reading facts, names and mixed-language replies
-code commit: 43128ae91b7bca1201138b423652ec2ca4653eb2
+code commit: afc993175c0fce6e34c180217c4856d58e696610
 system:   frontend = Qwen2.5-1.5B-Instruct + frozen LoRA adapter (Part3/lora_out, fetched by Part3/fetch_adapter.sh) with the
           verifier, falling back to rules v3; voice = the Part 2 system (v1/checkpoint-600), unchanged
           VOICE_PY=<omnivoice env python> VOICE_CKPT=<ckpt>/v1/checkpoint-600 bash Part3/run_final.sh <released part3 inputs> <pooled speaker enrollment.wav> <out dir>
