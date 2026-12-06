@@ -5,9 +5,14 @@ conversions they needed, and the one change to how Part 3 runs.
 
 ## Frozen code and what was added
 
-- Frozen commit (in `freeze.txt`): `43128ae91b7bca1201138b423652ec2ca4653eb2`.
+- Frozen commit (in `freeze.txt`): `43128ae91b7bca1201138b423652ec2ca4653eb2`. The `freeze.txt` in this archive is
+  the submitted one, from commit `6d29ef3`, which changes only the three "code commit" lines of `freeze.txt` to name
+  `43128ae` (a commit cannot hold its own hash). Every other frozen file is as in `43128ae`.
 - Post-freeze commits (branch `endterm-run`) only add new files. No frozen file is modified:
-  `git diff --stat 43128ae HEAD` lists only these.
+  `git diff --stat 6d29ef3 HEAD` lists only these.
+- Left out of `code.zip` because they are documents that no code reads: `midterm-report/`, `one-week-report/`,
+  `org-guidelines/`, `Part-2/research_papers/`, the organizer PDFs in `Part-2/`, and the LaTeX report folders
+  `Part-2/midterm phase-1/report/`, `Part-2/midterm phase-2/report*/` and `Part-2/part-2 submissions/report.pdf`.
 
 | New file | Why |
 |---|---|
