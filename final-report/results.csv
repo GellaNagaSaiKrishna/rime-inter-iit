@@ -211,3 +211,5 @@ track,part,language,system,measure,value,ci_lo,ci_hi,n_items,set
 1,4,ta,current,similarity_auc_human_vs_tts,0.560,,,1857,"end-term, label-free (unofficial)"
 1,4,ta,current,minimal_pair_target_human,0.669,,,169,"end-term, label-free (unofficial)"
 1,4,ta,current,minimal_pair_unclear_human,0.000,,,169,"end-term, label-free (unofficial)"
+1,2,avg,omnivoice_target_lang_minus_short_enroll_own,p_target_diff,0.011,-0.009,0.036,60,dev own set
+1,2,avg,omnivoice_stock_openvoice_minus_stock_fleurs,speaker_similarity_diff,-0.024,,,240,dev
