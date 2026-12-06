@@ -39,8 +39,8 @@ writes the archive to `/mnt/HDD/rime/vedant-repos/` and verifies it in a clean f
   does not point to `RUN_ENDTERM.md` (README is frozen, left unchanged).
 - Task 4: also includes `part2_language_id_checks/` (p(target) and wrong-language rows of `tab:p2test`) and the
   Part 4 `summary_ci.csv`.
-- Task 5: added one row for the organizers' end-term inputs (8.80 h, 7.64 h of it Part 4). Report mismatch: Part 1
-  says the baseline manifest is 18.44 h, but freeze.txt, the manifest and the discussion say 18.06 h.
+- Task 5: added one row for the organizers' end-term inputs (8.80 h, 7.64 h of it Part 4). The report now uses 18.06 h
+  for the baseline manifest everywhere (18.44 h only remains in frozen Part 1 dev tables inside `code.zip`).
 - Task 6: rewritten with the report's current numbers, 601 words, one A4 page at 11 pt.
 
 | # | Task | Inputs / how | Done when |
