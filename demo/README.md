@@ -56,6 +56,7 @@ Writes `demo\video\out\demo.mp4` (and a WebM preview). Segments, as `demo.md` as
 | 1 | 1 + 2 | two of our Maithili sentences: voice-gain baseline, then ours (v1) |
 | 2 | 3 | a Tamil-English reply with an ID, date and time: sarvam-m's rewrite, then ours, both read by v1 |
 | 3 | 2 | C (English) in Hindi: C's real recording, stock OmniVoice, ours |
+| 3b | 2 | the same in Tamil (`--xl2 C_ta_01`; `--xl2 ""` skips it) |
 | 4 | 4 | our evaluator's scores next to the baseline evaluator's |
 | 5 | – | a failure that remains: digits read raw |
 | 6 | – | close |

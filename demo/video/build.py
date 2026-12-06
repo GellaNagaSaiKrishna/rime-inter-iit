@@ -42,8 +42,11 @@ ap.add_argument("--clips", default=str(DEMO / "kaggle" / "out" / "clips"))
 ap.add_argument("--mai", default="3089__mai_073,3089__mai_045")
 ap.add_argument("--reply", default="ta-en-018")
 ap.add_argument("--xl", default="C_hi_02")
+ap.add_argument("--xl2", default="C_ta_01", help="a second cross-language sentence (segment 3b); '' to skip")
 ap.add_argument("--failure", default="3089__mai_028")
 ap.add_argument("--intro", default=str(HERE / "intro" / "intro.mp4"))
+ap.add_argument("--reuse", default="", help="comma-separated segment names whose out/<name>.mp4 is kept as is")
+ap.add_argument("--name", default="demo.mp4", help="output file name in out/")
 ap.add_argument("--no-music", action="store_true", help="no background music under the title and stats frames")
 a = ap.parse_args()
 sys.stdout.reconfigure(encoding="utf-8")
@@ -249,6 +252,8 @@ class Seg:
         return ok
 
     def build(self):
+        if self.name in a.reuse.split(",") and (OUT / f"{self.name}.mp4").exists():   # unchanged segment
+            return OUT / f"{self.name}.mp4", sum(math.ceil(len(x["audio"]) / SR * FPS) / FPS for x in self.scenes)
         audio, gain, lst, waves, t = [], [], ["ffconcat version 1.0"], {}, 0.0
         for j, s in enumerate(self.scenes):
             n = math.ceil(len(s["audio"]) / SR * FPS)
@@ -364,32 +369,42 @@ s.still(f'<div class="title" style="font-size:52px">What the listener hears</div
         8.0, placeholder=not info["ours"])
 segs.append(s)
 
-# 3: Part 2, cross-language: C (English) in Hindi or Tamil
-xl = a.xl
-xlang = LANG[xl.split("_")[1]]
-s = Seg("3_language", "Part 2 \u00b7 cross-language cloning")
-s.still(f'<div class="title">Same voice, another language: {xlang}</div>'
-        f'<div class="line">C was cloned from English only.<br>'
-        f'<b>Real</b> {xlang} recording by C &rarr; <b>stock OmniVoice</b> (baseline) &rarr; <b>ours</b> (v1 fine-tune)</div>', 4.0)
-XL_CARDS = [("real", "REAL", f"C's own {xlang} recording"), ("stock", "BASELINE", "stock OmniVoice (c5fdb5cc)"),
-            ("ours", "OURS", "OmniVoice v1 fine-tune")]
-mid = f'<div class="text" style="font-size:52px">{esc(SENT[xl])}</div><div class="gloss">{esc(GLOSS[xl])}</div>'
-s.still(mid, 1.6, XL_CARDS, FOOT_PLAY)
-s.play(mid, XL_CARDS, "real", TS / "answers" / f"{xl}.wav", 7.0, foot=FOOT_REAL)
-xinfo = {}
-for key, d in (("stock", "omnivoice_k0"), ("ours", "omnivoice_v1_k0")):
-    p, xinfo[key] = clip("xl", d, xl)
-    s.play(mid, XL_CARDS, key, p, 7.0)
+# 3: Part 2, cross-language: C (English) in Hindi, then (3b) in Tamil
 fmt = lambda v: f"{v:.3f}" if v is not None else "&ndash;"  # noqa: E731
-pooled = {"Hindi": ("0.922", "0.955"), "Tamil": ("0.855", "0.904")}[xlang]
-s.still(f'<div class="title" style="font-size:52px">How close to C&rsquo;s real voice?</div>'
-        f'<div class="stat">This sentence, WavLM-SV similarity to C&rsquo;s real recording:<br>'
-        f'baseline <span class="n">{fmt(xinfo["stock"].get("sim_real_recording"))}</span> &nbsp;&middot;&nbsp; '
-        f'ours <span class="n" style="color:{COL["ours"]}">{fmt(xinfo["ours"].get("sim_real_recording"))}</span></div>'
-        f'<div class="line">Pooled Part 2 test (75 items, 34 speakers), {xlang} targets, baseline &rarr; ours:<br>'
-        f'probability the output is in the target language <b>{pooled[0]} &rarr; {pooled[1]}</b></div>',
-        6.0, placeholder=not xinfo["ours"])
-segs.append(s)
+
+
+def xl_segment(xl, name, again=False):
+    xlang = LANG[xl.split("_")[1]]
+    s = Seg(name, "Part 2 \u00b7 cross-language cloning")
+    s.still(f'<div class="title">{"Same voice, and in " + xlang if again else "Same voice, another language: " + xlang}</div>'
+            f'<div class="line">C was cloned from English only.<br>'
+            f'<b>Real</b> {xlang} recording by C &rarr; <b>stock OmniVoice</b> (baseline) &rarr; <b>ours</b> (v1 fine-tune)</div>',
+            3.0 if again else 4.0)
+    cards = [("real", "REAL", f"C's own {xlang} recording"), ("stock", "BASELINE", "stock OmniVoice (c5fdb5cc)"),
+             ("ours", "OURS", "OmniVoice v1 fine-tune")]
+    mid = f'<div class="text" style="font-size:52px">{esc(SENT[xl])}</div><div class="gloss">{esc(GLOSS[xl])}</div>'
+    s.still(mid, 1.6, cards, FOOT_PLAY)
+    s.play(mid, cards, "real", TS / "answers" / f"{xl}.wav", 7.0, foot=FOOT_REAL)
+    info = {}
+    for key, d in (("stock", "omnivoice_k0"), ("ours", "omnivoice_v1_k0")):
+        p, info[key] = clip("xl", d, xl)
+        s.play(mid, cards, key, p, 7.0)
+    pooled = {"Hindi": ("0.922", "0.955"), "Tamil": ("0.855", "0.904")}[xlang]
+    s.still(f'<div class="title" style="font-size:52px">How close to C&rsquo;s real voice?</div>'
+            f'<div class="stat">This sentence, WavLM-SV similarity to C&rsquo;s real recording:<br>'
+            f'baseline <span class="n">{fmt(info["stock"].get("sim_real_recording"))}</span> &nbsp;&middot;&nbsp; '
+            f'ours <span class="n" style="color:{COL["ours"]}">{fmt(info["ours"].get("sim_real_recording"))}</span></div>'
+            f'<div class="line">Pooled Part 2 test (75 items, 34 speakers), {xlang} targets, baseline &rarr; ours:<br>'
+            f'probability the output is in the target language <b>{pooled[0]} &rarr; {pooled[1]}</b></div>',
+            6.0, placeholder=not info["ours"])
+    segs.append(s)
+    return xlang, info
+
+
+xl = a.xl
+xlang, xinfo = xl_segment(xl, "3_language")
+if a.xl2:
+    xl_segment(a.xl2, "3b_language", again=True)
 
 # 4: Part 4, our evaluator vs the baseline evaluator, on the clips above
 s = Seg("4_evaluator", "Part 4 \u00b7 automatic evaluator")
@@ -480,18 +495,18 @@ norm = "".join(f"[{i}:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decre
                for i in range(len(seq)))
 ff([*inputs, "-filter_complex", norm + "".join(f"[v{i}][a{i}]" for i in range(len(seq))) +
     f"concat=n={len(seq)}:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium",
-    "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-movflags", "+faststart", str(OUT / "demo.mp4")])
-info = ff(["-i", str(OUT / "demo.mp4"), "-f", "null", "-"])
+    "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-movflags", "+faststart", str(OUT / a.name)])
+info = ff(["-i", str(OUT / a.name), "-f", "null", "-"])
 d = info[info.rindex("time=") + 5:].split()[0]
 h, m_, sec = d.split(":")
 total_all = int(h) * 3600 + int(m_) * 60 + float(sec)
-print(f"demo.mp4  {total_all:6.1f} s  ({int(total_all // 60)}:{total_all % 60:04.1f})"
+print(f"{a.name}  {total_all:6.1f} s  ({int(total_all // 60)}:{total_all % 60:04.1f})"
       + ("  intro included" if intro.exists() else "  (no intro yet: demo/video/intro/intro.mp4)"))
 if total_all > 240:
     print("WARNING: longer than the 4:00 limit")
 # VS Code's preview cannot play AAC: WebM copies (VP9 + Opus) for previewing in the editor; the .mp4 is the deliverable
 (OUT / "preview").mkdir(exist_ok=True)
-ff(["-i", str(OUT / "demo.mp4"), "-c:v", "libvpx-vp9", "-crf", "36", "-b:v", "0", "-deadline", "realtime", "-cpu-used", "8",
-    "-row-mt", "1", "-c:a", "libopus", "-b:a", "128k", str(OUT / "preview" / "demo.webm")])
-print("preview for VS Code: out/preview/demo.webm")
+ff(["-i", str(OUT / a.name), "-c:v", "libvpx-vp9", "-crf", "36", "-b:v", "0", "-deadline", "realtime", "-cpu-used", "8",
+    "-row-mt", "1", "-c:a", "libopus", "-b:a", "128k", str(OUT / "preview" / (Path(a.name).stem + ".webm"))])
+print(f"preview for VS Code: out/preview/{Path(a.name).stem}.webm")
 print("placeholders (not generated yet):" if missing else "all clips present", *missing, sep="\n  ")
