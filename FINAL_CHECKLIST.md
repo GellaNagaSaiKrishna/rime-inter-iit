@@ -13,6 +13,40 @@ penalised). Confirm the name and whether a password is needed: the portal guidel
   report.pdf  code.zip  outputs.zip  evaluation.zip  data_manifest.csv  demo.mp4  summary.md
 ```
 
+## Marks breakdown (problem statement, Scoring)
+
+Total 100: mid-term 30 (done), final 60, presentation 10. Judged criteria get a 0-4 score per judge against the
+anchors; points = average score / 4 x weight. Results are computed: weight x a share from 0 to 1.
+
+| Item | Criterion it feeds | Points | Top anchor (score 4) / formula |
+|---|---|---|---|
+| `outputs.zip` (+ `evaluation.zip` for our automatic measures) | Results (computed) | 20 | 5 per part, see below. Outputs that are edited or do not match the locked hash lose all 20 |
+| `report.pdf` | Novelty and depth: lead part (Part 2) | 14 | A new method or insight explored in depth; a clearly explained negative result can reach 4 |
+| `report.pdf` | Novelty and depth: rest of the system | 6 | Meaningful adaptations across the rest, all working in one system |
+| `report.pdf` + `evaluation.zip` | Rigour | 10 | Controlled comparisons for every part, ablations, errors by category, CIs, honest limits. No controlled comparison for the lead part caps it at score 1 (2.5 points) |
+| `code.zip` | Reproducibility | 10 | Runs as documented, and the frozen system reproduces the submitted outputs (score 2: runs after fixes; 0: does not run) |
+| Final presentation (in person) | Final presentation | 8 | Clear, shows deep understanding, answers questions well |
+| `summary.md` | summary.md | 2 | A non-specialist could explain what we built and found, with one concrete example |
+| `demo.mp4` | No points of its own | - | Required component (missing or extra files are penalised); judges hear the system next to its baseline |
+| `data_manifest.csv` | No points of its own | - | Required component; shows every source is licensed and the Part 1 data rules were followed |
+
+Results, 5 points per part (computed from `outputs.zip`; a part with a missing output scores 0):
+
+| Part | Measure | Points | Formula | Who scores |
+|---|---|---|---|---|
+| 1 | Pipeline precision | 2.5 | 2.5 x precision of our 200 pairs | Listeners |
+| 1 | Voice | 2.5 | 2.5 x (mean CMOS + 3) / 6 vs teams 5624, 9309 | Listeners |
+| 2 | Speaker similarity | 2 | 2 x our similarity / reference recordings', at most 2 | Us (WavLM-SV), verified by judges |
+| 2 | Intelligibility | 1.5 | 1.5 x (1 - our CER) / (1 - reference CER), 0 to 1.5 | Us (Whisper CER), verified by judges |
+| 2 | Naturalness, pronunciation | 0.75 + 0.75 | 0.75 x (mean CMOS + 3) / 6 each vs teams 3962, 1960, 5709 | Listeners |
+| 3 | Facts and names | 3 | 3 x share of facts and names heard correctly | Listeners |
+| 3 | Mixed-language reading | 2 | 2 x share of listeners passing all three questions | Listeners |
+| 4 | Agreement with listeners | 3 | 3 x our Spearman / human reference, 0 to 3 | Organizers |
+| 4 | Word identification | 1 | 1 x accuracy of `predicted_word` | Organizers |
+| 4 | Pairwise ranking | 1 | 1 x pair-order accuracy | Organizers |
+
+Ties: fewer total GPU-hours ranks higher, so report them accurately.
+
 ## 1. outputs.zip
 
 - [x] Locked and submitted; audit passes (`evidence/checks/audit_outputs.txt`)
