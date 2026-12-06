@@ -17,44 +17,96 @@ track,part,language,system,measure,value,ci_lo,ci_hi,n_items,set
 1,2,ta,phase1_inlp3_bo4,intelligibility,0.073,,,100,
 1,2,en,phase1_baseline,intelligibility,0.014,,,100,
 1,2,en,phase1_inlp3_bo4,intelligibility,0.013,,,100,
-1,2,avg,baseline,speaker_similarity,0.969,,,75,
-1,2,avg,baseline,intelligibility,0.13,,,75,
-1,2,avg,baseline,wrong_language,4,,,75,
-1,2,avg,baseline,p_target,0.892,,,75,
-1,2,avg,baseline,points,3.243,,,75,
-1,2,hi,baseline,speaker_similarity,0.972,,,25,
-1,2,hi,baseline,intelligibility,0.148,,,25,
-1,2,hi,baseline,wrong_language,2,,,25,
-1,2,hi,baseline,p_target,0.922,,,25,
-1,2,ta,baseline,speaker_similarity,0.968,,,25,
-1,2,ta,baseline,intelligibility,0.176,,,25,
-1,2,ta,baseline,wrong_language,1,,,25,
-1,2,ta,baseline,p_target,0.855,,,25,
-1,2,en,baseline,speaker_similarity,0.965,,,25,
-1,2,en,baseline,intelligibility,0.065,,,25,
-1,2,en,baseline,wrong_language,1,,,25,
-1,2,en,baseline,p_target,0.898,,,25,
-1,2,avg,current,speaker_similarity,0.97,,,75,
-1,2,avg,current,intelligibility,0.12,,,75,
-1,2,avg,current,wrong_language,1,,,75,
-1,2,avg,current,p_target,0.929,,,75,
-1,2,avg,current,points,3.259,,,75,
-1,2,hi,current,speaker_similarity,0.974,,,25,
-1,2,hi,current,intelligibility,0.151,,,25,
-1,2,hi,current,wrong_language,1,,,25,
-1,2,hi,current,p_target,0.955,,,25,
-1,2,ta,current,speaker_similarity,0.968,,,25,
-1,2,ta,current,intelligibility,0.165,,,25,
-1,2,ta,current,wrong_language,0,,,25,
-1,2,ta,current,p_target,0.904,,,25,
-1,2,en,current,speaker_similarity,0.966,,,25,
-1,2,en,current,intelligibility,0.045,,,25,
-1,2,en,current,wrong_language,0,,,25,
-1,2,en,current,p_target,0.928,,,25,
-1,2,avg,baseline,intelligibility_plain_text,0.066,,,62,
-1,2,avg,current,intelligibility_plain_text,0.061,,,62,
-1,2,avg,baseline,intelligibility_digits_symbols,0.433,,,13,
-1,2,avg,current,intelligibility_digits_symbols,0.403,,,13,
+1,2,avg,current,speaker_similarity,0.9701,0.9670,0.9734,75,test (locked)
+1,2,avg,current,intelligibility,0.1362,0.0992,0.1770,75,test (locked)
+1,2,avg,current,similarity_ratio,1.0000,1.0000,1.0000,75,test (locked)
+1,2,avg,current,intelligibility_ratio,0.9640,0.9263,0.9840,75,test (locked)
+1,2,avg,current,p_target,0.9064,0.8633,0.9370,75,test (locked)
+1,2,hi,current,speaker_similarity,0.9711,0.9659,0.9763,25,test (locked)
+1,2,hi,current,intelligibility,0.1884,0.1155,0.2635,25,test (locked)
+1,2,hi,current,similarity_ratio,1.0000,1.0000,1.0000,25,test (locked)
+1,2,hi,current,intelligibility_ratio,0.9354,0.8686,0.9931,25,test (locked)
+1,2,hi,current,p_target,0.9500,0.8738,0.9920,25,test (locked)
+1,2,ta,current,speaker_similarity,0.9693,0.9634,0.9748,25,test (locked)
+1,2,ta,current,intelligibility,0.1565,0.0833,0.2449,25,test (locked)
+1,2,ta,current,similarity_ratio,1.0000,1.0000,1.0000,25,test (locked)
+1,2,ta,current,intelligibility_ratio,0.9930,0.9106,1.0000,25,test (locked)
+1,2,ta,current,p_target,0.8692,0.8170,0.9140,25,test (locked)
+1,2,en,current,speaker_similarity,0.9700,0.9625,0.9763,25,test (locked)
+1,2,en,current,intelligibility,0.0637,0.0251,0.1129,25,test (locked)
+1,2,en,current,similarity_ratio,1.0000,1.0000,1.0000,25,test (locked)
+1,2,en,current,intelligibility_ratio,0.9635,0.9189,0.9963,25,test (locked)
+1,2,en,current,p_target,0.8999,0.8113,0.9598,25,test (locked)
+1,2,avg,current,points_similarity,2.0000,2.0000,2.0000,75,test (locked)
+1,2,avg,current,points_intelligibility,1.4459,1.3894,1.4761,75,test (locked)
+1,2,avg,current,points,3.4459,3.3894,3.4761,75,test (locked)
+1,2,avg,current,wrong_language,2,,,75,test (locked)
+1,2,avg,current,intelligibility_plain_text,0.0658,,,62,test (locked)
+1,2,avg,current,intelligibility_digits_symbols,0.4717,,,13,test (locked)
+1,2,avg,baseline,speaker_similarity,0.9690,0.9656,0.9723,75,test (locked)
+1,2,avg,baseline,intelligibility,0.1193,0.0842,0.1620,75,test (locked)
+1,2,avg,baseline,similarity_ratio,1.0000,1.0000,1.0000,75,test (locked)
+1,2,avg,baseline,intelligibility_ratio,0.9830,0.9446,0.9983,75,test (locked)
+1,2,avg,baseline,p_target,0.9116,0.8765,0.9376,75,test (locked)
+1,2,hi,baseline,speaker_similarity,0.9702,0.9640,0.9764,25,test (locked)
+1,2,hi,baseline,intelligibility,0.1391,0.0907,0.1896,25,test (locked)
+1,2,hi,baseline,similarity_ratio,1.0000,1.0000,1.0000,25,test (locked)
+1,2,hi,baseline,intelligibility_ratio,0.9922,0.9492,1.0000,25,test (locked)
+1,2,hi,baseline,p_target,0.9565,0.8920,0.9930,25,test (locked)
+1,2,ta,baseline,speaker_similarity,0.9700,0.9644,0.9750,25,test (locked)
+1,2,ta,baseline,intelligibility,0.1653,0.0801,0.2663,25,test (locked)
+1,2,ta,baseline,similarity_ratio,1.0000,1.0000,1.0000,25,test (locked)
+1,2,ta,baseline,intelligibility_ratio,0.9826,0.8857,1.0000,25,test (locked)
+1,2,ta,baseline,p_target,0.8463,0.7735,0.9033,25,test (locked)
+1,2,en,baseline,speaker_similarity,0.9668,0.9607,0.9720,25,test (locked)
+1,2,en,baseline,intelligibility,0.0534,0.0122,0.1051,25,test (locked)
+1,2,en,baseline,similarity_ratio,1.0000,1.0000,1.0000,25,test (locked)
+1,2,en,baseline,intelligibility_ratio,0.9741,0.9291,1.0000,25,test (locked)
+1,2,en,baseline,p_target,0.9319,0.8945,0.9609,25,test (locked)
+1,2,avg,baseline,points_similarity,2.0000,2.0000,2.0000,75,test (locked)
+1,2,avg,baseline,points_intelligibility,1.4744,1.4169,1.4975,75,test (locked)
+1,2,avg,baseline,points,3.4744,3.4169,3.4975,75,test (locked)
+1,2,avg,baseline,wrong_language,2,,,75,test (locked)
+1,2,avg,baseline,intelligibility_plain_text,0.0639,,,62,test (locked)
+1,2,avg,baseline,intelligibility_digits_symbols,0.3833,,,13,test (locked)
+1,2,avg,reference,speaker_similarity,0.9554,0.9493,0.9609,75,test (locked)
+1,2,avg,reference,intelligibility,0.1037,0.0816,0.1304,75,test (locked)
+1,2,avg,reference,p_target,0.8766,0.8324,0.9132,75,test (locked)
+1,2,hi,reference,speaker_similarity,0.9549,0.9452,0.9631,25,test (locked)
+1,2,hi,reference,intelligibility,0.1323,0.0946,0.1715,25,test (locked)
+1,2,hi,reference,p_target,0.9769,0.9615,0.9895,25,test (locked)
+1,2,ta,reference,speaker_similarity,0.9607,0.9512,0.9673,25,test (locked)
+1,2,ta,reference,intelligibility,0.1505,0.1017,0.2133,25,test (locked)
+1,2,ta,reference,p_target,0.7512,0.6261,0.8486,25,test (locked)
+1,2,en,reference,speaker_similarity,0.9505,0.9367,0.9629,25,test (locked)
+1,2,en,reference,intelligibility,0.0283,0.0118,0.0472,25,test (locked)
+1,2,en,reference,p_target,0.9017,0.8399,0.9486,25,test (locked)
+1,2,avg,reference,wrong_language,2,,,75,test (locked)
+1,2,avg,reference,intelligibility_plain_text,0.0736,,,62,test (locked)
+1,2,avg,reference,intelligibility_digits_symbols,0.2473,,,13,test (locked)
+1,2,avg,difference,speaker_similarity,0.0011,-0.0014,0.0038,75,test (locked)
+1,2,avg,difference,intelligibility,0.0169,-0.0042,0.0418,75,test (locked)
+1,2,avg,difference,similarity_ratio,0.0000,0.0000,0.0000,75,test (locked)
+1,2,avg,difference,intelligibility_ratio,-0.0190,-0.0448,0.0049,75,test (locked)
+1,2,avg,difference,p_target,-0.0052,-0.0307,0.0159,75,test (locked)
+1,2,hi,difference,speaker_similarity,0.0009,-0.0026,0.0044,25,test (locked)
+1,2,hi,difference,intelligibility,0.0493,0.0048,0.1054,25,test (locked)
+1,2,hi,difference,similarity_ratio,0.0000,0.0000,0.0000,25,test (locked)
+1,2,hi,difference,intelligibility_ratio,-0.0568,-0.1169,-0.0024,25,test (locked)
+1,2,hi,difference,p_target,-0.0066,-0.0243,0.0061,25,test (locked)
+1,2,ta,difference,speaker_similarity,-0.0008,-0.0060,0.0049,25,test (locked)
+1,2,ta,difference,intelligibility,-0.0088,-0.0504,0.0285,25,test (locked)
+1,2,ta,difference,similarity_ratio,0.0000,0.0000,0.0000,25,test (locked)
+1,2,ta,difference,intelligibility_ratio,0.0104,-0.0253,0.0577,25,test (locked)
+1,2,ta,difference,p_target,0.0229,-0.0155,0.0643,25,test (locked)
+1,2,en,difference,speaker_similarity,0.0033,-0.0013,0.0078,25,test (locked)
+1,2,en,difference,intelligibility,0.0103,-0.0131,0.0406,25,test (locked)
+1,2,en,difference,similarity_ratio,0.0000,0.0000,0.0000,25,test (locked)
+1,2,en,difference,intelligibility_ratio,-0.0106,-0.0407,0.0135,25,test (locked)
+1,2,en,difference,p_target,-0.0320,-0.0954,0.0144,25,test (locked)
+1,2,avg,difference,points_similarity,0.0000,0.0000,0.0000,75,test (locked)
+1,2,avg,difference,points_intelligibility,-0.0285,-0.0672,0.0073,75,test (locked)
+1,2,avg,difference,points,-0.0285,-0.0672,0.0073,75,test (locked)
 1,2,avg,phase1_baseline_fleurs,speaker_similarity,0.915,,,240,
 1,2,avg,phase1_baseline_fleurs,intelligibility,0.119,,,240,
 1,2,avg,phase1_baseline_fleurs,wrong_language,38,,,240,
