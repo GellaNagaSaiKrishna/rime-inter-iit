@@ -1,0 +1,30 @@
+                      measure        ours    baseline
+         A_auc/naturalness/hi    0.260836    0.236533
+       B_pairs/naturalness/hi    0.162736    0.195755
+           B_n/naturalness/hi  848.000000  848.000000
+       A_auc/pronunciation/hi    0.441065    0.474635
+     B_pairs/pronunciation/hi    0.392689    0.358491
+         B_n/pronunciation/hi  848.000000  848.000000
+  A_auc/speaker_similarity/hi    0.554505    0.525187
+B_pairs/speaker_similarity/hi    0.648585    0.606132
+    B_n/speaker_similarity/hi  848.000000  848.000000
+                  C_target/hi    0.748387    0.716129
+                 C_unclear/hi    0.000000    0.064516
+                       C_n/hi  155.000000  155.000000
+                   n_human/hi  444.000000  444.000000
+                     n_tts/hi 1419.000000 1419.000000
+         A_auc/naturalness/ta    0.506218    0.309593
+       B_pairs/naturalness/ta    0.519953    0.404930
+           B_n/naturalness/ta  852.000000  852.000000
+       A_auc/pronunciation/ta    0.503200    0.468605
+     B_pairs/pronunciation/ta    0.591549    0.426056
+         B_n/pronunciation/ta  852.000000  852.000000
+  A_auc/speaker_similarity/ta    0.560293    0.556052
+B_pairs/speaker_similarity/ta    0.620892    0.623239
+    B_n/speaker_similarity/ta  852.000000  852.000000
+                  C_target/ta    0.668639    0.585799
+                 C_unclear/ta    0.000000    0.106509
+                       C_n/ta  169.000000  169.000000
+                   n_human/ta  453.000000  453.000000
+                     n_tts/ta 1404.000000 1404.000000
+command: python -I evidence/part4/metadata_summary/analyze.py /mnt/HDD/rime/endterm_work/part4/clips.csv /mnt/HDD/rime/answers_dl/team/part4/clip_metadata.csv outputs/part4/system_scores.csv outputs/part4/baseline_scores.csv evidence/part4/metadata_summary
