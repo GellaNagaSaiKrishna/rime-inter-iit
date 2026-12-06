@@ -13,6 +13,34 @@ penalised). Confirm the name and whether a password is needed: the portal guidel
   report.pdf  code.zip  outputs.zip  evaluation.zip  data_manifest.csv  demo.mp4  summary.md
 ```
 
+## Remaining work plan (handoff, 6 Dec 2026 evening)
+
+Work in `/mnt/HDD/rime/vedant-repos/*` only (`report`, `outputs`, `frozen`), never in `/home/rime/vedant/*`. Commit as
+Vedant with concise conventional messages, no description, no attribution. Push only when the user asks. Report
+text: no semicolons, follow `report/final-report/AGENTS.md`, compile with
+`export PATH=/mnt/HDD/rime/texlive/bin/x86_64-linux:$PATH; latexmk -lualatex main.tex`, inspect every page.
+Build the final files in `/mnt/HDD/rime/submission/` (already holds `code.zip`).
+
+Done so far: outputs locked and audited; reruns reproduce Parts 1-3; Part 2 end-term scoring with Appendix A CIs;
+Part 4 label-free metadata checks; Part 2 post-hoc run with the Part 3 frontend; `code.zip` built and tested
+(`evidence/checks/code_zip_build.txt`); report merged, rewritten (humanizer pass, no semicolons) and pushed
+(`report` at `a2ba679`); the report review against the guidelines is in progress in this session.
+
+| # | Task | Inputs / how | Done when |
+|---|---|---|---|
+| 1 | Confirm deadline, archive name (`3089_endterm.zip` vs `<teamcode>_<companyname>.zip`) and password | ask the user / judges | written at the top of this file |
+| 2 | Get Arpit's Part 3 official-reply proxy into the evidence | his script (converts 14 answer formats) and its outputs are not on the server; ask him to push them to `endterm-run` (script, new file) and `outputs` (`evidence/part3/answers_proxy/`) | Table `tab:p3official` reproducible from the committed script |
+| 3 | `code.zip`: check README weight links (OmniVoice v1, voice-gain baseline, Part 3 LoRA) download and match `freeze.txt` hashes; README has setup + one command per part | `frozen` (`endterm-run`) README.md, Part3/README.md, Part-2/finetune/fetch_checkpoints.sh | links verified; rebuild `code.zip` only if `endterm-run` changed (command in `code_zip_build.txt`) |
+| 4 | `evaluation.zip` = `outputs/evidence/` (all parts, checks, answers manifest, post-hoc runs, Part 4 metadata checks) | `cd /mnt/HDD/rime/vedant-repos/outputs && zip -r -X /mnt/HDD/rime/submission/evaluation.zip evidence` | zip built, listed, size noted |
+| 5 | `data_manifest.csv`: final review of the 14 rows (sources, licences, hours) against what the report says | `frozen/data_manifest.csv`; copy to `submission/` | hours match the report (7.56, 18.06, 7.39, 2.83, MANGO 2.5 h, ...) |
+| 6 | `summary.md`: add end-term results in plain language, keep to one page | `frozen/summary.md` has dev numbers only; add Part 2 official 3.446 vs 3.474 of 3.5 (on par), Part 3 official-reply proxy +0.27 [0.19, 0.36], Part 4 end-term check (minimal pairs 0.75/0.67 vs 0.72/0.59, naturalness did not separate human from TTS in Hindi); write the final copy to `submission/summary.md` | one page, one example, final numbers |
+| 7 | `demo.mp4` | being built on branch `demo` (Sai Krishna, `demo/video/build.py`); plan in `demo.md` | at most 4:00, consented voice, Maithili + mixed reply each next to baseline, one failure; copied to `submission/` |
+| 8 | `report.pdf` | after the review fixes: final build of `report/final-report/main.pdf`, copy to `submission/report.pdf` | 8 + 4 pages, clean log, all numbers in `results.csv` |
+| 9 | `outputs.zip` | copy `/mnt/HDD/rime/vedant-repos/outputs/outputs.zip` unchanged | `sha256sum` = `9aa66254...0320380` |
+| 10 | Final archive | zip exactly the seven files from `submission/` | unzip in a clean folder: seven files, nothing else, outputs hash matches |
+| 11 | Upload and finalize on the portal before the deadline | user | confirmation email |
+| 12 | Slides for the in-person final | format pending | |
+
 ## Marks breakdown (problem statement, Scoring)
 
 Total 100: mid-term 30 (done), final 60, presentation 10. Judged criteria get a 0-4 score per judge against the
@@ -80,8 +108,8 @@ Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 8 new files), n
 
 Source: `/home/rime/vedant/report/final-report`, branch `report` (last commit `69a0144`, not pushed). No LaTeX on the server: compile on Overleaf.
 
-- [ ] Commit the unstaged appendix paragraph "Reproduction checks" with a rebuilt `main.pdf`
-- [ ] Add a line on the Part 3 date-rule wrapper (one reply, `2259/hien_045`) and the input conversions
+- [x] Appendix "Reproduction checks" paragraph committed
+- [x] Part 3 date-rule wrapper and input conversions disclosed (Part 3, "Locked outputs and a disclosed deviation"; Part 4 "End-term run")
 - [ ] End-term results for every part with 95% CIs next to baselines: Part 2 automatic measures once answers arrive; listener measures as the organizers release them
 - [ ] Pareto frontier of quality against model size and compute for each model (required; not in the report yet)
 - [ ] Compute figures complete: GPU type, total GPU-hours including failed runs and baselines, hours of audio (partly in `06_discussion.tex`)
