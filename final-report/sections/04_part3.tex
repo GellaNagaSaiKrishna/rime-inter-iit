@@ -9,7 +9,7 @@ We contribute a 1.5B-parameter learned frontend, trained only on synthetic (raw,
 
 \subsection{Prior Work, Gap, and Hypothesis}
 Text normalisation for TTS moved from grammars to neural sequence models trained on written--spoken pairs~\cite{sproat2016rnn,zhang2019neural}, but their data are monolingual English or Russian, with no code-mixed Indian agent replies. Transliteration corpora~\cite{roark2020dakshina,madhani2023aksharantar} map romanised words to native script but do not verbalise numbers or IDs. The baseline prompts a 24B LLM~\cite{sarvamm}, which at mid-term was slow (327\,s per reply) and translated 8 of 20 Tamil--English dev replies into Hindi.
-\textbf{Hypothesis:} a $\leq$2B model fine-tuned on pairs whose readings are correct by construction beats the prompted baseline on facts and names, most on Tamil--English, at a small fraction of its latency. \textbf{Result:} supported on Tamil--English, while on Hindi--English the gain holds on dev and ties on test.
+\textbf{Hypothesis:} a $\leq$2B model fine-tuned on pairs whose readings are correct by construction beats the prompted baseline on facts and names, most on Tamil--English, at a small fraction of its latency. \textbf{Result:} supported on Tamil--English on our test set and on the official replies. On Hindi--English the audio result is a tie on our test set, while the text-level proxy on the official replies shows a gain.
 
 \subsection{Method and Choices}
 \textbf{Data.} 128 hand-written carrier templates (banking, travel, health, delivery, \dots) in both pairs. Slots (amounts, dates, times, phone numbers, IDs, e-mails/UPI, vehicle numbers, names) are filled by code with seed~0, and the spoken target is produced by our rules frontend, so every reading is correct by construction and no LLM writes training text. Templates are split 90/10 by CRC32 of their ID, so validation templates are unseen, and a leakage check confirms no overlap. Hindi--English targets use Hindi number words in Devanagari, and Tamil--English targets use Tamil number, date and time words (the mid-term rules emitted English words in Tamil text, which the voice could not read: Tamil audio 0.32).
@@ -64,7 +64,29 @@ Table~\ref{tab:p3main} shows the main result. On Tamil--English the model raises
 
 \textbf{Locked outputs and a disclosed deviation.} The 50 official replies (25+25, all from other teams, voice of pooled speaker 5709/spk2) were run from the frozen commit on one RTX~5090, system and baseline alike. The frozen rules parse every \texttt{a/b} span as day/month, and reply \texttt{2259/hien\_045} contains such a span that is not a valid date, which raised an \texttt{IndexError} in the verifier and stopped the frozen frontend. We added one post-freeze wrapper, \texttt{Part3/infer\_frontend\_guarded.py} (24 lines, no frozen file changed), that leaves an invalid day/month span unread, plus \texttt{convert\_replies.py} for the released CSV columns. Running the frozen verifier on the same model outputs gives identical results for the other 49 replies, so the wrapper changes only the reply that crashed. The verifier kept the model output for 32 of 50 replies (64\%), and 18 fell back to rules. Rerunning both text steps reproduced every rewrite exactly (only timings differ), and audio uses the fixed per-reply seed, so the locked audio is reproducible. The baseline was unaffected. The official Part~3 measures are decided by listeners.
 
-\textbf{Limits.} Dev and test sets are our own, and the answer key was drafted with AI help before native-speaker checking. ASR stands in for listeners, so absolute scores are proxies (ASR misspellings of names lower every system), and same-person and naturalness are untested. Rules~v3 is both label generator and fallback, so text-level scores partly measure agreement with our own conventions, but the audio scores and the baseline comparison do not. The test set has 50 replies per pair, so per-pair CIs are 0.1--0.3 wide and differences below about 0.1 are not resolved, and the CIs use a development seed. The date-parsing bug shows that rule coverage outside the templates is a real risk.
+\textbf{Text-level proxy on the official replies.} After the answers were released, we converted the other teams' accepted readings (14 formats, with a new script, the frozen scorer unchanged) and checked whether each fact appears in each system's locked rewrite. One reply has no scorable facts and is excluded, leaving 49 replies (25 Hindi--English, 24 Tamil--English) with 147 facts. Names are not scored, because their answers are recordings. Table~\ref{tab:p3official} gives the result (paired Appendix~A bootstrap, official seed 20261203). The system beats the baseline in both pairs with CIs clear of zero, and the gain is largest on Tamil--English, as on our own test set. Absolute values are lower than on our test set because other teams wrote readings in their own conventions (often Latin script, other digit groupings for IDs), so only the difference is informative. This is an automatic text-level proxy, not the official measure.
+
+\begin{table}[t]
+\centering
+\caption{Text-level automatic proxy on the official replies: share of facts whose accepted reading (from the source team) appears in the locked rewrite. $\Delta$ = system $-$ baseline, 95\% paired bootstrap CI, seed 20261203.}
+\label{tab:p3official}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Lenient (strict) & Replies & System & Baseline & $\Delta$ \\
+\midrule
+hi--en & 25 & 0.62 (0.42) & 0.43 (0.22) & $+$0.18\ci{0.07}{0.31} \\
+ta--en & 24 & 0.51 (0.49) & 0.15 (0.11) & $+$0.36\ci{0.25}{0.49} \\
+All & 49 & 0.57 (0.46) & 0.29 (0.16) & $+$0.27\ci{0.19}{0.36} \\
+\midrule
+All, strict & 49 & & & $+$0.29\ci{0.20}{0.38} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Limits.} Dev and test sets are our own, and the answer key was drafted with AI help before native-speaker checking. ASR stands in for listeners, so absolute scores are proxies (ASR misspellings of names lower every system), and same-person and naturalness are untested. Rules~v3 is both label generator and fallback, so text-level scores partly measure agreement with our own conventions, but the audio scores and the baseline comparison do not. The test set has 50 replies per pair, so per-pair CIs are 0.1--0.3 wide and differences below about 0.1 are not resolved, and the dev/test CIs use development seed 0. The official-reply proxy is text-level only and depends on our conversion of 14 answer formats (one team released no fact types, which we inferred from the span). The date-parsing bug shows that rule coverage outside the templates is a real risk.
 
 \begin{table}[t]
 \centering
