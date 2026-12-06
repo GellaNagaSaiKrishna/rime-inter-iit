@@ -14,7 +14,7 @@ UTMOS and UTMOSv2~\cite{utmos,utmosv2} fine-tune a self-supervised (SSL) model~\
 \subsection{Method and Choices}
 \label{sec:part4_method}
 
-\emph{Naturalness.} Each clip passes once through frozen wav2vec2-base. Each layer is averaged over time, and a ridge regressor maps one layer plus the UTMOS score to the mean MUSHRA rating. Grouped 5-fold cross-validation over training sentences picks the layer (Hindi 3, Tamil 4) and the ridge strength (100). The frozen heads are also trained on noisy copies of the training clips (coloured noise, 5--30\,dB SNR, same label), because other teams' clips may be noisier than MANGO.
+\emph{Naturalness.} Each clip passes once through frozen wav2vec2-base. Each layer is averaged over time, and a ridge regressor maps one layer plus the UTMOS score to the mean MUSHRA rating. Grouped 5-fold cross-validation over training sentences picks the layer (Hindi 3, Tamil 5) and the ridge strength (100). The frozen heads are also trained on noisy copies of the training clips (coloured noise, 5--30\,dB SNR, same label), because other teams' clips may be noisier than MANGO.
 \emph{Pronunciation and minimal pairs.} MMS-1B-all~\cite{mms}, a CTC model~\cite{graves2006ctc} with Hindi and Tamil adapters, scores a clip by the mean per-character log-probability of its intended text. For a minimal pair we score the text with each of the two words and output the likelier one.
 \emph{Speaker similarity.} ECAPA-TDNN cosine between the clip and the reference.
 \textbf{Choices:} (i)~MANGO is split 70/15/15 by sentence, so no sentence is both trained on and evaluated. (ii)~The SSL model stays frozen, since 350 clips are too few to fine-tune it. (iii)~25 MUSHRA points count as one official point. (iv)~Text is normalised to one Unicode form and the nukta removed. (v)~Every clip gets a score for every criterion: a missing input falls back to the median of that criterion, because a missing output sets the whole part to zero.
@@ -28,7 +28,7 @@ Baselines: UTMOS for naturalness (the best of UTMOS, UTMOSv2 and IndicMOS on dev
 \label{sec:part4_results}
 
 \begin{table}[t]
-  \caption{Part 4 on dev data, baseline against ours. Agreement: Spearman with listeners on MANGO dev (ceiling hi 0.467, ta 0.805). Word ID: minimal-pair word identification. Real$>$clone: share of pairs where the real recording scores higher.}
+  \caption{Part 4 on dev data, baseline against ours. Agreement: Spearman with listeners on MANGO dev (ceiling hi 0.467, ta 0.805). Word ID: minimal-pair word identification. Real$>$clone: share of pairs where the real recording scores higher. 95\% CIs: Appendix~A procedure, development seed 0, over sentences, items or pairs.}
   \label{tab:p4}
   \centering
   \footnotesize
@@ -39,15 +39,19 @@ Baselines: UTMOS for naturalness (the best of UTMOS, UTMOSv2 and IndicMOS on dev
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     Measure & Base & Ours & Base & Ours \\
     \midrule
-    Naturalness agreement & 0.087 & \textbf{0.414} & 0.495 & \textbf{0.770} \\
-    Naturalness ranking & 0.558 & \textbf{0.742} & 0.734 & \textbf{0.895} \\
+    Naturalness agreement & 0.087 & \textbf{0.391} & 0.495 & \textbf{0.757} \\
+    \quad {\scriptsize CI} & {\scriptsize[.01, .16]} & {\scriptsize[.34, .44]} & {\scriptsize[.40, .59]} & {\scriptsize[.71, .80]} \\
+    Naturalness ranking & 0.558 & \textbf{0.726} & 0.734 & \textbf{0.895} \\
+    \quad {\scriptsize CI} & {\scriptsize[.52, .60]} & {\scriptsize[.68, .76]} & {\scriptsize[.68, .79]} & {\scriptsize[.87, .92]} \\
     Minimal-pair word ID & 0.825 & \textbf{0.975} & 0.525 & \textbf{0.700} \\
+    \quad {\scriptsize CI} & {\scriptsize[.70, .93]} & {\scriptsize[.93, 1.00]} & {\scriptsize[.38, .68]} & {\scriptsize[.55, .83]} \\
     Similarity real$>$clone & 0.685 & \textbf{0.838} & 0.570 & \textbf{0.653} \\
+    \quad {\scriptsize CI} & {\scriptsize[.64, .73]} & {\scriptsize[.80, .87]} & {\scriptsize[.51, .63]} & {\scriptsize[.60, .70]} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-All three hypotheses hold on dev (Table~\ref{tab:p4}). Naturalness agreement comes close to the listener ceiling in both languages, and training on noisy copies raises agreement on noisy clips from 0.05 to 0.37 (Hindi) and 0.55 to 0.72 (Tamil) with clean scores within 0.02. CTC scoring fixes Hindi aspiration (6 to 10 of 10) and improves Tamil \foreignlanguage{tamil}{ழ} (\textit{zha}, 3 to 7 of 10). ECAPA ranks real speech above clones more often than WavLM-SV.
+All three hypotheses hold on dev (Table~\ref{tab:p4}). Naturalness agreement comes close to the listener ceiling in both languages, and training on noisy copies raises agreement on noisy clips from 0.05 to 0.37 (Hindi) and 0.55 to 0.72 (Tamil) with clean scores within 0.03. CTC scoring fixes Hindi aspiration (6 to 10 of 10) and improves Tamil \foreignlanguage{tamil}{ழ} (\textit{zha}, 3 to 7 of 10). ECAPA ranks real speech above clones more often than WavLM-SV.
 
 \textbf{Errors.} Naturalness ranking errors fall for real against TTS (Hindi 20 to 0 of 60) and anchor against TTS (34 to 13 of 45) but not for TTS against TTS (16 to 15 of 45): the head mostly learns human against synthetic. The Tamil rhotics \foreignlanguage{tamil}{ர}/\foreignlanguage{tamil}{ற} (\textit{ra}/\textit{\b{r}a}) stay at chance for both methods.
 
@@ -56,7 +60,7 @@ All three hypotheses hold on dev (Table~\ref{tab:p4}). Naturalness agreement com
 \textbf{End-term run.} The frozen evaluator and the baseline scored all 3{,}720 clips of the other teams' sets (1{,}863 Hindi, 1{,}857 Tamil, 1{,}902 of them minimal-pair items) on all three criteria. The run used the frozen commit plus one script that renames the released columns back to our input contract. No input was missing for our evaluator, and the baseline used the median fallback for one similarity score. On minimal pairs ours answered \textit{unclear} for 7 clips and the baseline for 179. Listener ratings and heard words are not released, so the official Part~4 results come from the organisers. The released clip metadata marks 897 clips as human recordings, which allows three label-free checks on the locked scores (Table~\ref{tab:p4end}). On human-read minimal pairs, where the spoken word is the target, ours names the target more often than the baseline and is never unclear. Naturalness does not behave as on dev: both evaluators score the Hindi human recordings below the TTS clips (AUC 0.26 and 0.24), and in Tamil ours is at chance (0.51) while the baseline is below it (0.31). We have not measured why. One candidate is that the teams' human clips were recorded outside a studio, unlike MANGO's real speech. Pronunciation and similarity barely separate human from TTS clips (AUC 0.44 to 0.56).
 
 \begin{table}[t]
-  \caption{End-term label-free checks on the locked scores with the released clip metadata (not official measures). AUC: chance that a human recording scores above a TTS clip (897 human, 2{,}823 TTS). Pairs: same team, language and text, human scored strictly higher (848 Hindi, 852 Tamil pairs). Target: human-read minimal pairs (155, 169) whose predicted word is the target.}
+  \caption{End-term label-free checks on the locked scores with the released clip metadata (not official measures). AUC: chance that a human recording scores above a TTS clip (897 human, 2{,}823 TTS). Pairs: same team, language and text, human scored strictly higher (848 Hindi, 852 Tamil pairs). Target: human-read minimal pairs (155, 169) whose predicted word is the target. 95\% CIs: Appendix~A procedure, seed 20261203.}
   \label{tab:p4end}
   \centering
   \footnotesize
@@ -68,11 +72,17 @@ All three hypotheses hold on dev (Table~\ref{tab:p4}). Naturalness agreement com
     Check & Base & Ours & Base & Ours \\
     \midrule
     Naturalness AUC & 0.237 & 0.261 & 0.310 & 0.506 \\
+    \quad {\scriptsize CI} & {\scriptsize[.21, .26]} & {\scriptsize[.24, .29]} & {\scriptsize[.28, .34]} & {\scriptsize[.47, .54]} \\
     Naturalness pairs & 0.196 & 0.163 & 0.405 & 0.520 \\
+    \quad {\scriptsize CI} & {\scriptsize[.17, .22]} & {\scriptsize[.14, .19]} & {\scriptsize[.37, .44]} & {\scriptsize[.49, .55]} \\
     Pronunciation AUC & 0.475 & 0.441 & 0.469 & 0.503 \\
+    \quad {\scriptsize CI} & {\scriptsize[.44, .50]} & {\scriptsize[.41, .47]} & {\scriptsize[.44, .50]} & {\scriptsize[.48, .53]} \\
     Similarity AUC & 0.525 & 0.555 & 0.556 & 0.560 \\
+    \quad {\scriptsize CI} & {\scriptsize[.49, .56]} & {\scriptsize[.53, .58]} & {\scriptsize[.52, .59]} & {\scriptsize[.53, .59]} \\
     Minimal pairs, target & 0.716 & \textbf{0.748} & 0.586 & \textbf{0.669} \\
+    \quad {\scriptsize CI} & {\scriptsize[.65, .79]} & {\scriptsize[.68, .81]} & {\scriptsize[.52, .66]} & {\scriptsize[.60, .73]} \\
     Minimal pairs, unclear & 0.065 & \textbf{0} & 0.107 & \textbf{0} \\
+    \quad {\scriptsize CI} & {\scriptsize[.03, .10]} & {\scriptsize[.00, .00]} & {\scriptsize[.07, .15]} & {\scriptsize[.00, .00]} \\
     \bottomrule
   \end{tabular}
 \end{table}

@@ -171,46 +171,46 @@ track,part,language,system,measure,value,ci_lo,ci_hi,n_items,set
 1,3,hi-en,current,mixed_language_reading,0.504,,,20,dev
 1,3,ta-en,baseline,mixed_language_reading,0.230,,,20,dev
 1,3,ta-en,current,mixed_language_reading,0.352,,,20,dev
-1,4,hi,baseline,agreement_with_listeners_naturalness,0.087,,,75,dev
-1,4,hi,current,agreement_with_listeners_naturalness,0.414,,,75,dev
-1,4,ta,baseline,agreement_with_listeners_naturalness,0.495,,,75,dev
-1,4,ta,current,agreement_with_listeners_naturalness,0.770,,,75,dev
-1,4,hi,baseline,pairwise_ranking_naturalness,0.558,,,75,dev
-1,4,hi,current,pairwise_ranking_naturalness,0.742,,,75,dev
-1,4,ta,baseline,pairwise_ranking_naturalness,0.734,,,75,dev
-1,4,ta,current,pairwise_ranking_naturalness,0.895,,,75,dev
-1,4,hi,baseline,word_identification,0.825,,,80,dev
-1,4,hi,current,word_identification,0.975,,,80,dev
-1,4,ta,baseline,word_identification,0.525,,,80,dev
-1,4,ta,current,word_identification,0.700,,,80,dev
-1,4,hi,baseline,real_over_clone_similarity,0.685,,,400,dev
-1,4,hi,current,real_over_clone_similarity,0.838,,,400,dev
-1,4,ta,baseline,real_over_clone_similarity,0.570,,,300,dev
-1,4,ta,current,real_over_clone_similarity,0.653,,,300,dev
-1,4,hi,baseline,naturalness_auc_human_vs_tts,0.237,,,1863,"end-term, label-free (unofficial)"
-1,4,hi,baseline,naturalness_pairs_human_higher,0.196,,,848,"end-term, label-free (unofficial)"
-1,4,hi,baseline,pronunciation_auc_human_vs_tts,0.475,,,1863,"end-term, label-free (unofficial)"
-1,4,hi,baseline,similarity_auc_human_vs_tts,0.525,,,1863,"end-term, label-free (unofficial)"
-1,4,hi,baseline,minimal_pair_target_human,0.716,,,155,"end-term, label-free (unofficial)"
-1,4,hi,baseline,minimal_pair_unclear_human,0.065,,,155,"end-term, label-free (unofficial)"
-1,4,hi,current,naturalness_auc_human_vs_tts,0.261,,,1863,"end-term, label-free (unofficial)"
-1,4,hi,current,naturalness_pairs_human_higher,0.163,,,848,"end-term, label-free (unofficial)"
-1,4,hi,current,pronunciation_auc_human_vs_tts,0.441,,,1863,"end-term, label-free (unofficial)"
-1,4,hi,current,similarity_auc_human_vs_tts,0.555,,,1863,"end-term, label-free (unofficial)"
-1,4,hi,current,minimal_pair_target_human,0.748,,,155,"end-term, label-free (unofficial)"
-1,4,hi,current,minimal_pair_unclear_human,0.000,,,155,"end-term, label-free (unofficial)"
-1,4,ta,baseline,naturalness_auc_human_vs_tts,0.310,,,1857,"end-term, label-free (unofficial)"
-1,4,ta,baseline,naturalness_pairs_human_higher,0.405,,,852,"end-term, label-free (unofficial)"
-1,4,ta,baseline,pronunciation_auc_human_vs_tts,0.469,,,1857,"end-term, label-free (unofficial)"
-1,4,ta,baseline,similarity_auc_human_vs_tts,0.556,,,1857,"end-term, label-free (unofficial)"
-1,4,ta,baseline,minimal_pair_target_human,0.586,,,169,"end-term, label-free (unofficial)"
-1,4,ta,baseline,minimal_pair_unclear_human,0.107,,,169,"end-term, label-free (unofficial)"
-1,4,ta,current,naturalness_auc_human_vs_tts,0.506,,,1857,"end-term, label-free (unofficial)"
-1,4,ta,current,naturalness_pairs_human_higher,0.520,,,852,"end-term, label-free (unofficial)"
-1,4,ta,current,pronunciation_auc_human_vs_tts,0.503,,,1857,"end-term, label-free (unofficial)"
-1,4,ta,current,similarity_auc_human_vs_tts,0.560,,,1857,"end-term, label-free (unofficial)"
-1,4,ta,current,minimal_pair_target_human,0.669,,,169,"end-term, label-free (unofficial)"
-1,4,ta,current,minimal_pair_unclear_human,0.000,,,169,"end-term, label-free (unofficial)"
+1,4,hi,baseline,agreement_with_listeners_naturalness,0.087,0.014,0.162,75,dev
+1,4,hi,current,agreement_with_listeners_naturalness,0.391,0.342,0.443,75,dev
+1,4,ta,baseline,agreement_with_listeners_naturalness,0.495,0.404,0.587,75,dev
+1,4,ta,current,agreement_with_listeners_naturalness,0.757,0.710,0.795,75,dev
+1,4,hi,baseline,pairwise_ranking_naturalness,0.558,0.520,0.596,75,dev
+1,4,hi,current,pairwise_ranking_naturalness,0.726,0.684,0.761,75,dev
+1,4,ta,baseline,pairwise_ranking_naturalness,0.734,0.679,0.792,75,dev
+1,4,ta,current,pairwise_ranking_naturalness,0.895,0.872,0.915,75,dev
+1,4,hi,baseline,word_identification,0.825,0.700,0.925,80,dev
+1,4,hi,current,word_identification,0.975,0.925,1.000,80,dev
+1,4,ta,baseline,word_identification,0.525,0.375,0.675,80,dev
+1,4,ta,current,word_identification,0.700,0.550,0.825,80,dev
+1,4,hi,baseline,real_over_clone_similarity,0.685,0.640,0.728,400,dev
+1,4,hi,current,real_over_clone_similarity,0.838,0.800,0.872,400,dev
+1,4,ta,baseline,real_over_clone_similarity,0.570,0.513,0.627,300,dev
+1,4,ta,current,real_over_clone_similarity,0.653,0.597,0.703,300,dev
+1,4,hi,baseline,naturalness_auc_human_vs_tts,0.237,0.210,0.262,1863,"end-term, label-free (unofficial)"
+1,4,hi,baseline,naturalness_pairs_human_higher,0.196,0.171,0.222,848,"end-term, label-free (unofficial)"
+1,4,hi,baseline,pronunciation_auc_human_vs_tts,0.475,0.444,0.502,1863,"end-term, label-free (unofficial)"
+1,4,hi,baseline,similarity_auc_human_vs_tts,0.525,0.494,0.557,1863,"end-term, label-free (unofficial)"
+1,4,hi,baseline,minimal_pair_target_human,0.716,0.645,0.787,155,"end-term, label-free (unofficial)"
+1,4,hi,baseline,minimal_pair_unclear_human,0.065,0.032,0.103,155,"end-term, label-free (unofficial)"
+1,4,hi,current,naturalness_auc_human_vs_tts,0.261,0.235,0.286,1863,"end-term, label-free (unofficial)"
+1,4,hi,current,naturalness_pairs_human_higher,0.163,0.139,0.189,848,"end-term, label-free (unofficial)"
+1,4,hi,current,pronunciation_auc_human_vs_tts,0.441,0.410,0.470,1863,"end-term, label-free (unofficial)"
+1,4,hi,current,similarity_auc_human_vs_tts,0.555,0.525,0.584,1863,"end-term, label-free (unofficial)"
+1,4,hi,current,minimal_pair_target_human,0.748,0.677,0.813,155,"end-term, label-free (unofficial)"
+1,4,hi,current,minimal_pair_unclear_human,0.000,0.000,0.000,155,"end-term, label-free (unofficial)"
+1,4,ta,baseline,naturalness_auc_human_vs_tts,0.310,0.282,0.337,1857,"end-term, label-free (unofficial)"
+1,4,ta,baseline,naturalness_pairs_human_higher,0.405,0.373,0.438,852,"end-term, label-free (unofficial)"
+1,4,ta,baseline,pronunciation_auc_human_vs_tts,0.469,0.441,0.499,1857,"end-term, label-free (unofficial)"
+1,4,ta,baseline,similarity_auc_human_vs_tts,0.556,0.524,0.585,1857,"end-term, label-free (unofficial)"
+1,4,ta,baseline,minimal_pair_target_human,0.586,0.515,0.663,169,"end-term, label-free (unofficial)"
+1,4,ta,baseline,minimal_pair_unclear_human,0.107,0.065,0.154,169,"end-term, label-free (unofficial)"
+1,4,ta,current,naturalness_auc_human_vs_tts,0.506,0.474,0.538,1857,"end-term, label-free (unofficial)"
+1,4,ta,current,naturalness_pairs_human_higher,0.520,0.486,0.552,852,"end-term, label-free (unofficial)"
+1,4,ta,current,pronunciation_auc_human_vs_tts,0.503,0.475,0.533,1857,"end-term, label-free (unofficial)"
+1,4,ta,current,similarity_auc_human_vs_tts,0.560,0.530,0.589,1857,"end-term, label-free (unofficial)"
+1,4,ta,current,minimal_pair_target_human,0.669,0.598,0.734,169,"end-term, label-free (unofficial)"
+1,4,ta,current,minimal_pair_unclear_human,0.000,0.000,0.000,169,"end-term, label-free (unofficial)"
 1,2,avg,omnivoice_target_lang_minus_short_enroll_own,p_target_diff,0.011,-0.009,0.036,60,dev own set
 1,2,avg,omnivoice_stock_openvoice_minus_stock_fleurs,speaker_similarity_diff,-0.024,,,240,dev
 1,2,avg,v1_plus_part3_frontend_posthoc,points_total,3.462,3.396,3.488,75,"end-term test, post-hoc (not locked)"
