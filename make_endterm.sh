@@ -12,7 +12,7 @@ cd "$(dirname "$0")"
 SUB=$(realpath ../submission)
 ARCHIVE=${ARCHIVE:-3089_endterm.zip}
 LOCKED=$(cat outputs_hash.txt)
-CODE_SHA=7bb15a344c261d5fb8dc8546358f51c0f54cb04f3b553627c8b570e27fa66323
+CODE_SHA=543ca878fa67260b02087fa6dc4050dfc4eb53dddce38c27123f3c7e97d9ef09
 mkdir -p "$SUB"
 
 # evaluation.zip: required measurements and the additional comparisons cited in the report, results only

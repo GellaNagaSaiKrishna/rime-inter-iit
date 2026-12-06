@@ -1,11 +1,21 @@
-code.zip built 2026-12-06T09:19Z from branch endterm-run, commit a4c5cfb (frozen 43128ae + 8 new files, no frozen file modified).
-Path: /mnt/HDD/rime/submission/code.zip   sha256 7bb15a344c261d5fb8dc8546358f51c0f54cb04f3b553627c8b570e27fa66323   443 files, 28M
+code.zip rebuilt 2026-12-06 from branch endterm-run, commit c22066d: the submitted freeze commit 6d29ef3 (frozen code
+43128ae plus the freeze.txt that names it) merged with the 8 new files. No frozen file is modified.
+Path: /mnt/HDD/rime/vedant-repos/submission/code.zip   sha256 543ca878fa67260b02087fa6dc4050dfc4eb53dddce38c27123f3c7e97d9ef09   443 files, 28M
+(replaces the first build, sha256 7bb15a34..., from a4c5cfb on 43128ae, whose freeze.txt named afc9931)
 
 Command (run in /mnt/HDD/rime/vedant-repos/frozen):
-git archive --format=zip --prefix=code/ -o /mnt/HDD/rime/submission/code.zip HEAD -- . ':(exclude)org-guidelines' ':(exclude)midterm-report' ':(exclude)one-week-report' ':(exclude)Part-2/research_papers' ':(exclude)Part-2/Rime.pdf' ':(exclude)Part-2/Rime Lab Doubt Session_ Track 1 Q&A.pdf' ':(exclude)Part-2/Rime Lab Doubt Session_ Track 2 Questions and Answers.pdf' ':(exclude)Part-2/midterm phase-1/report' ':(exclude)Part-2/midterm phase-2/report' ':(exclude)Part-2/midterm phase-2/report_full_4p' ':(exclude)Part-2/part-2 submissions/report.pdf'
+git archive --format=zip --prefix=code/ -o /mnt/HDD/rime/vedant-repos/submission/code.zip HEAD -- . ':(exclude)org-guidelines' ':(exclude)midterm-report' ':(exclude)one-week-report' ':(exclude)Part-2/research_papers' ':(exclude)Part-2/Rime.pdf' ':(exclude)Part-2/Rime Lab Doubt Session_ Track 1 Q&A.pdf' ':(exclude)Part-2/Rime Lab Doubt Session_ Track 2 Questions and Answers.pdf' ':(exclude)Part-2/midterm phase-1/report' ':(exclude)Part-2/midterm phase-2/report' ':(exclude)Part-2/midterm phase-2/report_full_4p' ':(exclude)Part-2/part-2 submissions/report.pdf'
 
-Left out (documents only, no code reads them): organizer PDFs and guidelines, third-party research papers, mid-term and one-week reports (LaTeX, PDFs, fonts, a .diff with a teammate's email).
-Kept: all code, configs, pinned dependencies, both Part 1 manifests (hashes match freeze.txt), Part 3 baseline prompt, Part3/dev_ref/spk.wav (consented own recording, needed for Part 3).
+Left out (documents only, no code reads them, listed in RUN_ENDTERM.md): organizer PDFs and guidelines, third-party
+research papers, mid-term and one-week reports (LaTeX, PDFs, fonts, a .diff with a teammate's email). 75 files.
+Kept: all code, configs, pinned dependencies, both Part 1 manifests (hashes match freeze.txt), Part 3 baseline prompt,
+Part3/dev_ref/spk.wav (consented own recording, needed for Part 3).
 Known: a team member's first name remains in hard-coded paths and in Part-2/step3/labels.csv (frozen files, not editable). No secrets, no institute name.
 
-Test: unpacked in a clean folder; all 443 files byte-identical to the commit; Part-2/score_endterm.py run from the unpacked copy reproduces evidence/part2/scores_endterm/{per_item.csv,summary.csv,points.json} byte for byte.
+Test (unpacked in a clean folder, git blob hashes of every file):
+  against 6d29ef3: 435 identical, 0 changed, 8 added, 75 left out
+  against 43128ae: 434 identical, only freeze.txt differs (its three "code commit" lines), 8 added
+  freeze.txt is byte-identical to the submitted one (final-freeze 6d29ef3, sha256 a2c27bb3...)
+  manifests: pipeline d0b904cd..., baseline a5cee32e..., as in freeze.txt
+  Part-2/score_endterm.py run from the unpacked copy reproduces evidence/part2/scores_endterm/{per_item.csv,summary.csv,points.json} byte for byte.
+  Weight links (checked from the first build, same scripts): v1 1ed31220..., baseline 1c584cae..., Part 3 LoRA 3f2d51df..., all match freeze.txt.

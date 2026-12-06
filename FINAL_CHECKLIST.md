@@ -27,7 +27,7 @@ Part 4 label-free metadata checks; Part 2 post-hoc run with the Part 3 frontend;
 (`report` at `a2ba679`); the report review against the guidelines is in progress in this session.
 
 **Status, 6 Dec 2026 night.** `/mnt/HDD/rime/vedant-repos/submission/` holds six of the seven files: `code.zip`
-(unchanged, `7bb15a34...`), `outputs.zip` (hash checked), `evaluation.zip`, `data_manifest.csv`, `demo.mp4` (3:31),
+(rebuilt on the submitted freeze commit `6d29ef3`, `543ca878...`), `outputs.zip` (hash checked), `evaluation.zip`, `data_manifest.csv`, `demo.mp4` (3:31),
 `summary.md`. Only `report.pdf` is missing. `bash make_endterm.sh` rebuilds `evaluation.zip`, `data_manifest.csv` and
 `summary.md` from `evidence/` and `submission_src/` and checks every file. After copying the final report to
 `submission/report.pdf`, run `ARCHIVE=<name> ZIP_PASSWORD=<pw> bash make_endterm.sh --final` (password optional). It
