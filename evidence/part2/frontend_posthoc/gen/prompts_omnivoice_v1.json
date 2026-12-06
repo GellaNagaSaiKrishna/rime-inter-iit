@@ -1,0 +1,342 @@
+{
+ "1960/t01": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/1960/t01.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   7.5
+  ],
+  "text": "एक दिन मैंने सोचा कि क्यों ना कहीं दूर गूमने चला जाए सुबह जल्दी उठकर मैंने अपना बैक पैक"
+ },
+ "1960/t02": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/1960/t02.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   8.37
+  ],
+  "text": "So I wish to talk about a city I visited a few years back. I spent around four years in that city. The name of the city is Tiruchirappalli."
+ },
+ "1960/t03": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/1960/t03.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   9.28
+  ],
+  "text": "இன்னிக்கு காலையில் நாம் கொஞ்சம் லேட்டா இருந்திருச்சேன் சீக்ரமா ரெடி ஆகி என் பிரியண்டு உடன் வெளியில் போனேன்"
+ },
+ "2152/speak_1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/2152/speak_1.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   9.89
+  ],
+  "text": "चूले पर अदरक वाली चाई चड़ाए और परोश की किड़की से अवाज लगाए की तोड़ी चीनी उदार मिल जाएगी क्या?"
+ },
+ "2152/speak_3": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/2152/speak_3.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   9.81
+  ],
+  "text": "Three thirsty friends shared freshly fried fritters while searching the crowded street for chilled drinks."
+ },
+ "2259/spk02": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/2259/spk02.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   8.89
+  ],
+  "text": "வணக்கம் நன்பர்களே! இந்துரும் நம்ம ஓரில் ரொம்ப அழகான மதை பெய்கிறோது."
+ },
+ "2259/spk03": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/2259/spk03.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   3.97,
+   13.22
+  ],
+  "text": "His first routine would only last one or two minutes. By high school, his material had expanded to include a five-minute act and a few years later, a ten-minute show."
+ },
+ "3962/1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/3962/1.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "आज सुबह मौसम काफी तंडाता, इसलिए अतरक वाली चाई बनाकर चट पर बाइटे खुद।"
+ },
+ "3962/2": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/3962/2.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   9.79
+  ],
+  "text": "This morning the bakery on station road sold 47 loaves before 9 o'clock and the owner was thrilled."
+ },
+ "3962/3": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/3962/3.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "நேற்று மாலை பீத கணமலையால் எங்கள் திருவில் தண்ணீர் தேங்கியது. காலையில் வெளியே சென்ற மக்கள் சாலையை கடக்க முடியாமல் சிறமப்பட்டனர்."
+ },
+ "4860/SP1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/4860/SP1.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   6.62
+  ],
+  "text": "நிறைய வண்டிகளிலிருந்து வர போகைனாலதான் குழந்தைகள், ஆஸ்மா மாதிரி நோய்கள் வந்து கஷ்டப்படுறாங்க."
+ },
+ "4860/SP2": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/4860/SP2.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "Some rural students struggle with online classes because internet access and electricity are unreliable. Shared learning centers maintain divided"
+ },
+ "5624/spk_en": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/5624/spk_en.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "These days I try to start my morning slowly. I make a cup of tea, open the window and listen to the birds for a few minutes before checking my phone."
+ },
+ "5624/spk_ta": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/5624/spk_ta.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   6.18
+  ],
+  "text": "எனக்கு தமிழ் பேசான் நன்றாகத் தெரியும் ஆனால் என்னுடைய அப்பா அம்மா இருவருமே கேரலாலின்னு தான்"
+ },
+ "5709/spk3": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/5709/spk3.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "நான் என்னுக்கு என் தம்பி தங்குச்சியோட பெரிய பூங்கா போய்ட்டு ரொம்ப நல்ல ஆடிப்பாடி வந்தேன் அவங்கு ரொம்ப சந்தோஷம்"
+ },
+ "5709/spk2": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/5709/spk2.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   6.23
+  ],
+  "text": "On Sunday afternoon, the family usually sits together in the garden, drinking tea and talking about the week."
+ },
+ "5709/spk1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/5709/spk1.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   8.32
+  ],
+  "text": "रात पर बारिश होती रही और सुबह तक सरकों पर पानी बर गया था। दुकानदार अपनी दुकान के बाहर से पानी निखाल रहते।"
+ },
+ "6522/spk1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/6522/spk1.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "So last night I had this strange dream. Yeah, really strange. We were on platform 9"
+ },
+ "6522/spk3": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/6522/spk3.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "தாத்தா ஒரு கதை சொன்னார் ராஜராத சோலன் 1010ல் கட்டிய தஞ்சாபுர் பெரிய கோபில் கோபிரத்தின் நிலல் மதியம் 12 மணிக்குக்கூட தரையல் விழுவதே இல்லையாம்"
+ },
+ "7114/spk01": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/7114/spk01.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "आज मैं लड़के और लड़कियों की बाराबरी के बारे में कुछ कहेना चाहता हूँ। हमारे समाज में लड़के और लड़कियों के समान हक और समान मौज़ान"
+ },
+ "7114/spk02": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/7114/spk02.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   9.4
+  ],
+  "text": "என்னை கால சீக்கிரம் எந்துக்கு ரொம்ப பிடிக்கும் கால நேரத்துல ஏற்கை ரொம்ப அழகாக இருக்கும் பரையுகல் சத்தம் கேட்கு ரொம்ப இனிமையாக இருக்கும்"
+ },
+ "7114/spk03": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/7114/spk03.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   8.39
+  ],
+  "text": "We often spend our lives waiting for the perfect moment to make a change. We wait for a big stroke of luck or a massive wave of inspiration. But the truth is,"
+ },
+ "7669/spk1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/7669/spk1.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   9.1
+  ],
+  "text": "आज सुबह में उठा और अपनी परिक्षा के लिए पढ़ाई करने लगा। मैंने जितना हो सका उतनी तयारी की और परिक्षा देने चला गया।"
+ },
+ "7669/spk2": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/7669/spk2.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   9.55
+  ],
+  "text": "இன்று காலை நான் 8 மணிக்கு எழுந்தேன் காலை உணவை தவிர்த்து விட்டேன் அதன் பிறகு நான் அரங்கு திருக்கு சென்று"
+ },
+ "8511/spkA": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/8511/spkA.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   12.99,
+   19.67
+  ],
+  "text": "दोपहर तक सब शांत हो जाता है लेकिन शाम को पार्क में फिर से रौनक लोटाती है"
+ },
+ "8511/spkC": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/8511/spkC.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.1,
+   10.01
+  ],
+  "text": "Mornings in our neighbourhood are always busy. The milkman comes by on his cycle, children get ready for school and people stand at the tea stall reading the newspaper and chatting."
+ },
+ "8914/S01": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/8914/S01.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   9.58
+  ],
+  "text": "इस रविवार को गर पर सब लोग इकटा होंगे इसलिए खाने की तयारी पहले से करनी पड़ेगी सबसे पहले बाजार से परिवार"
+ },
+ "8914/S02": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/8914/S02.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   5.76
+  ],
+  "text": "தினமும் காலையில் நாப்பது ருபை கொடுத்து அலுவலகத்துக்கு பேருந்தில் தான் போவேன்"
+ },
+ "9309/speaker1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/9309/speaker1.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   8.41
+  ],
+  "text": "कि आज सुबह में पार गया वहां बहुत सारे पेड़ और फूल दी के कुछ बच्चे"
+ },
+ "9309/speaker2": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/9309/speaker2.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   8.53
+  ],
+  "text": "வணக்கம் என் பெய்யார் ரவி நான் ஒரு மாணவன் எனக்கு தமில் பேசவது மிகவும் பிடிக்கும்"
+ },
+ "9309/speaker3": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/9309/speaker3.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   10.0
+  ],
+  "text": "Yesterday evening I went to the market with my family. We bought some fresh vegetables, fruits and"
+ },
+ "9984/Speaker_1": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/9984/Speaker_1.wav",
+  "lang": "ta",
+  "gender": "",
+  "window": [
+   0.0,
+   9.74
+  ],
+  "text": "திடீரென துண்டிக்கப்பட்ட மின்சாரை நேபால் தாணியையங்கி கருவின் சுழைச்சி புருமுறை சீர்க்குள்ளைந்தது. உலோக்க கூருகள் ஒன்று ஒன்று ஒராய்ந்து கூர்மியான உள்ளிகளையும் முறன்பட்ட அதிர்வுகளையும் உருவாக்கின."
+ },
+ "9984/Speaker_2": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/9984/Speaker_2.wav",
+  "lang": "en",
+  "gender": "",
+  "window": [
+   0.0,
+   9.01
+  ],
+  "text": "33 sophisticated prototypes malfunction simultaneously in a pressurized chamber, producing shrill screeches, thuds, clatters, and unusual vibrations."
+ },
+ "9984/Speaker_3": {
+  "path": "/mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/gen/prompts/9984/Speaker_3.wav",
+  "lang": "hi",
+  "gender": "",
+  "window": [
+   0.0,
+   5.89
+  ],
+  "text": "अचानक बुमिघट अनुसंदान केंद्र की विद्यूत प्रणाली में गंभीर व्यवधान उत्पन हुआ।"
+ }
+}

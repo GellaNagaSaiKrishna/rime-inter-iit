@@ -1,0 +1,9 @@
+{
+ "backend": "omnivoice",
+ "tag": "omnivoice_v1",
+ "repo": "k2-fsa/OmniVoice",
+ "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+ "clips": 75,
+ "gpu_seconds": 59.9,
+ "failures": []
+}

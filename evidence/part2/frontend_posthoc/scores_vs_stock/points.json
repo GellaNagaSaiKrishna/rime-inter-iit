@@ -1,0 +1,423 @@
+{
+ "seed": "20261203",
+ "n_replicates": 1000,
+ "ci_positions": [
+  24,
+  974
+ ],
+ "bootstrap_keys": [
+  "part2_speaker_similarity/hi",
+  "part2_speaker_similarity/ta",
+  "part2_speaker_similarity/en",
+  "part2_intelligibility/hi",
+  "part2_intelligibility/ta",
+  "part2_intelligibility/en"
+ ],
+ "ratio_in_replicate": "both our mean and the reference mean recomputed on the drawn items, then the clipped ratio",
+ "normalisation": "official: NFC, lowercase, Unicode punctuation (P*) removed, whitespace collapsed",
+ "models": {
+  "whisper": "openai/whisper-large-v3@06f233fe06e710322aca913c1bc4249a0d71fce1",
+  "wavlm": "microsoft/wavlm-base-plus-sv@feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+ },
+ "inputs_sha256": {
+  "items.csv": "351a625923a8a68fddf8b490a004cd404d4e38a0358ab3d4c0fbc50d38cb733b",
+  "references.csv": "054fa2aafa0bb1bbbfb493a2db5f7b3595ebe1953a07aa69e01cc5a0787ee34f"
+ },
+ "environment": {
+  "python": "3.11.18",
+  "torch": "2.8.0+cu128",
+  "transformers": "5.24.1",
+  "device": "NVIDIA GeForce RTX 5090",
+  "asr_batch": 8
+ },
+ "results": {
+  "similarity/system/hi": {
+   "value": 0.970343,
+   "ci_lo": 0.96476,
+   "ci_hi": 0.976052
+  },
+  "cer/system/hi": {
+   "value": 0.166857,
+   "ci_lo": 0.104889,
+   "ci_hi": 0.246209
+  },
+  "similarity/system/ta": {
+   "value": 0.971355,
+   "ci_lo": 0.966112,
+   "ci_hi": 0.976237
+  },
+  "cer/system/ta": {
+   "value": 0.146748,
+   "ci_lo": 0.075754,
+   "ci_hi": 0.236486
+  },
+  "similarity/system/en": {
+   "value": 0.970043,
+   "ci_lo": 0.962454,
+   "ci_hi": 0.976304
+  },
+  "cer/system/en": {
+   "value": 0.063689,
+   "ci_lo": 0.025061,
+   "ci_hi": 0.112868
+  },
+  "similarity/system/avg": {
+   "value": 0.97058,
+   "ci_lo": 0.96739,
+   "ci_hi": 0.97388
+  },
+  "cer/system/avg": {
+   "value": 0.125765,
+   "ci_lo": 0.090325,
+   "ci_hi": 0.166717
+  },
+  "similarity/baseline/hi": {
+   "value": 0.970164,
+   "ci_lo": 0.963972,
+   "ci_hi": 0.976442
+  },
+  "cer/baseline/hi": {
+   "value": 0.139078,
+   "ci_lo": 0.090661,
+   "ci_hi": 0.189604
+  },
+  "similarity/baseline/ta": {
+   "value": 0.970049,
+   "ci_lo": 0.964401,
+   "ci_hi": 0.975044
+  },
+  "cer/baseline/ta": {
+   "value": 0.1653,
+   "ci_lo": 0.080051,
+   "ci_hi": 0.266281
+  },
+  "similarity/baseline/en": {
+   "value": 0.966759,
+   "ci_lo": 0.960693,
+   "ci_hi": 0.972005
+  },
+  "cer/baseline/en": {
+   "value": 0.053411,
+   "ci_lo": 0.012182,
+   "ci_hi": 0.105138
+  },
+  "similarity/baseline/avg": {
+   "value": 0.968991,
+   "ci_lo": 0.965632,
+   "ci_hi": 0.972289
+  },
+  "cer/baseline/avg": {
+   "value": 0.119263,
+   "ci_lo": 0.084239,
+   "ci_hi": 0.16204
+  },
+  "similarity/reference/hi": {
+   "value": 0.954863,
+   "ci_lo": 0.945232,
+   "ci_hi": 0.963055
+  },
+  "cer/reference/hi": {
+   "value": 0.132289,
+   "ci_lo": 0.094606,
+   "ci_hi": 0.17149
+  },
+  "similarity/reference/ta": {
+   "value": 0.960731,
+   "ci_lo": 0.951159,
+   "ci_hi": 0.967319
+  },
+  "cer/reference/ta": {
+   "value": 0.150526,
+   "ci_lo": 0.101721,
+   "ci_hi": 0.213323
+  },
+  "similarity/reference/en": {
+   "value": 0.950511,
+   "ci_lo": 0.936728,
+   "ci_hi": 0.962934
+  },
+  "cer/reference/en": {
+   "value": 0.028251,
+   "ci_lo": 0.011783,
+   "ci_hi": 0.047246
+  },
+  "similarity/reference/avg": {
+   "value": 0.955368,
+   "ci_lo": 0.949277,
+   "ci_hi": 0.960872
+  },
+  "cer/reference/avg": {
+   "value": 0.103689,
+   "ci_lo": 0.081602,
+   "ci_hi": 0.130416
+  },
+  "similarity_ratio/system/hi": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/system/hi": {
+   "value": 0.960163,
+   "ci_lo": 0.878183,
+   "ci_hi": 1.0
+  },
+  "similarity_ratio/system/ta": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/system/ta": {
+   "value": 1.0,
+   "ci_lo": 0.906536,
+   "ci_hi": 1.0
+  },
+  "similarity_ratio/system/en": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/system/en": {
+   "value": 0.963532,
+   "ci_lo": 0.918917,
+   "ci_hi": 0.99632
+  },
+  "similarity_ratio/system/avg": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/system/avg": {
+   "value": 0.974565,
+   "ci_lo": 0.930306,
+   "ci_hi": 0.992186
+  },
+  "points_similarity/system": {
+   "value": 2.0,
+   "ci_lo": 2.0,
+   "ci_hi": 2.0
+  },
+  "points_intelligibility/system": {
+   "value": 1.461847,
+   "ci_lo": 1.395459,
+   "ci_hi": 1.488279
+  },
+  "points_total/system": {
+   "value": 3.461847,
+   "ci_lo": 3.395459,
+   "ci_hi": 3.488279
+  },
+  "similarity_ratio/baseline/hi": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/baseline/hi": {
+   "value": 0.992176,
+   "ci_lo": 0.949184,
+   "ci_hi": 1.0
+  },
+  "similarity_ratio/baseline/ta": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/baseline/ta": {
+   "value": 0.982608,
+   "ci_lo": 0.885734,
+   "ci_hi": 1.0
+  },
+  "similarity_ratio/baseline/en": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/baseline/en": {
+   "value": 0.974109,
+   "ci_lo": 0.929133,
+   "ci_hi": 1.0
+  },
+  "similarity_ratio/baseline/avg": {
+   "value": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0
+  },
+  "intelligibility_ratio/baseline/avg": {
+   "value": 0.982964,
+   "ci_lo": 0.944598,
+   "ci_hi": 0.998332
+  },
+  "points_similarity/baseline": {
+   "value": 2.0,
+   "ci_lo": 2.0,
+   "ci_hi": 2.0
+  },
+  "points_intelligibility/baseline": {
+   "value": 1.474447,
+   "ci_lo": 1.416896,
+   "ci_hi": 1.497499
+  },
+  "points_total/baseline": {
+   "value": 3.474447,
+   "ci_lo": 3.416896,
+   "ci_hi": 3.497499
+  },
+  "similarity/difference/hi": {
+   "value": 0.000179,
+   "ci_lo": -0.003214,
+   "ci_hi": 0.003919
+  },
+  "cer/difference/hi": {
+   "value": 0.027779,
+   "ci_lo": -0.01126,
+   "ci_hi": 0.081358
+  },
+  "similarity/difference/ta": {
+   "value": 0.001306,
+   "ci_lo": -0.004208,
+   "ci_hi": 0.00687
+  },
+  "cer/difference/ta": {
+   "value": -0.018552,
+   "ci_lo": -0.062827,
+   "ci_hi": 0.019909
+  },
+  "similarity/difference/en": {
+   "value": 0.003284,
+   "ci_lo": -0.001338,
+   "ci_hi": 0.007763
+  },
+  "cer/difference/en": {
+   "value": 0.010278,
+   "ci_lo": -0.013084,
+   "ci_hi": 0.040554
+  },
+  "similarity/difference/avg": {
+   "value": 0.00159,
+   "ci_lo": -0.001031,
+   "ci_hi": 0.004416
+  },
+  "cer/difference/avg": {
+   "value": 0.006502,
+   "ci_lo": -0.015189,
+   "ci_hi": 0.030731
+  },
+  "similarity_ratio/difference/hi": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "intelligibility_ratio/difference/hi": {
+   "value": -0.032014,
+   "ci_lo": -0.093767,
+   "ci_hi": 0.008756
+  },
+  "similarity_ratio/difference/ta": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "intelligibility_ratio/difference/ta": {
+   "value": 0.017392,
+   "ci_lo": -0.022042,
+   "ci_hi": 0.064188
+  },
+  "similarity_ratio/difference/en": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "intelligibility_ratio/difference/en": {
+   "value": -0.010577,
+   "ci_lo": -0.040688,
+   "ci_hi": 0.013546
+  },
+  "similarity_ratio/difference/avg": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "intelligibility_ratio/difference/avg": {
+   "value": -0.0084,
+   "ci_lo": -0.036138,
+   "ci_hi": 0.014033
+  },
+  "points_similarity/difference": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "points_intelligibility/difference": {
+   "value": -0.012599,
+   "ci_lo": -0.054207,
+   "ci_hi": 0.021049
+  },
+  "points_total/difference": {
+   "value": -0.012599,
+   "ci_lo": -0.054207,
+   "ci_hi": 0.021049
+  }
+ },
+ "side_check_frozen_normalize": {
+  "cer/system/hi": 0.149465,
+  "cer/system/ta": 0.139573,
+  "cer/system/en": 0.063464,
+  "cer/system/avg": 0.1175,
+  "cer/baseline/hi": 0.124756,
+  "cer/baseline/ta": 0.154994,
+  "cer/baseline/en": 0.053363,
+  "cer/baseline/avg": 0.111038,
+  "cer/reference/hi": 0.119904,
+  "cer/reference/ta": 0.144642,
+  "cer/reference/en": 0.02794,
+  "cer/reference/avg": 0.097495,
+  "intelligibility_ratio/system/hi": 0.966412,
+  "intelligibility_ratio/system/ta": 1.0,
+  "intelligibility_ratio/system/en": 0.963455,
+  "intelligibility_ratio/system/avg": 0.976622,
+  "points_similarity/system": 2.0,
+  "points_intelligibility/system": 1.464934,
+  "points_total/system": 3.464934,
+  "intelligibility_ratio/baseline/hi": 0.994487,
+  "intelligibility_ratio/baseline/ta": 0.987897,
+  "intelligibility_ratio/baseline/en": 0.973846,
+  "intelligibility_ratio/baseline/avg": 0.98541,
+  "points_similarity/baseline": 2.0,
+  "points_intelligibility/baseline": 1.478115,
+  "points_total/baseline": 3.478115,
+  "cer/difference/hi": 0.024709,
+  "cer/difference/ta": -0.015421,
+  "cer/difference/en": 0.0101,
+  "cer/difference/avg": 0.006463,
+  "intelligibility_ratio/difference/hi": -0.028075,
+  "intelligibility_ratio/difference/ta": 0.012103,
+  "intelligibility_ratio/difference/en": -0.010391,
+  "intelligibility_ratio/difference/avg": -0.008788,
+  "points_similarity/difference": 0.0,
+  "points_intelligibility/difference": -0.013181,
+  "points_total/difference": -0.013181
+ },
+ "reference_flags": [
+  {
+   "pooled_id": "3962/spk3_hi_9",
+   "flag": "reference CER 0.341 > 0.3",
+   "hypothesis": "मा ने गबरा कर पूछा यदि बाहर का तापमन 45 डिगरी सल्चेस हो और पानी केवल 10 डिगरी सल्चेस पर हो तो क्या करना चाहिए?",
+   "text": "माँ ने घबराकर पूछा, \"यदि बाहर का तापमान 45°C हो और पानी केवल 10°C पर हो, तो क्या करना चाहिए?\""
+  },
+  {
+   "pooled_id": "6522/spk1_ref_ta_04",
+   "flag": "reference CER 0.476 > 0.3",
+   "hypothesis": "நீ நேற்ற இறவு பத்தை முக்காலுக்குத் தான் வீட்டுக்கு வந்தாயா, இல்லை பதினுண்ணைகாலுக்கா?",
+   "text": "நீ நேற்று இரவு 10:45-க்குத்தான் வீட்டுக்கு வந்தாயா, இல்லை 11:15-க்கா?"
+  },
+  {
+   "pooled_id": "6522/spk1_ref_ta_06",
+   "flag": "reference CER 0.603 > 0.3",
+   "hypothesis": "மீன் கட்டணம் 3,407 ரூபாய் 50 பைசாய் அதில் 12.5 சதவீதம் வரிக் சேர்த்து மொத்தம் 3,833 ரூபாய் 41 பைசாய் கட்ட வேண்டும்.",
+   "text": "மின் கட்டணம் ₹3,407.50, அதில் 12.5% வரி சேர்த்து மொத்தம் ₹3,833.44 கட்ட வேண்டும்."
+  },
+  {
+   "pooled_id": "5624/spk_ta_en_04",
+   "flag": "reference similarity 0.843 < 0.85"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+inputs ok: 75 items, 25 per language; every enrollment, system, baseline and reference file present
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 73589.13it/s]
+/mnt/HDD/rime/venvs/p2-omnivoice/lib/python3.11/site-packages/torch/nn/functional.py:6041: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+similarity done
+Loading weights:   0%|          | 0/1259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1259/1259 [00:00<00:00, 24961.49it/s]
+[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+ASR hi done
+ASR ta done
+ASR en done
+
+ quantity                              value     95% CI
+ similarity/system/hi                   0.9703  [0.9648, 0.9761]
+ similarity/system/ta                   0.9714  [0.9661, 0.9762]
+ similarity/system/en                   0.9700  [0.9625, 0.9763]
+ similarity/system/avg                  0.9706  [0.9674, 0.9739]
+ similarity/baseline/hi                 0.9711  [0.9659, 0.9763]
+ similarity/baseline/ta                 0.9693  [0.9634, 0.9748]
+ similarity/baseline/en                 0.9700  [0.9625, 0.9763]
+ similarity/baseline/avg                0.9701  [0.9670, 0.9734]
+ similarity/reference/hi                0.9549  [0.9452, 0.9631]
+ similarity/reference/ta                0.9607  [0.9512, 0.9673]
+ similarity/reference/en                0.9505  [0.9367, 0.9629]
+ similarity/reference/avg               0.9554  [0.9493, 0.9609]
+ cer/system/hi                          0.1669  [0.1049, 0.2462]
+ cer/system/ta                          0.1467  [0.0758, 0.2365]
+ cer/system/en                          0.0637  [0.0251, 0.1129]
+ cer/system/avg                         0.1258  [0.0903, 0.1667]
+ cer/baseline/hi                        0.1884  [0.1155, 0.2635]
+ cer/baseline/ta                        0.1565  [0.0833, 0.2449]
+ cer/baseline/en                        0.0637  [0.0251, 0.1129]
+ cer/baseline/avg                       0.1362  [0.0992, 0.1770]
+ cer/reference/hi                       0.1323  [0.0946, 0.1715]
+ cer/reference/ta                       0.1505  [0.1017, 0.2133]
+ cer/reference/en                       0.0283  [0.0118, 0.0472]
+ cer/reference/avg                      0.1037  [0.0816, 0.1304]
+ points_similarity/system               2.0000  [2.0000, 2.0000]
+ points_similarity/baseline             2.0000  [2.0000, 2.0000]
+ points_similarity/difference           0.0000  [0.0000, 0.0000]
+ points_intelligibility/system          1.4618  [1.3955, 1.4883]
+ points_intelligibility/baseline        1.4459  [1.3894, 1.4761]
+ points_intelligibility/difference      0.0159  [-0.0235, 0.0466]
+ points_total/system                    3.4618  [3.3955, 3.4883]
+ points_total/baseline                  3.4459  [3.3894, 3.4761]
+ points_total/difference                0.0159  [-0.0235, 0.0466]
+
+ reference flags: 4
+   {'pooled_id': '3962/spk3_hi_9', 'flag': 'reference CER 0.341 > 0.3', 'hypothesis': 'मा ने गबरा कर पूछा यदि बाहर का तापमन 45 डिगरी सल्चेस हो और पानी केवल 10 डिगरी सल्चेस पर हो तो क्या करना चाहिए?', 'text': 'माँ ने घबराकर पूछा, "यदि बाहर का तापमान 45°C हो और पानी केवल 10°C पर हो, तो क्या करना चाहिए?"'}
+   {'pooled_id': '6522/spk1_ref_ta_04', 'flag': 'reference CER 0.476 > 0.3', 'hypothesis': 'நீ நேற்ற இறவு பத்தை முக்காலுக்குத் தான் வீட்டுக்கு வந்தாயா, இல்லை பதினுண்ணைகாலுக்கா?', 'text': 'நீ நேற்று இரவு 10:45-க்குத்தான் வீட்டுக்கு வந்தாயா, இல்லை 11:15-க்கா?'}
+   {'pooled_id': '6522/spk1_ref_ta_06', 'flag': 'reference CER 0.603 > 0.3', 'hypothesis': 'மீன் கட்டணம் 3,407 ரூபாய் 50 பைசாய் அதில் 12.5 சதவீதம் வரிக் சேர்த்து மொத்தம் 3,833 ரூபாய் 41 பைசாய் கட்ட வேண்டும்.', 'text': 'மின் கட்டணம் ₹3,407.50, அதில் 12.5% வரி சேர்த்து மொத்தம் ₹3,833.44 கட்ட வேண்டும்.'}
+   {'pooled_id': '5624/spk_ta_en_04', 'flag': 'reference similarity 0.843 < 0.85'}
+wrote /mnt/HDD/rime/vedant-repos/outputs/evidence/part2/frontend_posthoc/scores_vs_v1
