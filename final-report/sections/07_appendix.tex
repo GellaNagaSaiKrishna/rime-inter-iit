@@ -34,7 +34,7 @@ Speech-frame ratio & high & 0.529 & 0.042 \\
 Table~\ref{tab:p1-untrans} gives the yield and compute of the frozen transcribed pipeline (v1) and of the untranscribed pipeline we did not freeze (v2), both on Vaani~\cite{vaani} (Maithili, revision \texttt{9e6ed4f9}).
 
 \begin{table}[h]
-\caption{Part~1 yield and compute: transcribed pipeline (v1, one NVIDIA T4) and untranscribed pipeline (v2, one RTX 5090); $5.25$ GPU-hours in total.}
+\caption{Part~1 yield and compute: transcribed pipeline (v1, one NVIDIA T4) and untranscribed pipeline (v2, one RTX 5090), $5.25$ GPU-hours in total.}
 \label{tab:p1-untrans}
 \centering
 \footnotesize
@@ -78,9 +78,9 @@ Untranscribed v2 (not frozen) & 4,008 & 7.39 & 1.25 (5090) \\
 
 INLP removes 6 of 192 dimensions. Errors by category on FLEURS (baseline, then INLP + best-of-4): wrong language 38 and 5, content failure 6 and 0, mispronunciation 45 and 15, accent 17 and 22. Best-of-4 raised accent errors because its ASR judge does not hear a lost aspiration. On OmniVoice, INLP + best-of-4 is not possible (no speaker vector), and best-of-4 alone gives 3.267 points against 3.263.
 
-\textbf{Listening study of the baseline.} 55 OmniVoice clips (worst and random), one native listener per language and a second for 8 English clips. Pronunciation judged native: Hindi 10 of 18, Tamil 14 of 21, English 16 of 24. Mean naturalness (1--5): 3.94, 4.33 and 3.79. Accents come from English-enrolled speakers in Hindi and Tamil, and from Hindi-enrolled speakers in English; one speaker drifts in identity in 3 of 4 clips. Whisper's Tamil CER is unreliable: clips judged native have CER up to 0.32.
+\textbf{Listening study of the baseline.} 55 OmniVoice clips (worst and random), one native listener per language and a second for 8 English clips. Pronunciation judged native: Hindi 10 of 18, Tamil 14 of 21, English 16 of 24. Mean naturalness (1--5): 3.94, 4.33 and 3.79. Accents come from English-enrolled speakers in Hindi and Tamil, and from Hindi-enrolled speakers in English, and one speaker drifts in identity in 3 of 4 clips. Whisper's Tamil CER is unreliable: clips judged native have CER up to 0.32.
 
-\textbf{Fine-tuning details.} OmniVoice 0.2.1 training code with every parameter frozen except the top 8 of 28 transformer layers and the audio layers; bf16; warm-up 1\%; checkpoint at step 600 only. Two pilots on the untranscribed clips (1{,}000 steps at $10^{-5}$ and 400 at $10^{-4}$) set the learning rate and showed the run fits beside other jobs. Both final checkpoints are public, with SHA-256 hashes in \texttt{freeze.txt}.
+\textbf{Fine-tuning details.} OmniVoice 0.2.1 training code with every parameter frozen except the top 8 of 28 transformer layers and the audio layers, in bf16 with 1\% warm-up, keeping only the checkpoint at step 600. Two pilots on the untranscribed clips (1{,}000 steps at $10^{-5}$ and 400 at $10^{-4}$) set the learning rate and showed the run fits beside other jobs. Both final checkpoints are public, with SHA-256 hashes in \texttt{freeze.txt}.
 
 \subsection{Part 3: Frontend Versions}
 \label{sec:app_p3}
@@ -108,7 +108,7 @@ Model v6 (Devanagari Hindi labels) & 0.867 & 0.792 & 0.853 & 0.713 \\
 \end{tabular}
 \end{table}
 
-Writing romanised Hindi in Devanagari (v4, v6) gave no measurable gain: the voice already reads romanised Hindi correctly, and the ASR writes everything in Devanagari, so only listeners can judge it. On 400 unseen validation pairs the model's exact match is 0.943 (0.955 with the verifier) on an RTX 5090 and 0.968 on the T4 it was trained on; the gap comes from fp16 numerics and changes no dev or test score. The adapter (74\,MB) is public with per-file hashes. The baseline's time to first audio is 98\% LLM time.
+Writing romanised Hindi in Devanagari (v4, v6) gave no measurable gain: the voice already reads romanised Hindi correctly, and the ASR writes everything in Devanagari, so only listeners can judge it. On 400 unseen validation pairs the model's exact match is 0.943 (0.955 with the verifier) on an RTX 5090 and 0.968 on the T4 it was trained on. The gap comes from fp16 numerics and changes no dev or test score. The adapter (74\,MB) is public with per-file hashes. The baseline's time to first audio is 98\% LLM time.
 
 \subsection{Part 4: Method Ablations}
 \label{sec:app_p4}
@@ -134,11 +134,11 @@ Writing romanised Hindi in Devanagari (v4, v6) gave no measurable gain: the voic
   \end{tabular}
 \end{table}
 
-\textbf{Speaker similarity variants} (real over clone, Hindi and Tamil): WavLM-SV 0.685 and 0.570; WavLM-SV with cohort normalisation 0.580 and 0.687; ECAPA 0.838 and 0.653; ECAPA with cohort 0.712 and 0.733. The cohort holds only three other speakers, likely too few. Same against different speaker AUC is 1.00 for every scorer. Without noise augmentation, naturalness agreement on noisy copies drops to 0.05 (Hindi) and 0.55 (Tamil).
+\textbf{Speaker similarity variants} (real over clone, Hindi and Tamil): WavLM-SV 0.685 and 0.570, WavLM-SV with cohort normalisation 0.580 and 0.687, ECAPA 0.838 and 0.653, and ECAPA with cohort 0.712 and 0.733. The cohort holds only three other speakers, likely too few. Same against different speaker AUC is 1.00 for every scorer. Without noise augmentation, naturalness agreement on noisy copies drops to 0.05 (Hindi) and 0.55 (Tamil).
 
 \subsection{Freeze and Sampling}
 \label{sec:app_freeze}
 
-\texttt{freeze.txt} records the code commit, the SHA-256 of both Part~1 manifests and of every checkpoint (our fine-tuned voices, the Part~3 adapter, the pinned Hugging Face models including all ten \texttt{sarvam-m} shards), and the command and seed of every system and baseline. All sampling and confidence intervals follow Appendix~A of the problem statement (SHA-256 selection, 1{,}000 hashed bootstrap draws); dev CIs in this report use 1{,}000 bootstrap resamples of items, except the Part~1 audit, which uses Wilson intervals.
+\texttt{freeze.txt} records the code commit, the SHA-256 of both Part~1 manifests and of every checkpoint (our fine-tuned voices, the Part~3 adapter, the pinned Hugging Face models including all ten \texttt{sarvam-m} shards), and the command and seed of every system and baseline. All sampling and confidence intervals follow Appendix~A of the problem statement (SHA-256 selection, 1{,}000 hashed bootstrap draws). Dev CIs in this report use 1{,}000 bootstrap resamples of items, except the Part~1 audit, which uses Wilson intervals.
 
-\textbf{Reproduction checks.} The release seed (20261203) only selects inputs. Synthesis makes one generation per input and calls \texttt{torch.manual\_seed} with CRC32(item ID) mod $2^{31}$ right before it, so a system and its baseline read each input with the same seed and differ only in the checkpoint. After the release we redrew both Part~1 samples from the frozen manifests with an independent implementation of Appendix~A; they match the submitted 400 pairs in membership and order. Rerunning the frozen Part~1 voice commands on the same GPU (RTX 5090) reproduced all 60 clips (system and voice-gain baseline) byte for byte. Another GPU or library version can change floating-point results, so a rerun there may differ in bytes while sounding the same. Logs, per-item seeds and hashes are in \texttt{evaluation.zip} (\texttt{evidence/part1}).
+\textbf{Reproduction checks.} The release seed (20261203) only selects inputs. Synthesis makes one generation per input and calls \texttt{torch.manual\_seed} with CRC32(item ID) mod $2^{31}$ right before it, so a system and its baseline read each input with the same seed and differ only in the checkpoint. After the release we redrew both Part~1 samples from the frozen manifests with an independent implementation of Appendix~A, and they match the submitted 400 pairs in membership and order. Rerunning the frozen Part~1 voice commands on the same GPU (RTX 5090) reproduced all 60 clips (system and voice-gain baseline) byte for byte. Another GPU or library version can change floating-point results, so a rerun there may differ in bytes while sounding the same. Logs, per-item seeds and hashes are in \texttt{evaluation.zip} (\texttt{evidence/part1}).
