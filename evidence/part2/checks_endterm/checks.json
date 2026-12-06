@@ -1,0 +1,215 @@
+{
+ "note": "extra checks, not official measures; CI keys are our own",
+ "seed": "20261203",
+ "model": "openai/whisper-large-v3@06f233fe06e710322aca913c1bc4249a0d71fce1",
+ "results": {
+  "p_target/system/hi": {
+   "value": 0.949956,
+   "ci_lo": 0.873836,
+   "ci_hi": 0.992037
+  },
+  "p_target/system/ta": {
+   "value": 0.869187,
+   "ci_lo": 0.81698,
+   "ci_hi": 0.914022
+  },
+  "p_target/system/en": {
+   "value": 0.899912,
+   "ci_lo": 0.811318,
+   "ci_hi": 0.959785
+  },
+  "p_target/system/avg": {
+   "value": 0.906352,
+   "ci_lo": 0.863304,
+   "ci_hi": 0.936958
+  },
+  "p_target/baseline/hi": {
+   "value": 0.956509,
+   "ci_lo": 0.892029,
+   "ci_hi": 0.993002
+  },
+  "p_target/baseline/ta": {
+   "value": 0.846251,
+   "ci_lo": 0.773518,
+   "ci_hi": 0.903269
+  },
+  "p_target/baseline/en": {
+   "value": 0.93191,
+   "ci_lo": 0.894487,
+   "ci_hi": 0.960901
+  },
+  "p_target/baseline/avg": {
+   "value": 0.911557,
+   "ci_lo": 0.876523,
+   "ci_hi": 0.937564
+  },
+  "p_target/reference/hi": {
+   "value": 0.976907,
+   "ci_lo": 0.961479,
+   "ci_hi": 0.98954
+  },
+  "p_target/reference/ta": {
+   "value": 0.751247,
+   "ci_lo": 0.626073,
+   "ci_hi": 0.848559
+  },
+  "p_target/reference/en": {
+   "value": 0.901717,
+   "ci_lo": 0.839893,
+   "ci_hi": 0.948634
+  },
+  "p_target/reference/avg": {
+   "value": 0.876624,
+   "ci_lo": 0.832367,
+   "ci_hi": 0.913212
+  },
+  "p_target/difference/hi": {
+   "value": -0.006553,
+   "ci_lo": -0.024299,
+   "ci_hi": 0.006123
+  },
+  "p_target/difference/ta": {
+   "value": 0.022937,
+   "ci_lo": -0.015498,
+   "ci_hi": 0.064325
+  },
+  "p_target/difference/en": {
+   "value": -0.031998,
+   "ci_lo": -0.095442,
+   "ci_hi": 0.014436
+  },
+  "p_target/difference/avg": {
+   "value": -0.005205,
+   "ci_lo": -0.030707,
+   "ci_hi": 0.015915
+  },
+  "wrong_language/system/hi": {
+   "value": 0.04,
+   "ci_lo": 0.0,
+   "ci_hi": 0.12
+  },
+  "wrong_language/system/ta": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "wrong_language/system/en": {
+   "value": 0.04,
+   "ci_lo": 0.0,
+   "ci_hi": 0.12
+  },
+  "wrong_language/system/avg": {
+   "value": 0.026667,
+   "ci_lo": 0.0,
+   "ci_hi": 0.08
+  },
+  "wrong_language/baseline/hi": {
+   "value": 0.04,
+   "ci_lo": 0.0,
+   "ci_hi": 0.12
+  },
+  "wrong_language/baseline/ta": {
+   "value": 0.04,
+   "ci_lo": 0.0,
+   "ci_hi": 0.12
+  },
+  "wrong_language/baseline/en": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "wrong_language/baseline/avg": {
+   "value": 0.026667,
+   "ci_lo": 0.0,
+   "ci_hi": 0.066667
+  },
+  "wrong_language/reference/hi": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "wrong_language/reference/ta": {
+   "value": 0.08,
+   "ci_lo": 0.0,
+   "ci_hi": 0.2
+  },
+  "wrong_language/reference/en": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "wrong_language/reference/avg": {
+   "value": 0.026667,
+   "ci_lo": 0.0,
+   "ci_hi": 0.066667
+  },
+  "wrong_language/difference/hi": {
+   "value": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "wrong_language/difference/ta": {
+   "value": -0.04,
+   "ci_lo": -0.12,
+   "ci_hi": 0.0
+  },
+  "wrong_language/difference/en": {
+   "value": 0.04,
+   "ci_lo": 0.0,
+   "ci_hi": 0.12
+  },
+  "wrong_language/difference/avg": {
+   "value": 0.0,
+   "ci_lo": -0.04,
+   "ci_hi": 0.04
+  }
+ },
+ "wrong_language_counts": {
+  "wrong_language_count/system/hi": 1,
+  "wrong_language_count/system/ta": 0,
+  "wrong_language_count/system/en": 1,
+  "wrong_language_count/baseline/hi": 1,
+  "wrong_language_count/baseline/ta": 1,
+  "wrong_language_count/baseline/en": 0,
+  "wrong_language_count/reference/hi": 0,
+  "wrong_language_count/reference/ta": 2,
+  "wrong_language_count/reference/en": 0
+ },
+ "wrong_language_items": {
+  "system": [
+   "6522/spk3_ref_hi_06 (hi heard as gu)",
+   "9984/Speaker_1_en_08 (en heard as ta)"
+  ],
+  "baseline": [
+   "6522/spk3_ref_hi_06 (hi heard as gu)",
+   "2259/spk03_ta_005 (ta heard as pa)"
+  ],
+  "reference": [
+   "2259/spk03_ta_005 (ta heard as pa)",
+   "2259/spk03_ta_008 (ta heard as hi)"
+  ]
+ },
+ "digit_split_official_cer": {
+  "system": {
+   "n_digit_items": 13,
+   "cer_digit_items": 0.471741,
+   "n_plain_items": 62,
+   "cer_plain_items": 0.065826,
+   "share_of_summed_cer_from_digit_items": 0.600425
+  },
+  "baseline": {
+   "n_digit_items": 13,
+   "cer_digit_items": 0.383257,
+   "n_plain_items": 62,
+   "cer_plain_items": 0.063909,
+   "share_of_summed_cer_from_digit_items": 0.557015
+  },
+  "reference": {
+   "n_digit_items": 13,
+   "cer_digit_items": 0.247304,
+   "n_plain_items": 62,
+   "cer_plain_items": 0.073576,
+   "share_of_summed_cer_from_digit_items": 0.41341
+  }
+ }
+}

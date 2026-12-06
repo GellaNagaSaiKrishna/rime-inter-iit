@@ -1,0 +1,60 @@
+language ID done
+ p_target/system/hi                 0.9500  [0.8738, 0.9920]
+ p_target/system/ta                 0.8692  [0.8170, 0.9140]
+ p_target/system/en                 0.8999  [0.8113, 0.9598]
+ p_target/system/avg                0.9064  [0.8633, 0.9370]
+ p_target/baseline/hi               0.9565  [0.8920, 0.9930]
+ p_target/baseline/ta               0.8463  [0.7735, 0.9033]
+ p_target/baseline/en               0.9319  [0.8945, 0.9609]
+ p_target/baseline/avg              0.9116  [0.8765, 0.9376]
+ p_target/reference/hi              0.9769  [0.9615, 0.9895]
+ p_target/reference/ta              0.7512  [0.6261, 0.8486]
+ p_target/reference/en              0.9017  [0.8399, 0.9486]
+ p_target/reference/avg             0.8766  [0.8324, 0.9132]
+ p_target/difference/hi            -0.0066  [-0.0243, 0.0061]
+ p_target/difference/ta             0.0229  [-0.0155, 0.0643]
+ p_target/difference/en            -0.0320  [-0.0954, 0.0144]
+ p_target/difference/avg           -0.0052  [-0.0307, 0.0159]
+ wrong_language/system/avg          0.0267  [0.0000, 0.0800]
+ wrong_language/baseline/avg        0.0267  [0.0000, 0.0667]
+ wrong_language/reference/avg       0.0267  [0.0000, 0.0667]
+ wrong_language/difference/avg      0.0000  [-0.0400, 0.0400]
+{
+ "wrong_language_items": {
+  "system": [
+   "6522/spk3_ref_hi_06 (hi heard as gu)",
+   "9984/Speaker_1_en_08 (en heard as ta)"
+  ],
+  "baseline": [
+   "6522/spk3_ref_hi_06 (hi heard as gu)",
+   "2259/spk03_ta_005 (ta heard as pa)"
+  ],
+  "reference": [
+   "2259/spk03_ta_005 (ta heard as pa)",
+   "2259/spk03_ta_008 (ta heard as hi)"
+  ]
+ },
+ "digit_split": {
+  "system": {
+   "n_digit_items": 13,
+   "cer_digit_items": 0.471741,
+   "n_plain_items": 62,
+   "cer_plain_items": 0.065826,
+   "share_of_summed_cer_from_digit_items": 0.600425
+  },
+  "baseline": {
+   "n_digit_items": 13,
+   "cer_digit_items": 0.383257,
+   "n_plain_items": 62,
+   "cer_plain_items": 0.063909,
+   "share_of_summed_cer_from_digit_items": 0.557015
+  },
+  "reference": {
+   "n_digit_items": 13,
+   "cer_digit_items": 0.247304,
+   "n_plain_items": 62,
+   "cer_plain_items": 0.073576,
+   "share_of_summed_cer_from_digit_items": 0.41341
+  }
+ }
+}

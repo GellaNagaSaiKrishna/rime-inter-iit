@@ -54,7 +54,7 @@ Ties: fewer total GPU-hours ranks higher, so report them accurately.
 
 ## 2. code.zip (reproducibility, 10 points)
 
-Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 7 new files), not `main`.
+Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 8 new files), not `main`.
 
 - [x] Frozen source, `freeze.txt`, `RUN_ENDTERM.md` (commands for all four parts)
 - [x] Pinned dependencies: `pyproject.toml` + `uv.lock`, `Part1/requirements.txt`, `Part3/requirements.txt`
