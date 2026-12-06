@@ -64,8 +64,8 @@ Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 8 new files), n
 - [ ] Check every weight download link in `README.md` / `Part3/README.md` still works and matches the frozen hashes (OmniVoice v1, voice-gain baseline, Part 3 LoRA)
 - [ ] Check README has setup steps and one command per part that reproduces its headline result
 - [ ] Optional: add the input-format table to `RUN_ENDTERM.md` (Parts 1 and 4 conversions restore the pre-freeze contract; Parts 2 and 3 had no column spec)
-- [ ] Check the archive has no secrets (`.env`), personal or institute names, data or audio; decide whether `midterm-report/`, `one-week-report/`, `org-guidelines/` stay in
-- [ ] Build `code.zip` and test it: unpack in a clean folder, follow the README for one part
+- [x] Check the archive has no secrets (`.env`), personal or institute names, data or audio; decide whether `midterm-report/`, `one-week-report/`, `org-guidelines/` stay in (left out with other docs; first name remains in frozen paths and `Part-2/step3/labels.csv`; see `evidence/checks/code_zip_build.txt`)
+- [x] Build `code.zip` and test it: unpack in a clean folder, follow the README for one part (`/mnt/HDD/rime/submission/code.zip`; Part 2 scoring reproduced byte for byte)
 
 ## 3. evaluation.zip (measurements and evidence)
 

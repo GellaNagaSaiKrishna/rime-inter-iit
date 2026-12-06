@@ -117,9 +117,9 @@ so it cannot run on the end-term set. With `clip_metadata.csv` we can only:
 - [x] `evidence/answers_manifest.txt`: answer files received, SHA-256, date
 - [x] `evidence/part2/scores_endterm/`: per-item CSV, JSON with points and Appendix A CIs, the exact command and log
 - [ ] Optional: `evidence/part3/answers_proxy/`, `evidence/part4/metadata_summary/`
-- [ ] New scoring script(s) committed on `endterm-run` (new files only), then `code.zip` rebuilt from that branch
-      (committed: `Part-2/score_endterm.py`, `91e59e2`; `code.zip` not rebuilt yet)
-- [ ] Report (`/home/rime/vedant/report/final-report`, branch `report`): end-term Part 2 numbers with CIs next to the
+- [x] New scoring script(s) committed on `endterm-run` (new files only), then `code.zip` rebuilt from that branch
+      (`Part-2/score_endterm.py`, `Part-2/checks_endterm.py`; `code.zip` in `/mnt/HDD/rime/submission/`)
+- [x] Report (`/home/rime/vedant/report/final-report`, branch `report`): end-term Part 2 numbers with CIs next to the
       baseline in Part 2 X.4 and `results.csv`; compile with
       `export PATH=/mnt/HDD/rime/texlive/bin/x86_64-linux:$PATH; latexmk -lualatex main.tex`, follow its `AGENTS.md`
 - [ ] Tick the matching items in `FINAL_CHECKLIST.md`
