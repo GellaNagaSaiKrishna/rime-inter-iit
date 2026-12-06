@@ -1,7 +1,10 @@
-code.zip rebuilt 2026-12-06 from branch endterm-run, commit c22066d: the submitted freeze commit 6d29ef3 (frozen code
-43128ae plus the freeze.txt that names it) merged with the 8 new files. No frozen file is modified.
-Path: /mnt/HDD/rime/vedant-repos/submission/code.zip   sha256 543ca878fa67260b02087fa6dc4050dfc4eb53dddce38c27123f3c7e97d9ef09   443 files, 28M
-(replaces the first build, sha256 7bb15a34..., from a4c5cfb on 43128ae, whose freeze.txt named afc9931)
+code.zip rebuilt 2026-12-06 22:24 IST from branch endterm-run, commit 7b2ff39: frozen commit 43128ae plus 8 added files.
+freeze.txt is the frozen commit's own (names afc9931), so every frozen file in code.zip is byte-identical to 43128ae
+and `git diff --name-status 43128ae 7b2ff39` lists only the 8 additions. RUN_ENDTERM.md describes each added file and
+explains how the submitted freeze.txt (6d29ef3, naming 43128ae) relates to it.
+Path: /mnt/HDD/rime/vedant-repos/submission/code.zip   sha256 a6e1207814511cc98eb841c09598ecb8dfa713cb99f73efb3f99918099e114f6   443 files
+Check: unpacked and compared with `git archive 43128ae`: 435 identical, 0 changed, 8 added, 75 documents left out.
+(replaces the builds 543ca878... from c22066d, whose freeze.txt named 43128ae, and 7bb15a34... from a4c5cfb)
 
 Command (run in /mnt/HDD/rime/vedant-repos/frozen):
 git archive --format=zip --prefix=code/ -o /mnt/HDD/rime/vedant-repos/submission/code.zip HEAD -- . ':(exclude)org-guidelines' ':(exclude)midterm-report' ':(exclude)one-week-report' ':(exclude)Part-2/research_papers' ':(exclude)Part-2/Rime.pdf' ':(exclude)Part-2/Rime Lab Doubt Session_ Track 1 Q&A.pdf' ':(exclude)Part-2/Rime Lab Doubt Session_ Track 2 Questions and Answers.pdf' ':(exclude)Part-2/midterm phase-1/report' ':(exclude)Part-2/midterm phase-2/report' ':(exclude)Part-2/midterm phase-2/report_full_4p' ':(exclude)Part-2/part-2 submissions/report.pdf'
