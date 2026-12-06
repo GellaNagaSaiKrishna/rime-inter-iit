@@ -195,7 +195,9 @@ td.l{text-align:left}
  border-radius:8px;letter-spacing:.04em}"""
 COL = {"base": "#9da7b3", "ours": "#2dd4bf", "real": "#f2cc60", "stock": "#9da7b3"}
 CW, CG, CY, CH = 540, 40, 780, 190
-FOOT_PLAY = "Each clip generated once with the frozen code on a GPU (seed per item, no picking). Playback level-matched to -20 LUFS."
+FOOT_PLAY = ("Each clip generated once on a laptop CPU with the same system and seeds as the frozen GPU code (no picking). "
+             "Playback level-matched to -20 LUFS." if "CPU" in (CHECK or {}).get("generated_on", "") else
+             "Each clip generated once with the frozen code on a GPU (seed per item, no picking). Playback level-matched to -20 LUFS.")
 FOOT_REAL = "Real recording, not generated. Playback level-matched to -20 LUFS."
 
 
