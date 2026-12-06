@@ -16,6 +16,7 @@ conversions they needed, and the one change to how Part 3 runs.
 | `Part-2/convert_test_items.py` | Part 2 `items.csv` into the per-team layout of the frozen `build_dev.py --test-sets` |
 | `Part3/convert_replies.py` | Part 3 `replies.csv` column names for the frozen `prepare_inputs.py` |
 | `Part4/convert_clips.py` | Part 4 `clips.csv` column names for the frozen `evaluate.py` |
+| `Part-2/score_endterm.py` | Part 2 automatic measures on the locked outputs, after the answers (below); reads only |
 | `RUN_ENDTERM.md` | This note |
 
 The conversions only rename columns or split one file into per-team folders. Texts, items and order are unchanged,
@@ -112,3 +113,20 @@ python Part4/evaluate.py --manifest clips_converted.csv --audio-root <working fo
 ```
 
 `predicted_word` is filled for every minimal-pair clip (target word, contrast word or `unclear`).
+
+## Scoring after the answers (Part 2 automatic measures)
+
+Speaker similarity (WavLM-base-plus-sv) and intelligibility (Whisper-large-v3, language forced, CER with the official
+normalisation: NFC, lowercase, punctuation deleted, whitespace collapsed) for our system, the baseline and the
+organizers' reference recordings. It gives per-language clipped ratios, points, and Appendix A 95% CIs (seed
+`20261203`, keys `part2_speaker_similarity/<lang>` and `part2_intelligibility/<lang>`, paired draws). Models,
+revisions and the bootstrap helpers are imported unchanged from the frozen `p2common.py` and `Part4/score.py`.
+Two runs give byte-identical files (about 1.5 min on the RTX 5090).
+
+```bash
+python Part-2/score_endterm.py --items <released>/part2/items.csv --references <answers>/part2/references.csv \
+    --system <outputs>/part2/system --baseline <outputs>/part2/baseline --seed 20261203 --out <out>
+```
+
+Writes `per_item.csv` (similarity, transcript and CER for each item and condition), `summary.csv` and
+`points.json`; the run is in `evaluation.zip` (`part2/scores_endterm/`).
