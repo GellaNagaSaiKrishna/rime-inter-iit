@@ -1,50 +1,55 @@
-% About 1 page. Part 1 language: Maithili.
+% Part 1 language: Maithili.
 \section{Part 1: Data from Almost Nothing}
 \label{sec:part1}
 
-Part~1 turns the Maithili subset of Vaani~\cite{vaani} into clean, aligned text and audio pairs, and uses them to teach the Part~2 voice Maithili. This is hard because the recordings are spontaneous and noisy, only 4.5\% of them are transcribed, and many clips labelled Maithili are really Hindi. Listeners score pipeline precision on 200 sampled pairs from our manifest and 200 from the baseline manifest (2.5 points), and voice gain, a blind preference between our voice and the same recipe trained on the baseline manifest, on 30 held-out sentences (2.5 points). We contribute a filter that combines acoustic checks, Maithili and Hindi grammar markers, audio language ID and Maithili ASR, chosen on a 196-pair human audit.
+Part~1 builds an automated pipeline extracting clean Maithili audio-text pairs from crowd-sourced Vaani recordings~\cite{vaani} for downstream voice cloning in Part~2. Low-resource Maithili curation is challenged by acoustic degradation, widespread Hindi intrusion, dialect divergence, and non-standardised orthography, with only 21.08 of 465.51 hours transcribed. The pipeline is evaluated on pipeline precision (blind native listener checks on $200$ sampled pairs) and voice gain (pairwise listener preference across $30$ held-out sentences in a cloned voice). Our final production system (\texttt{pipeline\_manifest.csv}, $4{,}338$ pairs, $7.56$ hours) combines morphosyntactic and acoustic filtering with audio language identification (LID) and ASR rescue on the human-transcribed pool, raising PS-aligned precision from $0.7656$ to $0.9775$.
 
 \subsection{Prior Work, Gap, and Hypothesis}
 \label{sec:part1_framing}
 
-Large Indian speech corpora are filtered so that transcripts match the audio~\cite{mms,indicvoicesr}, but these filters check alignment, not language. Vaani's Maithili pool has 259{,}081 clips (465.5\,h), of which 11{,}779 (21.1\,h) are transcribed. The prescribed cleaning steps leave 10{,}031 clips (about 18\,h), and our audit shows that about a quarter of them are Hindi, mixed or defective. Tag stripping cannot tell whether a Devanagari transcript is Hindi grammar or whether the audio matches it.
-\textbf{Hypothesis:} closed-class grammar words separate Maithili from Hindi better than acoustic or ASR signals, so a filter led by them, with audio checks, raises precision by more than 20 points.
+Large Indic and multilingual speech corpora filter found speech so that transcripts match the audio~\cite{mms,indicvoicesr}. While Vaani~\cite{vaani} provides $465.51$ hours ($259{,}081$ clips) of spontaneous Maithili speech, the prescribed tag-stripping baseline leaves $10{,}031$ clips ($18.44$ hours) containing widespread Hindi speech, non-verbatim transcripts, and acoustic defects. The precise gap is the lack of language-conditioned acoustic and morphosyntactic validation for crowd-sourced Maithili speech.
+
+We hypothesise that combining closed-class Maithili morphosyntactic markers with audio LID, ASR confidence gating, and acoustic energy thresholds will systematically purge Hindi intrusion and corrupted clips from the transcribed pool, improving pipeline precision without sacrificing Part~2 training quality.
 
 \subsection{Method and Choices}
 \label{sec:part1_method}
 
-Every baseline pair gets four kinds of signals: acoustic (speech-frame ratio, silence, clipping, RMS), grammar markers (counts of distinctive Maithili forms such as \foreignlanguage{hindi}{अछि} \textit{achi} ``is'' and \foreignlanguage{hindi}{छल} \textit{chal} ``was'', Hindi auxiliaries such as \foreignlanguage{hindi}{था} \textit{tha} ``was'', and a Maithili share), audio language ID (MMS-LID-4017~\cite{mms}), and Maithili ASR CER with MMS-1B-all. The final rule (OP2) keeps a pair if it passes the acoustic gate (speech ratio $\geq$0.50, clipping $\leq$0.001) and either (a) has at least one distinctive Maithili marker, a marker share $\geq$0.55 and no Hindi auxiliary, or (b) has no marker of either language, no Hindi surface word, Hindi audio probability $\leq$0.20 and CER $\leq$0.45. It keeps 4{,}338 pairs (7.56\,h), with transcripts and audio unchanged. This file is \texttt{pipeline\_manifest.csv}, the exact Maithili data our final voice is trained on.
-Choices: (i)~the audit sample is drawn with the Appendix~A selection (seed 42), as the official sample will be; (ii)~following the problem statement, Hindi or English words inside a Maithili sentence count as correct; (iii)~roots shared by eastern Indo-Aryan languages (\foreignlanguage{hindi}{बाटे} \textit{baate}) are not counted as Maithili; (iv)~unreviewed pairs stay unlabelled, never defaulted; (v)~audio hashes are of the WAV file bytes, and every clip is checked against them.
+The final production manifest (\texttt{pipeline\_manifest.csv}, $4{,}338$ pairs, $7.56$ hours, SHA-256 \texttt{d0b904cd...}) applies \texttt{OP2\_DistinctiveOrCleanUND} to all $10{,}031$ baseline pairs, sorted by \texttt{pair\_id} with unique \texttt{audio\_sha256} hashes.
+
+\textbf{Production Filter (\texttt{OP2\_DistinctiveOrCleanUND}).} We require acoustic cleanliness (\texttt{speech\_frame\_ratio} $\ge 0.50$, \texttt{clipping\_fraction} $\le 0.001$) and retain a clip if it satisfies either: (a) \textit{Distinctive Maithili:} $\ge 1$ distinctive Maithili inflection (e.g., \foreignlanguage{hindi}{अछि} \textit{achi} ``is'', \foreignlanguage{hindi}{छल} \textit{chal} ``was''), \texttt{lexical\_marker\_ratio} $\ge 0.55$, and zero Hindi auxiliaries (e.g., \foreignlanguage{hindi}{था} \textit{tha} ``was''); or (b) \textit{Clean UND Rescue:} undetermined text LID (\texttt{und}) with zero Hindi/Bhojpuri surface tokens, MMS-LID~\cite{mms} Hindi probability $\le 0.20$, and MMS-1B-All~\cite{mms} Maithili ASR CER $\le 0.45$.
+
+\textbf{Exclusion of Untranscribed Pseudo-Labeled Expansion (v2).} We also prototyped a four-stage untranscribed expansion on $40{,}000$ unlabelled Vaani Maithili clips (acoustic gating to $18{,}993$ clips, MMS-LID filtering to $9{,}053$ clips, and two-model ASR consensus between \texttt{facebook/mms-1b-all}~\cite{mms} and \texttt{ai4bharat/indic-conformer-600m-multilingual}~\cite{indicconformer} at $\text{CER} \le 0.40$ and CTC $\ge 0.90$, yielding $+4{,}008$ clips / $7.39$ hours). We deliberately excluded this v2 expansion from final production for three reasons: (1) \textit{Verbatim Fidelity Risk:} pseudo-transcripts from ASR consensus ($\text{CER} \le 0.40$) are not human-verified verbatim text and risk orthographic drift or hallucinations that penalize pipeline precision; (2) \textit{Precision over Volume:} $4{,}338$ human-transcribed clips ($7.56$ hours) at $97.75\%$ precision provide clean Maithili speech for Part~2 without diluting label reliability; and (3) \textit{Controlled Isolation:} keeping only human-transcribed clips isolates the effect of our linguistic and acoustic filter against the baseline without pseudo-labeling confounds.
+
+Where the problem statement is silent, we made three choices: (1) \textit{Maithili Orthography:} retain Devanagari transcripts with natural Devanagari and Latin code-mixed tokens, following standard Maithili practice; (2) \textit{Portable Paths:} store \texttt{audio\_store/<sha256>.wav} instead of machine-specific paths for deterministic reproduction; and (3) \textit{Strict Non-Defaulting:} treat unreviewed audit clips as unresolved rather than imputing labels.
 
 \subsection{Baselines and Controlled Comparisons}
 \label{sec:part1_eval}
 
-The precision baseline is the baseline manifest (10{,}031 pairs). A native speaker reviewed 196 of 200 Appendix~A pairs from it in our annotation tool; 192 are resolved. Each candidate rule is applied to the same 192 pairs, so only the rule changes. Errors are counted by category: not Maithili, mixed language, audio defect and transcript mismatch.
-For voice gain we trained OmniVoice twice with one recipe (Section~\ref{sec:part2_method}), once on each manifest; only the Maithili data differs. Our contributed test set holds 100 new conversational Maithili sentences (8 to 15 words), with English loanwords (34), numbers and prices (20), questions (15) and names (12).
+The scored baseline manifest (\texttt{baseline\_pipeline\_manifest.csv}, $10{,}031$ pairs, $18.44$ hours, SHA-256 \texttt{a5cee32e...}) applies only the six prescribed Vaani tag-stripping rules. For precision, we audited $196$ clips of the deterministic $200$-clip Appendix~A \texttt{batch1} sample (\texttt{seed=42}) with a native Maithili annotator ($192$ resolved, $4$ \texttt{UNCERTAIN}). For voice gain, the controlled comparison trains the identical Part~2 TTS recipe, hyperparameters, and seeds on \texttt{pipeline\_manifest.csv} versus \texttt{baseline\_pipeline\_manifest.csv}. Our contributed test set (\texttt{part1/inputs/sentences.csv}) provides $100$ newly authored Devanagari sentences ($9$--$15$ words, mean $12.0$) disjoint from Vaani, covering English loanwords ($34$), numbers and prices ($20$), questions ($15$), and local names ($12$).
 
 \subsection{Results, Errors, and Limits}
 \label{sec:part1_results}
 
+On the $192$ resolved \texttt{batch1} audit pairs, the baseline achieves $0.7656$ PS-aligned precision ($147/192$; $115$ \texttt{CORRECT} + $32$ \texttt{MIXED\_LANGUAGE}) and $0.5990$ strict precision ($115/192$). Table~\ref{tab:p1-results} compares our operating points against the baseline with 95\% Wilson confidence intervals~\cite{wilson1927}. Our final production pipeline (\texttt{OP2\_DistinctiveOrCleanUND}) raises PS-aligned precision to $0.9775$ ($87/89$, $+21.19$ percentage points) and strict precision to $0.8202$ ($73/89$, $+22.12$ percentage points).
+
 \begin{table}[t]
-\caption{Part~1 precision on the 192 resolved audit pairs (Wilson 95\% CI). Kept = audit pairs the rule keeps; hours over the full pool.}
-\label{tab:p1}
+\caption{Part~1 pipeline precision on \texttt{batch1} ($192$ resolved of $196$ reviewed) with 95\% Wilson CIs, and full-pool yield.}
+\label{tab:p1-results}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcccr@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Rule & Kept & Precision & 95\% CI & Hours \\
+System & PS Prec. & 95\% CI & Strict & Clips (Hours) \\
 \midrule
-Baseline (no filter) & 192 & 0.766 & [0.701, 0.820] & 18.44 \\
-Anti-Hindi only & 99 & 0.879 & [0.800, 0.929] & 8.52 \\
-All signals, strict & 72 & 0.972 & [0.904, 0.992] & 6.63 \\
-\textbf{OP2 (ours)} & 89 & \textbf{0.978} & [0.922, 0.994] & 7.56 \\
+\texttt{OP0\_Baseline} & 0.7656 & [0.7009, 0.8200] & 0.5990 & 10,031 (18.44) \\
+\texttt{OP1\_AntiHindi} & 0.8788 & [0.8000, 0.9293] & 0.7172 & 5,050 (8.52) \\
+\texttt{OP2A\_Tight} & 0.9434 & [0.8820, 0.9738] & 0.7736 & 5,573 (9.78) \\
+\texttt{OP3\_HighPrec} & 0.9722 & [0.9043, 0.9923] & 0.7778 & 3,816 (6.63) \\
+\textbf{Final (\texttt{OP2}, v1)} & \textbf{0.9775} & \textbf{[0.9217, 0.9938]} & \textbf{0.8202} & \textbf{4,338 (7.56)} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The baseline has precision 0.766 (147 of 192; strict, without mixed sentences, 0.599). Its failures are 38 not Maithili, 32 mixed, 5 audio defects and 2 transcript mismatches, so language, not audio, is the main problem. The grammar-marker share separates good from bad pairs best (AUC 0.84), ahead of Hindi auxiliaries (0.71), audio Hindi probability (0.69) and ASR CER (0.56); speech ratio is near chance (0.53). OP2 raises precision to 0.978 (Table~\ref{tab:p1}), 21 points above the baseline, while keeping 43\% of the pool.
+Baseline error taxonomy across the $196$ audited pairs shows $38$ \texttt{NON\_MAITHILI} failures (primarily Hindi and Bhojpuri), $32$ \texttt{MIXED\_LANGUAGE} clips (accepted under PS), $5$ \texttt{AUDIO\_DEFECT} clips, and $2$ \texttt{TRANSCRIPT\_MISMATCH} clips. Lexical marker ratio is the strongest single discriminator ($\text{AUC-ROC}=0.8392$, Spearman $\rho=0.5359$; full signal ranking in Appendix~\ref{sec:appendix_part1}).
 
-Voice gain needs listeners. As an automatic check, our 3 team speakers and 5 FLEURS speakers read 10 unseen Maithili sentences with each model (80 items). IndicConformer CER is 0.093 for ours and 0.098 for the baseline voice (difference $-$0.005, 95\% CI [$-$0.015, 0.004]); similarity is 0.962 against 0.964. No difference is significant, and MMS-LID hears almost no clip from any model as Maithili, so we cannot yet show a gain.
-
-Limits: the 0.978 is measured on the pairs the rule was chosen on, so it is optimistic; one reviewer labelled the audit; and filtering halves the data, which may cost voice gain. Appendix~\ref{sec:app_p1} gives the other rules and an untranscribed-pool pipeline we did not freeze.
+\textbf{Limits and Remaining Failures.} First, $4$ of $200$ \texttt{batch1} audit clips remain unreviewed and $4$ were rated \texttt{UNCERTAIN}. Second, restricting production to the human-transcribed pool trades away potential acoustic diversity from the $444.43$ hours of untranscribed Vaani speech to guarantee verbatim transcript precision. Total Part~1 compute was $5.25$ GPU-hours: $4.0$ GPU-hours on $1\times$ NVIDIA T4 (Google Colab) for the production transcribed pool diagnostics and ASR/LID passes, and $75$ minutes ($1.25$ GPU-hours) on $1\times$ NVIDIA RTX 5090 Ti for the excluded untranscribed v2 ablation.

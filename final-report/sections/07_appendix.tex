@@ -4,32 +4,51 @@
 \section{Additional Experiments and Implementation Details}
 \label{sec:appendix}
 
-\subsection{Part 1: Other Rules and the Untranscribed Pool}
-\label{sec:app_p1}
+\subsection{Part 1: Signal Power, Untranscribed Funnel, and Compute}
+\label{sec:appendix_part1}
+
+Table~\ref{tab:p1-signals} reports the single-signal discriminative power across the $192$ resolved \texttt{batch1} audit clips. Closed-class morphosyntactic signals (\texttt{lexical\_marker\_ratio} and \texttt{maithili\_distinctive\_hits}) outperform audio-only LID and ASR confidence alone because Maithili and Hindi share substantial acoustic and lexical overlap; combining both modalities in \texttt{OP2\_DistinctiveOrCleanUND} yields the highest precision ($0.9775$).
 
 \begin{table}[h]
-\caption{All Part~1 rules on the 192 resolved audit pairs. Strict counts mixed-language pairs as wrong.}
-\label{tab:app_p1}
+\caption{Part~1 single-signal discriminative power on $192$ resolved \texttt{batch1} pairs ($147$ PS-valid, $45$ invalid).}
+\label{tab:p1-signals}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lccccr@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Rule & Kept & Prec. & 95\% CI & Strict & Clips \\
+Signal (Higher = Valid) & AUC-ROC & Adj. Spearman $\rho$ \\
 \midrule
-Baseline & 192 & 0.766 & [0.701, 0.820] & 0.599 & 10{,}031 \\
-Anti-Hindi (text, audio) & 99 & 0.879 & [0.800, 0.929] & 0.717 & 5{,}050 \\
-Undetermined rescue, loose & 109 & 0.881 & [0.807, 0.929] & 0.725 & 5{,}587 \\
-Undetermined rescue, tight & 106 & 0.943 & [0.882, 0.974] & 0.774 & 5{,}573 \\
-All signals, strict & 72 & 0.972 & [0.904, 0.992] & 0.778 & 3{,}816 \\
-\textbf{OP2 (frozen)} & 89 & \textbf{0.978} & [0.922, 0.994] & \textbf{0.820} & 4{,}338 \\
+\texttt{lexical\_marker\_ratio} (True) & 0.8392 & 0.5359 \\
+\texttt{maithili\_distinctive\_hits} (True) & 0.7517 & 0.4225 \\
+\texttt{hindi\_aux\_marker\_hits} (False) & 0.7063 & 0.4160 \\
+\texttt{audio\_lid\_hin\_prob} (False) & 0.6922 & 0.2821 \\
+\texttt{audio\_lid\_mai\_prob} (True) & 0.6500 & 0.2201 \\
+\texttt{ctc\_frame\_max\_posterior\_mean} (True) & 0.6126 & 0.1653 \\
+\texttt{asr\_cer} (False) & 0.5641 & 0.0941 \\
+\texttt{speech\_frame\_ratio} (True) & 0.5288 & 0.0423 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Untranscribed pool (not frozen).} 95\% of the Maithili pool has no transcript, so we built a second pipeline on 40{,}000 untranscribed clips: an acoustic gate (clean speech, 4--10\,s) kept 18{,}993 clips (35.6\,h); MMS-LID with Hindi probability $\leq$0.15 kept 9{,}053; agreement between MMS-1B-all and IndicConformer, both in Maithili mode (CER $\leq$0.40, CTC posterior $\geq$0.90), plus Maithili markers and no Hindi copulas kept 4{,}008 clips (7.39\,h), with the IndicConformer output as the transcript. We did not freeze it: its transcripts are ASR output, it has no human audit, and MMS-LID labels most of these clips as other languages. It was used only in two fine-tuning pilots (memory and learning-rate checks).
+Table~\ref{tab:p1-untrans} details the yield and compute across the production transcribed pipeline (v1) and the excluded untranscribed expansion ablation (v2) on \texttt{ARTPARK-IISc/Vaani} (\texttt{Maithili}, revision \texttt{9e6ed4f94f7060e633cbc500480623ae7521522c}).
 
-\textbf{Reproducibility.} \texttt{pipeline.py build} rebuilds the frozen manifest byte for byte from the stored per-clip signals and checks every audio hash; \texttt{pipeline.py sample} draws the 200 pairs per manifest with Appendix~A once the seed is released.
+\begin{table}[h]
+\caption{Part~1 compute and yield across production transcribed (v1, $1\times$ NVIDIA T4) and excluded untranscribed ablation (v2, $1\times$ NVIDIA RTX 5090 Ti) pipelines ($5.25$ GPU-hours total).}
+\label{tab:p1-untrans}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage & Clips & Hours & GPU-Hours \\
+\midrule
+Transcribed Pool (Diagnostics, LID, ASR) & 10,031 & 18.44 & 4.00 (T4) \\
+\textbf{Final Production Manifest (v1, \texttt{OP2})} & \textbf{4,338} & \textbf{7.56} & \textbf{4.00 (T4)} \\
+\midrule
+Untranscribed Stream (Stage 1 Acoustic) & 18,993 & 35.61 & 0.00 (CPU) \\
+Untranscribed v2 Ablation (Excluded from Prod) & 4,008 & 7.39 & 1.25 (5090 Ti) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Part 2: Speaker-Vector Route and Baseline Search}
 \label{sec:app_p2}
