@@ -1,0 +1,9 @@
+id,text,english,what it shows
+mai_073,अहाँ काल भोर मे कहिया धरि घर सं शहर दिस बहरायब?,"Tomorrow morning, by what time will you leave home for the city?","pure Maithili (अहाँ, बहरायब)"
+mai_059,"आंगन मे सुखायल लुगा-फाटा उठा कए घर मे राखि दिअ, पानि पड़त।","Bring in the clothes drying in the courtyard, it is going to rain.",pure Maithili
+mai_090,हम अपन दोस्त कें phone कए कए ओकर हाल-चाल पुछलियैन।,I phoned my friend and asked how he was doing.,code-mixed: English 'phone'
+mai_045,"तोहर mobile क battery low भ गेल छौ, एकरा charger मे लगा दिअ।","Your mobile's battery has gone low, put it on the charger.","code-mixed: mobile, battery, charger"
+mai_052,गाड़ीक petrol खतम भ गेलाक कारणे हमरा auto सं जाय पड़ल।,"Because the car ran out of petrol, I had to go by auto.","code-mixed: petrol, auto"
+mai_078,गाड़ीक ticket confirm भेल कि अखन धरि waiting list मे अछि?,"Is the train ticket confirmed, or is it still on the waiting list?","code-mixed: ticket, waiting list"
+mai_028,काल्हि १५ तारीख केँ गांमक बजार मे पशु मेला लगत।,"Tomorrow, on the 15th, there will be a cattle fair in the village market.",FAILURE case: digit १५ is read raw (no number normaliser)
+mai_031,सुनीता किराना दोकान सं ३ किलो आटा आ आधा किलो चीनी अनलक।,Sunita brought 3 kilos of flour and half a kilo of sugar from the grocery shop.,FAILURE case: digit ३ is read raw

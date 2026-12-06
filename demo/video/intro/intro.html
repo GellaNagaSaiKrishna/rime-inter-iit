@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Team 3089 intro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#0d1117;color:#e6edf3;
+ font-family:'Segoe UI','Nirmala UI',sans-serif;position:relative}
+.ind{font-family:'Nirmala UI','Segoe UI',sans-serif}
+.hdr{position:absolute;top:46px;left:80px;right:80px;display:flex;justify-content:space-between;font-size:25px;
+ letter-spacing:.12em;text-transform:uppercase;color:#8b949e}
+.hdr b{color:#e6edf3;font-weight:600}
+.scene{position:absolute;inset:0;display:none}
+.pill{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.14em;padding:8px 18px;border-radius:999px;
+ border:2px solid var(--c);color:var(--c)}
+.h{position:absolute;left:120px;top:170px;font-size:66px;font-weight:600;line-height:1.15}
+.muted{color:#8b949e}
+.o{opacity:0}
+/* hook */
+#langs{position:absolute;top:340px;left:0;right:0;display:flex;justify-content:center;gap:56px;font-size:104px;font-weight:600}
+#langs span{display:inline-block}
+#langs i{font-style:normal;color:#30363d}
+#hook{position:absolute;top:560px;left:0;right:0;text-align:center;font-size:88px;font-weight:700}
+#hook em{font-style:normal;color:#2dd4bf}
+#hooksub{position:absolute;top:700px;left:0;right:0;text-align:center;font-size:34px;color:#8b949e;letter-spacing:.06em}
+/* part 1 */
+.checks{position:absolute;left:120px;top:360px;display:flex;flex-direction:column;gap:34px}
+.chk{display:flex;align-items:center;gap:26px;font-size:40px}
+.chk .box{width:58px;height:58px;border-radius:14px;border:3px solid #30363d;display:flex;align-items:center;
+ justify-content:center;font-size:40px;font-weight:700;color:#0d1117;background:transparent}
+.chk .x{font-size:26px;color:#f85149;margin-left:8px}
+.counter{position:absolute;right:140px;text-align:right}
+.counter .n{font-size:132px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:#2dd4bf}
+.counter .u{font-size:36px;color:#8b949e;margin-top:8px}
+.foot{position:absolute;left:120px;right:120px;bottom:80px;font-size:28px;color:#8b949e}
+/* part 2 */
+.flow{position:absolute;top:350px;left:120px;right:120px;height:220px;display:flex;align-items:center;gap:40px}
+.card{border:2px solid #30363d;background:#161b22;border-radius:22px;padding:26px 30px}
+.wave{width:380px;height:170px;display:flex;align-items:center;gap:7px;justify-content:center}
+.wave b{display:block;width:9px;border-radius:5px;background:#f2cc60}
+.arrow{font-size:60px;color:#30363d}
+.model{width:470px;height:170px;display:flex;flex-direction:column;justify-content:center}
+.model .t{font-size:40px;font-weight:600}
+.model .s{font-size:26px;color:#8b949e;margin-top:6px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chip{font-size:38px;font-weight:600;padding:12px 26px;border-radius:16px;border:2px solid #2dd4bf;color:#2dd4bf;
+ background:rgba(45,212,191,.08);text-align:center}
+.stats{position:absolute;top:660px;left:120px;right:120px;display:flex;gap:40px}
+.stat{flex:1;border:2px solid #30363d;background:#161b22;border-radius:22px;padding:26px 34px}
+.stat .k{font-size:28px;color:#8b949e;letter-spacing:.04em}
+.stat .v{font-size:76px;font-weight:700;font-variant-numeric:tabular-nums;color:#2dd4bf;line-height:1.15}
+.stat .v small{font-size:34px;color:#9da7b3;font-weight:600;margin-left:14px}
+/* part 3 */
+.reply{position:absolute;left:120px;right:120px;border:2px solid #30363d;background:#161b22;border-radius:22px;
+ padding:22px 32px 26px}
+.reply .lab{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:#8b949e;margin-bottom:10px}
+.reply .tx{font-size:42px;line-height:1.5;min-height:63px}
+.hl{border-radius:8px;padding:0 6px}
+.bad{background:rgba(248,81,73,.22);border-bottom:4px solid #f85149}
+.good{background:rgba(45,212,191,.16);border-bottom:4px solid #2dd4bf}
+.bars{position:absolute;left:120px;right:120px;top:812px;display:flex;align-items:center;gap:36px}
+.bars .k{font-size:28px;color:#8b949e;width:470px;line-height:1.3}
+.brow{display:flex;align-items:center;gap:18px;margin:6px 0}
+.brow .nm{width:300px;font-size:28px;color:#8b949e;text-align:right;white-space:nowrap}
+.brow .bar{height:34px;border-radius:8px}
+.brow .val{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+/* part 4 */
+.crit{position:absolute;top:310px;left:120px;display:flex;gap:22px}
+.crit .chip{font-size:32px}
+.chart{position:absolute;top:440px;left:120px;right:120px;height:480px}
+.grp{position:absolute;bottom:60px;width:640px;height:380px}
+.grp .lang{position:absolute;bottom:-56px;left:0;right:0;text-align:center;font-size:34px;font-weight:600}
+.col{position:absolute;bottom:0;width:220px;border-radius:12px 12px 0 0}
+.col .cv{position:absolute;top:-56px;left:0;right:0;text-align:center;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+.ceil{position:absolute;left:0;width:510px;border-top:4px dashed #f2cc60}
+.ceil span{position:absolute;right:0;top:-38px;font-size:24px;color:#f2cc60;white-space:nowrap}
+.legend{position:absolute;right:0;top:20px;display:flex;flex-direction:column;gap:14px;font-size:28px}
+.legend i{display:inline-block;width:26px;height:26px;border-radius:6px;margin-right:12px;vertical-align:-4px}
+/* outro */
+#out1{position:absolute;top:400px;left:0;right:0;text-align:center;font-size:120px;font-weight:700}
+#out2{position:absolute;top:580px;left:0;right:0;text-align:center;font-size:36px;color:#8b949e;letter-spacing:.08em}
+#play{position:absolute;top:250px;left:910px;width:100px;height:100px;border-radius:50%;border:4px solid #2dd4bf}
+#play:after{content:"";position:absolute;left:38px;top:26px;border-left:34px solid #2dd4bf;border-top:22px solid transparent;
+ border-bottom:22px solid transparent}
+</style></head>
+<body>
+<div class="hdr"><span><b>Team 3089</b> &middot; Track 1</span><span id="part"></span></div>
+
+<!-- 1. hook -->
+<div class="scene" id="s1">
+ <div id="langs"><span class="ind">मैथिली</span><i>·</i><span class="ind">हिंदी</span><i>·</i><span class="ind">தமிழ்</span><i>·</i><span>English</span></div>
+ <div id="hook">One voice. <em>Four languages.</em></div>
+ <div id="hooksub">Rime Voice AI Challenge &middot; Track 1 &middot; Team 3089</div>
+</div>
+
+<!-- 2. part 1 -->
+<div class="scene" id="s2">
+ <div class="h" id="h2">Clean Maithili speech<br>from a noisy pool</div>
+ <div class="checks">
+  <div class="chk" id="c1"><div class="box">✓</div>Text is verbatim what is spoken</div>
+  <div class="chk" id="c2"><div class="box">✓</div>Audio is clean</div>
+  <div class="chk" id="c3"><div class="box">✓</div>Speech is Maithili, not Hindi</div>
+ </div>
+ <div class="counter" style="top:330px" id="n1"><div class="n" id="n1v">0</div><div class="u">clips kept</div></div>
+ <div class="counter" style="top:590px" id="n2"><div class="n" id="n2v">0.00</div><div class="u">hours of speech</div></div>
+ <div class="foot" id="f2">Filtered from the ARTPARK-IISc Vaani dataset &rarr; <span class="ind">pipeline_manifest.csv</span></div>
+</div>
+
+<!-- 3. part 2 -->
+<div class="scene" id="s3">
+ <div class="h" id="h3">One cloned voice,<br>now speaking Maithili</div>
+ <div class="flow">
+  <div class="card wave" id="wave"></div>
+  <div class="arrow" id="a1">&rarr;</div>
+  <div class="card model" id="model"><div class="t">OmniVoice</div><div class="s">fine-tuned on our Part 1 data</div></div>
+  <div class="arrow" id="a2">&rarr;</div>
+  <div class="chips">
+   <div class="chip ind" id="l1">मैथिली</div><div class="chip ind" id="l2">हिंदी</div>
+   <div class="chip ind" id="l3">தமிழ்</div><div class="chip" id="l4">English</div>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat" id="st1"><div class="k">Wrong-language clips (end-term run, 75 items)</div>
+   <div class="v">1 of 75<small>stock OmniVoice: 4 of 75</small></div></div>
+  <div class="stat" id="st2"><div class="k">Speaker similarity to the real voice</div>
+   <div class="v">0.970<small>stock: 0.969</small></div></div>
+ </div>
+</div>
+
+<!-- 4. part 3 -->
+<div class="scene" id="s4">
+ <div class="h" id="h4" style="top:150px">Numbers and dates, read right</div>
+ <div class="reply" id="r1" style="top:290px"><div class="lab">Agent reply (Tamil-English)</div><div class="tx ind" id="r1t"></div></div>
+ <div class="reply" id="r2" style="top:536px"><div class="lab">Our frontend &rarr; what the voice reads</div><div class="tx ind" id="r2t"></div></div>
+ <div class="bars" id="b4">
+  <div class="k">Facts heard right in the audio,<br>Tamil-English test set</div>
+  <div>
+   <div class="brow"><div class="nm">ours</div><div class="bar" id="b4o" style="background:#2dd4bf"></div><div class="val" id="b4ov" style="color:#2dd4bf">74%</div></div>
+   <div class="brow"><div class="nm">sarvam-m baseline</div><div class="bar" id="b4b" style="background:#9da7b3"></div><div class="val" id="b4bv" style="color:#9da7b3">31%</div></div>
+  </div>
+ </div>
+</div>
+
+<!-- 5. part 4 -->
+<div class="scene" id="s5">
+ <div class="h" id="h5" style="top:150px">A judge that agrees with listeners</div>
+ <div class="crit"><div class="chip" id="k1">Naturalness</div><div class="chip" id="k2">Pronunciation</div><div class="chip" id="k3">Speaker similarity</div></div>
+ <div class="chart">
+  <div class="grp" style="left:0" id="g1"><div class="lang">Hindi</div>
+   <div class="col" id="g1o" style="left:20px;background:#2dd4bf"><div class="cv" style="color:#0d1117;top:14px">0.41</div></div>
+   <div class="col" id="g1b" style="left:270px;background:#9da7b3"><div class="cv" style="color:#9da7b3">0.09</div></div>
+   <div class="ceil" id="g1c"><span>listeners 0.47</span></div></div>
+  <div class="grp" style="left:680px" id="g2"><div class="lang">Tamil</div>
+   <div class="col" id="g2o" style="left:20px;background:#2dd4bf"><div class="cv" style="color:#0d1117;top:14px">0.77</div></div>
+   <div class="col" id="g2b" style="left:270px;background:#9da7b3"><div class="cv" style="color:#9da7b3">0.50</div></div>
+   <div class="ceil" id="g2c"><span>listeners 0.81</span></div></div>
+  <div class="legend" id="lg"><div><i style="background:#2dd4bf"></i>our evaluator</div><div><i style="background:#9da7b3"></i>UTMOS baseline</div>
+   <div class="muted" style="font-size:24px;margin-top:6px">Naturalness: agreement<br>with listeners (MANGO dev)</div></div>
+ </div>
+</div>
+
+<!-- 6. outro -->
+<div class="scene" id="s6"><div id="play"></div><div id="out1">Now, the demo.</div><div id="out2">One voice &middot; Parts 1-4 &middot; Team 3089</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const out3 = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const p = (t, a, d) => clamp((t - a) / d);
+function rise(el, k, dy = 36, sc = false) {           // fade + slide up (+ optional pop)
+  const e = sc ? back(k) : out3(k);
+  el.style.opacity = clamp(k * 1.6);
+  el.style.transform = `translateY(${(1 - e) * dy}px)` + (sc ? ` scale(${0.85 + 0.15 * e})` : '');
+}
+const SC = [[0, 4], [4, 10], [10, 16], [16, 22], [22, 27], [27, 30.01]];
+const PART = ['', 'Part 1 &middot; Data', 'Part 2 &middot; Voice', 'Part 3 &middot; Frontend', 'Part 4 &middot; Evaluator', ''];
+const PCOL = ['', '#f2cc60', '#2dd4bf', '#a5a3ff', '#ff9b6b', ''];
+// Part 3 text: the frozen model rewrite of test reply ta "Srinivasan sir ..." (Part3/outputs/test_model_rewrites.jsonl)
+const RAW = ['Srinivasan sir, உங்க home loan EMI ', '₹38,450', ', ', 'December 7', '-ஆம் தேதி auto-debit ஆகும்.'];
+const REW = ['Srinivasan sir, உங்க home loan EMI ', 'முப்பத்தெட்டாயிரத்து நானூற்று ஐம்பது ரூபாய்', ', ',
+             'டிசம்பர் ஏழு', '-ஆம் தேதி auto-debit ஆகும்.'];
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// waveform bars (deterministic)
+const NB = 30, wv = $('wave');
+for (let i = 0; i < NB; i++) wv.appendChild(document.createElement('b'));
+
+window.render = function (t) {
+  const si = SC.findIndex(([a, b]) => t >= a && t < b);
+  document.querySelectorAll('.scene').forEach((s, i) => s.style.display = i === si ? 'block' : 'none');
+  const [a, b] = SC[si];
+  const sc = $('s' + (si + 1));
+  // exit: the last 0.25 s of a scene fades out (except the last one, which fades at the very end)
+  const ex = si < 5 ? clamp((t - (b - 0.25)) / 0.25) : clamp((t - 29.55) / 0.45);
+  sc.style.opacity = 1 - ex;
+  sc.style.transform = `translateY(${-24 * ex}px)`;
+  const hp = $('part');
+  hp.innerHTML = PART[si] ? `<span class="pill" style="--c:${PCOL[si]}">${PART[si]}</span>` : '';
+  hp.style.opacity = si === 0 || si === 5 ? 0 : clamp((t - a) / 0.3) * (1 - ex);
+  const l = t - a;   // time inside the scene
+
+  if (si === 0) {
+    const ws = $('langs').querySelectorAll('span, i');
+    ws.forEach((w, i) => rise(w, p(l, 0.0 + i * 0.17, 0.4), 40, w.tagName === 'SPAN'));
+    rise($('hook'), p(l, 1.3, 0.5), 40);
+    rise($('hooksub'), p(l, 1.75, 0.5), 24);
+  }
+  if (si === 1) {
+    rise($('h2'), p(l, 0.05, 0.5));
+    ['c1', 'c2', 'c3'].forEach((id, i) => {
+      const k = p(l, 0.7 + i * 0.5, 0.35), el = $(id), bx = el.querySelector('.box');
+      rise(el, p(l, 0.5 + i * 0.5, 0.4), 20);
+      bx.style.background = k > 0 ? `rgba(63,185,80,${k})` : 'transparent';
+      bx.style.borderColor = k > 0.5 ? '#3fb950' : '#30363d';
+      bx.style.color = k > 0.3 ? '#0d1117' : 'transparent';
+      bx.style.transform = `scale(${1 + 0.18 * Math.sin(Math.PI * k)})`;
+    });
+    const c1 = out3(p(l, 1.0, 2.2)), c2 = out3(p(l, 1.5, 2.2));
+    rise($('n1'), p(l, 0.8, 0.4), 20); rise($('n2'), p(l, 1.3, 0.4), 20);
+    $('n1v').textContent = Math.round(8346 * c1).toLocaleString('en-US');
+    $('n2v').textContent = (14.95 * c2).toFixed(2);
+    rise($('f2'), p(l, 2.6, 0.5), 16);
+  }
+  if (si === 2) {
+    rise($('h3'), p(l, 0.05, 0.5));
+    rise($('wave'), p(l, 0.4, 0.4), 20); rise($('a1'), p(l, 0.75, 0.3), 0);
+    rise($('model'), p(l, 0.9, 0.4), 20, true); rise($('a2'), p(l, 1.25, 0.3), 0);
+    ['l1', 'l2', 'l3', 'l4'].forEach((id, i) => rise($(id), p(l, 1.4 + i * 0.25, 0.35), 20, true));
+    const bars = wv.children;
+    for (let i = 0; i < NB; i++) {
+      const env = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.9 + 1.3) * Math.sin(i * 0.37 + t * 5.0));
+      bars[i].style.height = `${Math.round(18 + 120 * env * clamp(l / 0.6))}px`;
+    }
+    rise($('st1'), p(l, 2.6, 0.45), 30); rise($('st2'), p(l, 2.9, 0.45), 30);
+  }
+  if (si === 3) {
+    rise($('h4'), p(l, 0.05, 0.5));
+    rise($('r1'), p(l, 0.25, 0.35), 20);
+    const full = RAW.join(''), n = Math.round(full.length * clamp((l - 0.45) / 1.2));
+    const hl = l > 1.85;   // facts light up once typed
+    let html = '', used = 0;
+    RAW.forEach((s, i) => {
+      const take = s.slice(0, Math.max(0, n - used)); used += s.length;
+      html += (i === 1 || i === 3) && hl && take ? `<span class="hl bad">${esc(take)}</span>` : esc(take);
+    });
+    $('r1t').innerHTML = html + (n < full.length && l > 0.45 ? '<span style="color:#2dd4bf">|</span>' : '');
+    rise($('r2'), p(l, 2.2, 0.4), 30);
+    $('r2t').innerHTML = REW.map((s, i) => (i === 1 || i === 3) ? `<span class="hl good">${esc(s)}</span>` : esc(s)).join('');
+    rise($('b4'), p(l, 3.2, 0.4), 20);
+    const g = out3(p(l, 3.35, 0.9));
+    $('b4o').style.width = `${Math.round(700 * 0.74 * g)}px`; $('b4b').style.width = `${Math.round(700 * 0.313 * g)}px`;
+    $('b4ov').style.opacity = $('b4bv').style.opacity = clamp((l - 3.9) / 0.3);
+  }
+  if (si === 4) {
+    rise($('h5'), p(l, 0.05, 0.5));
+    ['k1', 'k2', 'k3'].forEach((id, i) => rise($(id), p(l, 0.35 + i * 0.18, 0.35), 20, true));
+    const H = 380 / 0.85;   // px per unit of agreement
+    [['g1o', 0.414, 1.0], ['g1b', 0.087, 1.1], ['g2o', 0.770, 1.25], ['g2b', 0.495, 1.35]].forEach(([id, v, d]) => {
+      const k = out3(p(l, d, 0.9));
+      $(id).style.height = `${Math.round(H * v * k)}px`;
+      $(id).querySelector('.cv').style.opacity = clamp((l - d - 0.6) / 0.3);
+    });
+    [['g1c', 0.467], ['g2c', 0.805]].forEach(([id, v]) => {
+      $(id).style.bottom = `${Math.round(H * v)}px`; $(id).style.opacity = clamp((l - 2.1) / 0.4);
+    });
+    rise($('g1'), p(l, 0.9, 0.3), 0); rise($('g2'), p(l, 1.1, 0.3), 0);
+    rise($('lg'), p(l, 1.6, 0.4), 16);
+  }
+  if (si === 5) {
+    rise($('play'), p(l, 0.0, 0.45), 20, true);
+    rise($('out1'), p(l, 0.15, 0.5), 36);
+    rise($('out2'), p(l, 0.55, 0.5), 20);
+  }
+};
+window.render(0);
+</script>
+</body></html>

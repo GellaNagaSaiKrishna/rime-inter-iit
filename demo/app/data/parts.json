@@ -1,0 +1,180 @@
+{
+ "part1": {
+  "source": "ARTPARK-IISc/Vaani @ 9e6ed4f9, Maithili config",
+  "frozen": {
+   "pairs": 4338,
+   "hours": 7.56,
+   "speakers": 1031,
+   "districts": 17,
+   "sha256": "d0b904cdf8d988d17435d71a656ee324bfa3d00f3d98cd53e0b978f67dc4d79a",
+   "file": "Part1/outputs/manifests/pipeline_manifest.csv"
+  },
+  "baseline": {
+   "pairs": 10031,
+   "hours": 18.06,
+   "speakers": 1726,
+   "districts": 28,
+   "sha256": "a5cee32e632f4da5517f24758de5b54836c7f6acfa820cc24008eae95533f05d"
+  },
+  "with_untranscribed": {
+   "pairs": 8346,
+   "hours": 14.95,
+   "sha256": "4ca647a2c60c6cd361d8578cccf2dad7d026d1fd968590b17210504f115878ce",
+   "file": "rime_track1_part1_maithili/outputs/manifests/pipeline_manifest.csv"
+  },
+  "yield": 0.4325,
+  "rule": "(((maithili_distinctive_hits >= 1) & (lexical_marker_ratio >= 0.55) & (hindi_aux_marker_hits == 0)) | ((text_lid_pred == \"und\") & (~has_hindi_surface) & (audio_lid_hin_prob <= 0.20) & (asr_cer <= 0.45))) & (speech_frame_ratio >= 0.50) & (clipping_fraction <= 0.001)",
+  "audit": {
+   "reviewed": 196,
+   "retained": 89,
+   "baseline_precision": 0.7656,
+   "pipeline_precision": 0.9775,
+   "pipeline_ci95": [
+    0.9217,
+    0.9938
+   ]
+  },
+  "examples_kept": [
+   {
+    "text": "घूमे वाला आदमी सब आवे हेतय घूमे के लिए",
+    "why": "clean undetermined text, low Hindi LID (0.00), ASR CER 0.30",
+    "seconds": 3.3
+   },
+   {
+    "text": "पर्दा छै बहुते तार सब छै बहुतेक चीज",
+    "why": "distinctive Maithili markers (2), no Hindi auxiliaries",
+    "seconds": 5.2
+   },
+   {
+    "text": "बगल मे जे छै दुकान छै बहुत बढ़िया लगे छै इ रोड पर जे गाड़ी जाय रहल छै।",
+    "why": "distinctive Maithili markers (4), no Hindi auxiliaries",
+    "seconds": 6.7
+   },
+   {
+    "text": "जींस छै पहिनले ब्लू कलर के टी-शर्ट छै पहिनले",
+    "why": "distinctive Maithili markers (2), no Hindi auxiliaries",
+    "seconds": 3.2
+   }
+  ],
+  "examples_dropped": [
+   {
+    "text": "जो ये तैयार कर रहे हैं फिर उसको शूट करेंगे।",
+    "why": "Hindi auxiliary/copula in the transcript (1 hit(s))",
+    "seconds": 2.6
+   },
+   {
+    "text": "आगे से कोई ना एगो लड़का ऊपर से जा रहले ह।",
+    "why": "too few Maithili markers and the audio sounds Hindi (Hindi LID 0.98 > 0.20)",
+    "seconds": 3.4
+   },
+   {
+    "text": "बड़ा मन लागले आय मेला झु उम्म झूला झुल्लिए।",
+    "why": "too little speech (speech ratio 0.34 < 0.50)",
+    "seconds": 3.5
+   },
+   {
+    "text": "चर्च हेय अंदर जे हेय पूरा आदमी सब हेय ।",
+    "why": "transcript does not match the audio (ASR CER 0.48 > 0.45)",
+    "seconds": 3.3
+   }
+  ],
+  "held_out_sentences": 100
+ },
+ "part3": {
+  "rows": [
+   [
+    "Baseline (sarvam-m + Appendix C prompt)",
+    0.721,
+    0.358,
+    0.857,
+    0.313
+   ],
+   [
+    "Rules v3",
+    0.763,
+    0.808,
+    null,
+    null
+   ],
+   [
+    "Ours: model v5 + verifier (final)",
+    0.813,
+    0.808,
+    0.857,
+    0.74
+   ]
+  ],
+  "cols": [
+   "System",
+   "Dev hi-en",
+   "Dev ta-en",
+   "Test hi-en",
+   "Test ta-en"
+  ],
+  "note": "Facts and names read correctly (lenient), through the same Part 2 voice (v1/checkpoint-600) and ASR. Dev 20 + 20 replies, test 50 + 50. Tamil replies translated into Hindi on dev: baseline 8/20, ours 0/20.",
+  "source": "Part3/README.md, section 6"
+ },
+ "part4": {
+  "cols": [
+   "Criterion (dev measure)",
+   "Language",
+   "Baseline evaluator",
+   "Our evaluator"
+  ],
+  "rows": [
+   [
+    "Naturalness: agreement with listeners (Spearman, MANGO dev, 75 clips)",
+    "Hindi",
+    0.087,
+    0.414
+   ],
+   [
+    "Naturalness: agreement with listeners (Spearman, MANGO dev, 75 clips)",
+    "Tamil",
+    0.495,
+    0.77
+   ],
+   [
+    "Naturalness: pairwise ranking accuracy",
+    "Hindi",
+    0.558,
+    0.742
+   ],
+   [
+    "Naturalness: pairwise ranking accuracy",
+    "Tamil",
+    0.734,
+    0.895
+   ],
+   [
+    "Pronunciation: minimal-pair word identification (40 clips)",
+    "Hindi",
+    0.825,
+    0.975
+   ],
+   [
+    "Pronunciation: minimal-pair word identification (40 clips)",
+    "Tamil",
+    0.525,
+    0.7
+   ],
+   [
+    "Speaker similarity: real recording ranked above its clone (AUC, MANGO)",
+    "Hindi",
+    0.558,
+    0.686
+   ],
+   [
+    "Speaker similarity: real recording ranked above its clone (AUC, MANGO)",
+    "Tamil",
+    0.575,
+    0.639
+   ]
+  ],
+  "systems": {
+   "ours": "naturalness: ridge on a wav2vec2 layer + UTMOS (trained on MANGO); pronunciation: MMS-1b-all CTC log-probability of the text; speaker similarity: ECAPA-TDNN cosine",
+   "baseline": "naturalness: UTMOS; pronunciation: Whisper-large-v3, 1 + 4 max(0, 1 - CER); speaker similarity: WavLM-SV cosine"
+  },
+  "source": "Part4/naturalness/design_choices.md, Part4/pronunciation/results/pair_dev/summary.csv, Part4/speaker_similarity/results/sanity_*_mango.csv"
+ }
+}

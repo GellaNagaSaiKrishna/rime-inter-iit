@@ -1,0 +1,28 @@
+# Local environment and model caches (recreate with the steps in README.md)
+.venv/
+.hf/
+*.log
+
+# Runtime: public link and password, app outputs and uploaded voices
+public/
+app/out/
+
+# Private: real voices and cloned clips never go into git (consent rule; demo.md)
+*.wav
+*.flac
+*.mp3
+*.mp4
+*.webm
+*.tgz
+*.zip
+samples/voices/
+samples/real_recordings/
+samples/generated/
+kaggle/build/
+kaggle/out/
+video/build/
+video/out/
+video/intro/node_modules/
+
+# Python caches
+__pycache__/
