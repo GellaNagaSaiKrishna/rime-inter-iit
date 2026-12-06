@@ -34,7 +34,8 @@ Part 4 label-free metadata checks; Part 2 post-hoc run with the Part 3 frontend;
 writes the archive to `/mnt/HDD/rime/vedant-repos/` and verifies it in a clean folder.
 
 - Task 2: Arpit's file was not found, so `tab:p3official` has no evidence in `evaluation.zip` yet.
-- Task 3: the Part 3 adapter link works and matches both frozen hashes. README has setup and one command per part, but
+- Task 3: all three weight links work from a fresh unpack of `code.zip` (`fetch_checkpoints.sh`, `fetch_adapter.sh`), and
+  every file matches the frozen hashes (v1 `1ed31220...`, voice-gain baseline `1c584cae...`, Part 3 LoRA `3f2d51df...`). README has setup and one command per part, but
   does not point to `RUN_ENDTERM.md` (README is frozen, left unchanged).
 - Task 4: also includes `part2_language_id_checks/` (p(target) and wrong-language rows of `tab:p2test`) and the
   Part 4 `summary_ci.csv`.
@@ -105,8 +106,8 @@ Build: `git archive` of branch `endterm-run` (frozen `43128ae` + 8 new files), n
 - [x] Both Part 1 manifests, complete and unchanged (hashes match `freeze.txt`)
 - [x] Part 3 frozen baseline prompt (`Part3/prompt_appendix_c.txt`)
 - [x] Reruns reproduce outputs: Parts 1-3 byte-identical (`evidence/part*/rerun_check.txt`)
-- [ ] Check every weight download link in `README.md` / `Part3/README.md` still works and matches the frozen hashes (OmniVoice v1, voice-gain baseline, Part 3 LoRA)
-- [ ] Check README has setup steps and one command per part that reproduces its headline result
+- [x] Check every weight download link in `README.md` / `Part3/README.md` still works and matches the frozen hashes (OmniVoice v1, voice-gain baseline, Part 3 LoRA)
+- [x] Check README has setup steps and one command per part that reproduces its headline result
 - [ ] Optional: add the input-format table to `RUN_ENDTERM.md` (Parts 1 and 4 conversions restore the pre-freeze contract; Parts 2 and 3 had no column spec)
 - [x] Check the archive has no secrets (`.env`), personal or institute names, data or audio; decide whether `midterm-report/`, `one-week-report/`, `org-guidelines/` stay in (left out with other docs; first name remains in frozen paths and `Part-2/step3/labels.csv`; see `evidence/checks/code_zip_build.txt`)
 - [x] Build `code.zip` and test it: unpack in a clean folder, follow the README for one part (`/mnt/HDD/rime/submission/code.zip`; Part 2 scoring reproduced byte for byte)
