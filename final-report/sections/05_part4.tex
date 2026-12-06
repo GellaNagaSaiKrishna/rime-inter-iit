@@ -53,4 +53,28 @@ All three hypotheses hold on dev (Table~\ref{tab:p4}). Naturalness agreement com
 
 \textbf{Negative results} (kept out of the frozen evaluator): IndicConformer CTC alone or added to MMS (Hindi word ID 0.85 and 0.925, Tamil 0.60 and 0.625); MMS transcription with word matching (0.875, 0.45), so the gain comes from scoring the intended text: the same model used as a transcriber does worse; averaging ECAPA and WavLM-SV (0.840, 0.633); and cohort normalisation, which helps Tamil but hurts Hindi.
 
+\textbf{End-term run.} The frozen evaluator and the baseline scored all 3{,}720 clips of the other teams' sets (1{,}863 Hindi, 1{,}857 Tamil, 1{,}902 of them minimal-pair items) on all three criteria. The run used the frozen commit plus one script that renames the released columns back to our input contract. No input was missing for our evaluator; the baseline used the median fallback for one similarity score. On minimal pairs ours answered \textit{unclear} for 7 clips and the baseline for 179. Listener ratings and heard words are not released, so the official Part~4 results come from the organisers. The released clip metadata marks 897 clips as human recordings, which allows three label-free checks on the locked scores (Table~\ref{tab:p4end}). On human-read minimal pairs, where the spoken word is the target, ours names the target more often than the baseline and is never unclear. Naturalness does not behave as on dev: both evaluators score the Hindi human recordings below the TTS clips (AUC 0.26 and 0.24), and in Tamil ours is at chance (0.51) while the baseline is below it (0.31). We have not measured why; one candidate is that the teams' human clips were recorded outside a studio, unlike MANGO's real speech. Pronunciation and similarity barely separate human from TTS clips (AUC 0.44 to 0.56).
+
+\begin{table}[t]
+  \caption{End-term label-free checks on the locked scores with the released clip metadata (not official measures). AUC: chance that a human recording scores above a TTS clip (897 human, 2{,}823 TTS). Pairs: same team, language and text, human scored strictly higher (848 Hindi, 852 Tamil pairs). Target: human-read minimal pairs (155, 169) whose predicted word is the target.}
+  \label{tab:p4end}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccc}
+    \toprule
+     & \multicolumn{2}{c}{Hindi} & \multicolumn{2}{c}{Tamil} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Check & Base & Ours & Base & Ours \\
+    \midrule
+    Naturalness AUC & 0.237 & 0.261 & 0.310 & 0.506 \\
+    Naturalness pairs & 0.196 & 0.163 & 0.405 & 0.520 \\
+    Pronunciation AUC & 0.475 & 0.441 & 0.469 & 0.503 \\
+    Similarity AUC & 0.525 & 0.555 & 0.556 & 0.560 \\
+    Minimal pairs, target & 0.716 & \textbf{0.748} & 0.586 & \textbf{0.669} \\
+    Minimal pairs, unclear & 0.065 & \textbf{0} & 0.107 & \textbf{0} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \textbf{Limits.} Pronunciation and similarity have no listener ratings in our dev data, so for them we report rating-free checks. The minimal-pair set has 10 items per contrast, and MANGO has only two speakers per language. The end-term listener ratings are not released to teams, so the organisers compute the end-term Part~4 results and their Appendix~A CIs; our scoring code implements the same procedure.
