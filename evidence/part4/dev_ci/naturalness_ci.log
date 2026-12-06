@@ -1,0 +1,18 @@
+Fetching 1113 files:   0%|          | 0/1113 [00:00<?, ?it/s]Fetching 1113 files:  38%|███▊      | 418/1113 [00:00<00:00, 4167.76it/s]Fetching 1113 files:  80%|███████▉  | 889/1113 [00:00<00:00, 4472.01it/s]Fetching 1113 files: 100%|██████████| 1113/1113 [00:00<00:00, 4345.80it/s]
+hindi: chose wav2vec2 layer 3, alpha 100 (train CV Spearman 0.689, mean of clean and noisy)
+hindi ours: agreement 0.391, ranking 0.726 (expected (0.391, 0.726)), 75 clips
+{'lang': 'hindi', 'model': 'ours', 'agreement': np.float64(0.391), 'agreement_lo': np.float64(0.342), 'agreement_hi': np.float64(0.443), 'ranking': np.float64(0.726), 'ranking_lo': np.float64(0.684), 'ranking_hi': np.float64(0.761), 'n_sentences': 15, 'n_clips': 75}
+hindi utmos: agreement 0.087, ranking 0.558 (expected (0.087, 0.558)), 75 clips
+{'lang': 'hindi', 'model': 'utmos', 'agreement': np.float64(0.087), 'agreement_lo': np.float64(0.014), 'agreement_hi': np.float64(0.162), 'ranking': np.float64(0.558), 'ranking_lo': np.float64(0.52), 'ranking_hi': np.float64(0.596), 'n_sentences': 15, 'n_clips': 75}
+Fetching 1113 files:   0%|          | 0/1113 [00:00<?, ?it/s]Fetching 1113 files:   0%|          | 1/1113 [00:00<03:59,  4.64it/s]Fetching 1113 files:   6%|▌         | 63/1113 [00:00<00:04, 232.76it/s]Fetching 1113 files:  10%|█         | 112/1113 [00:00<00:03, 318.39it/s]Fetching 1113 files:  17%|█▋        | 191/1113 [00:00<00:02, 456.84it/s]Fetching 1113 files:  69%|██████▊   | 763/1113 [00:00<00:00, 1998.10it/s]Fetching 1113 files:  88%|████████▊ | 974/1113 [00:00<00:00, 1473.57it/s]Fetching 1113 files: 100%|██████████| 1113/1113 [00:00<00:00, 1184.70it/s]
+tamil: chose wav2vec2 layer 5, alpha 100 (train CV Spearman 0.844, mean of clean and noisy)
+tamil ours: agreement 0.757, ranking 0.895 (expected (0.757, 0.895)), 75 clips
+{'lang': 'tamil', 'model': 'ours', 'agreement': np.float64(0.757), 'agreement_lo': np.float64(0.71), 'agreement_hi': np.float64(0.795), 'ranking': np.float64(0.895), 'ranking_lo': np.float64(0.872), 'ranking_hi': np.float64(0.915), 'n_sentences': 15, 'n_clips': 75}
+tamil utmos: agreement 0.495, ranking 0.734 (expected (0.495, 0.734)), 75 clips
+{'lang': 'tamil', 'model': 'utmos', 'agreement': np.float64(0.495), 'agreement_lo': np.float64(0.404), 'agreement_hi': np.float64(0.587), 'ranking': np.float64(0.734), 'ranking_lo': np.float64(0.679), 'ranking_hi': np.float64(0.792), 'n_sentences': 15, 'n_clips': 75}
+ lang model  agreement  agreement_lo  agreement_hi  ranking  ranking_lo  ranking_hi  n_sentences  n_clips
+hindi  ours      0.391         0.342         0.443    0.726       0.684       0.761           15       75
+hindi utmos      0.087         0.014         0.162    0.558       0.520       0.596           15       75
+tamil  ours      0.757         0.710         0.795    0.895       0.872       0.915           15       75
+tamil utmos      0.495         0.404         0.587    0.734       0.679       0.792           15       75
+exit 0

@@ -1,0 +1,5 @@
+lang,method,word_identification,ci_lo,ci_hi,n_items,n_clips
+hi,ours,0.975,0.925,1.0,80,40
+hi,baseline,0.825,0.7,0.925,80,40
+ta,ours,0.7,0.55,0.825,80,40
+ta,baseline,0.525,0.375,0.675,80,40

@@ -1,0 +1,17 @@
+measure,ours_lo,ours_hi,baseline_lo,baseline_hi
+A_auc_ci/naturalness/hi,0.235,0.286,0.21,0.262
+B_pairs_ci/naturalness/hi,0.139,0.189,0.171,0.222
+A_auc_ci/pronunciation/hi,0.41,0.47,0.444,0.502
+B_pairs_ci/pronunciation/hi,0.361,0.426,0.327,0.39
+A_auc_ci/speaker_similarity/hi,0.525,0.584,0.494,0.557
+B_pairs_ci/speaker_similarity/hi,0.616,0.68,0.577,0.642
+C_target_ci/hi,0.677,0.813,0.645,0.787
+C_unclear_ci/hi,0.0,0.0,0.032,0.103
+A_auc_ci/naturalness/ta,0.474,0.538,0.282,0.337
+B_pairs_ci/naturalness/ta,0.486,0.552,0.373,0.438
+A_auc_ci/pronunciation/ta,0.475,0.533,0.441,0.499
+B_pairs_ci/pronunciation/ta,0.561,0.624,0.394,0.461
+A_auc_ci/speaker_similarity/ta,0.53,0.589,0.524,0.585
+B_pairs_ci/speaker_similarity/ta,0.589,0.654,0.59,0.655
+C_target_ci/ta,0.598,0.734,0.515,0.663
+C_unclear_ci/ta,0.0,0.0,0.065,0.154

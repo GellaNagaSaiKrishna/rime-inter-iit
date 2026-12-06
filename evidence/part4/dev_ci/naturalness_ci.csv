@@ -1,0 +1,5 @@
+lang,model,agreement,agreement_lo,agreement_hi,ranking,ranking_lo,ranking_hi,n_sentences,n_clips
+hindi,ours,0.391,0.342,0.443,0.726,0.684,0.761,15,75
+hindi,utmos,0.087,0.014,0.162,0.558,0.52,0.596,15,75
+tamil,ours,0.757,0.71,0.795,0.895,0.872,0.915,15,75
+tamil,utmos,0.495,0.404,0.587,0.734,0.679,0.792,15,75

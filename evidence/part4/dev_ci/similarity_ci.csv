@@ -1,0 +1,5 @@
+lang,model,value,ci_lo,ci_hi,n_pairs
+hindi,ecapa,0.838,0.8,0.872,400
+hindi,wavlm_sv,0.685,0.64,0.728,400
+tamil,ecapa,0.653,0.597,0.703,300
+tamil,wavlm_sv,0.57,0.513,0.627,300

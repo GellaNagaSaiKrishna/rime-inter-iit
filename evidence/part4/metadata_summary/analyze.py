@@ -10,8 +10,13 @@ words, which are not released. Uses only outputs.zip (locked) + part4/clips.csv 
   C. Minimal pairs read by humans: the speaker reads the intended text, so the spoken word is the target word;
      share of these clips whose predicted_word is the target, and share 'unclear'.
 
+95% CIs: Appendix A procedure (draw j of replicate r = sha256("<seed>|bootstrap|<key>|r|j") mod n, 1,000
+replicates, positions 24 and 974), seed 20261203, keys part4_endterm_check/<check>/<criterion>/<lang>; units are
+clips (A), same-text pairs (B) and human-read minimal-pair clips (C); ours and the baseline use the same draws.
+
 usage: python analyze.py <clips.csv> <clip_metadata.csv> <system_scores.csv> <baseline_scores.csv> <out_dir>
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -42,9 +47,24 @@ def auc(pos, neg):
     return float(((pos > neg) + 0.5 * (pos == neg)).mean())
 
 
+SEED = "20261203"
+
+
+def draws(key, n):
+    return np.array([[int(hashlib.sha256(f"{SEED}|bootstrap|{key}|{r}|{j}".encode()).hexdigest(), 16) % n
+                      for j in range(n)] for r in range(1, 1001)])
+
+
+def ci(vals):
+    v = np.sort(np.asarray(vals))
+    return float(v[24]), float(v[974])
+
+
 res, rows = {}, []
+D = {}
 for name, path in (("ours", ours_p), ("baseline", base_p)):
     d = info.set_index("pooled_id").join(wide(path))
+    D[name] = d
     r = res[name] = {}
     for lang in ("hi", "ta"):
         g = d[d.language == lang]
@@ -67,8 +87,51 @@ for name, path in (("ours", ours_p), ("baseline", base_p)):
         r[f"n_human/{lang}"] = int(g.human.sum())
         r[f"n_tts/{lang}"] = int((~g.human).sum())
 
+# CI pass: identical draws for ours and the baseline
+for lang in ("hi", "ta"):
+    for c in CRIT:
+        ga = {k: D[k][D[k].language == lang] for k in D}
+        ids = sorted(ga["ours"].index, key=lambda x: x.encode())
+        dr = draws(f"part4_endterm_check/auc/{c}/{lang}", len(ids))
+        for k in D:
+            g = ga[k].loc[ids]
+            h, sc = g.human.to_numpy(), g[c].to_numpy()
+            vals = []
+            for row in dr:
+                hh, ss = h[row], sc[row]
+                vals.append(auc(ss[hh & ~np.isnan(ss)], ss[~hh & ~np.isnan(ss)]))
+            res[k][f"A_auc_ci/{c}/{lang}"] = ci(vals)
+        # pairs
+        pairs = {k: [] for k in D}
+        for k in D:
+            g = ga[k]
+            for (_, _), grp in g.groupby(["source_team", "text_id"]):
+                hs, ts = grp[grp.human][c].dropna(), grp[~grp.human][c].dropna()
+                for (ia, a) in hs.items():
+                    for (ib, b) in ts.items():
+                        pairs[k].append(((ia, ib), float(a > b)))
+        keys = sorted({p for p, _ in pairs["ours"]}, key=lambda t: (t[0] + "~" + t[1]).encode())
+        if keys:
+            dr = draws(f"part4_endterm_check/pairs/{c}/{lang}", len(keys))
+            for k in D:
+                m = dict(pairs[k]); v = np.array([m[p] for p in keys])
+                res[k][f"B_pairs_ci/{c}/{lang}"] = ci([v[row].mean() for row in dr])
+    ids = sorted(D["ours"][(D["ours"].language == lang) & D["ours"].human & (D["ours"].target_word != "")].index, key=lambda x: x.encode())
+    dr = draws(f"part4_endterm_check/minimal_pairs/{lang}", len(ids))
+    for k in D:
+        g = D[k].loc[ids]
+        tgt = (g.predicted_word == g.target_word).to_numpy().astype(float)
+        unc = (g.predicted_word == "unclear").to_numpy().astype(float)
+        res[k][f"C_target_ci/{lang}"] = ci([tgt[row].mean() for row in dr])
+        res[k][f"C_unclear_ci/{lang}"] = ci([unc[row].mean() for row in dr])
+
 json.dump(res, open(out / "summary.json", "w"), indent=1)
-keys = list(res["ours"])
+keys = [k for k in res["ours"] if "_ci/" not in k]
 pd.DataFrame({"measure": keys, "ours": [res["ours"][k] for k in keys],
               "baseline": [res["baseline"][k] for k in keys]}).to_csv(out / "summary.csv", index=False)
 print(pd.read_csv(out / "summary.csv").to_string(index=False))
+cis = [k for k in res["ours"] if "_ci/" in k]
+pd.DataFrame({"measure": cis, "ours_lo": [res["ours"][k][0] for k in cis], "ours_hi": [res["ours"][k][1] for k in cis],
+              "baseline_lo": [res["baseline"][k][0] for k in cis], "baseline_hi": [res["baseline"][k][1] for k in cis]}
+             ).round(3).to_csv(out / "summary_ci.csv", index=False)
+print(pd.read_csv(out / "summary_ci.csv").to_string(index=False))
