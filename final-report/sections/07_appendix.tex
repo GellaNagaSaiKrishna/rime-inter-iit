@@ -9,7 +9,7 @@
 
 Table~\ref{tab:p1-signals} ranks each filter signal on its own, on the $192$ resolved audit pairs. The two text signals built on Maithili grammar (marker ratio and distinctive forms) separate the classes better than audio LID or ASR confidence, because Maithili and Hindi sound alike and share most of their vocabulary. The frozen rule \texttt{OP2} combines text and audio signals and reaches the highest precision ($0.978$).
 
-\begin{table}[h]
+\begin{table}[!htb]
 \caption{Part~1 single signals on the $192$ resolved audit pairs ($147$ correct under the problem statement's rule, $45$ wrong). $\rho$: Spearman correlation with correctness, with its sign set so that higher means more often correct.}
 \label{tab:p1-signals}
 \centering
@@ -33,7 +33,7 @@ Speech-frame ratio & high & 0.529 & 0.042 \\
 
 Table~\ref{tab:p1-untrans} gives the yield and compute of the frozen transcribed pipeline (v1) and of the untranscribed pipeline we did not freeze (v2), both on Vaani~\cite{vaani} (Maithili, revision \texttt{9e6ed4f9}).
 
-\begin{table}[h]
+\begin{table}[!htb]
 \caption{Part~1 yield and compute: transcribed pipeline (v1, one NVIDIA T4) and untranscribed pipeline (v2, one RTX 5090), $5.25$ GPU-hours in total.}
 \label{tab:p1-untrans}
 \centering
@@ -55,7 +55,7 @@ Untranscribed v2 (not frozen) & 4,008 & 7.39 & 1.25 (5090) \\
 \subsection{Part 2: Speaker-Vector Route and Baseline Search}
 \label{sec:app_p2}
 
-\begin{table}[h]
+\begin{table}[!htb]
   \caption{Language-neutral speaker vector on maya2-native (mid-term). WL = wrong-language outputs of 240. $^{*}$: paired $p<0.05$ against its baseline.}
   \label{tab:app_p2inlp}
   \centering
@@ -85,7 +85,7 @@ INLP removes 6 of 192 dimensions. Errors by category on FLEURS (baseline, then I
 \subsection{Part 3: Frontend Versions}
 \label{sec:app_p3}
 
-\begin{table}[h]
+\begin{table}[!htb]
 \centering
 \caption{Facts and names heard correctly for every frontend we built, read by maya2-native, our earlier voice (lenient).}
 \label{tab:app_p3}
@@ -113,7 +113,7 @@ Writing romanised Hindi in Devanagari (v4, v6) gave no measurable gain: the voic
 \subsection{Part 4: Method Ablations}
 \label{sec:app_p4}
 
-\begin{table}[h]
+\begin{table}[!htb]
   \caption{Minimal-pair methods, 80 items per language: word identification (Word), error detection (Det.) and share of \textit{unclear} outputs.}
   \label{tab:app_p4}
   \centering

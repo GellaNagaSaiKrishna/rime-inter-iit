@@ -213,3 +213,10 @@ track,part,language,system,measure,value,ci_lo,ci_hi,n_items,set
 1,4,ta,current,minimal_pair_unclear_human,0.000,,,169,"end-term, label-free (unofficial)"
 1,2,avg,omnivoice_target_lang_minus_short_enroll_own,p_target_diff,0.011,-0.009,0.036,60,dev own set
 1,2,avg,omnivoice_stock_openvoice_minus_stock_fleurs,speaker_similarity_diff,-0.024,,,240,dev
+1,2,avg,v1_plus_part3_frontend_posthoc,points_total,3.462,3.396,3.488,75,"end-term test, post-hoc (not locked)"
+1,2,avg,v1_plus_part3_frontend_posthoc,points_total_diff_vs_v1,0.016,-0.024,0.047,75,"end-term test, post-hoc (not locked)"
+1,2,avg,v1_plus_part3_frontend_posthoc,points_total_diff_vs_stock,-0.013,-0.054,0.021,75,"end-term test, post-hoc (not locked)"
+1,2,avg,v1_plus_part3_frontend_posthoc,cer_digit_items,0.399,,,13,"end-term test, post-hoc (not locked)"
+1,2,avg,v1_plus_part3_frontend_posthoc,cer_plain_items,0.068,,,62,"end-term test, post-hoc (not locked)"
+1,2,hi,v1_plus_part3_frontend_posthoc,cer_hi,0.167,0.105,0.246,25,"end-term test, post-hoc (not locked)"
+1,2,hi,v1_plus_part3_frontend_posthoc,cer_hi_diff_vs_stock,0.028,-0.011,0.081,25,"end-term test, post-hoc (not locked)"
