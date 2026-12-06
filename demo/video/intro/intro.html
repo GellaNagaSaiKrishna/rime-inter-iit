@@ -99,7 +99,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:#0d1117;color:#e6edf3
   <div class="chk" id="c2"><div class="box">✓</div>Audio is clean</div>
   <div class="chk" id="c3"><div class="box">✓</div>Speech is Maithili, not Hindi</div>
  </div>
- <div class="counter" style="top:330px" id="n1"><div class="n" id="n1v">0</div><div class="u">clips kept</div></div>
+ <div class="counter" style="top:330px" id="n1"><div class="n" id="n1v">0</div><div class="u">pairs kept</div></div>
  <div class="counter" style="top:590px" id="n2"><div class="n" id="n2v">0.00</div><div class="u">hours of speech</div></div>
  <div class="foot" id="f2">Filtered from the ARTPARK-IISc Vaani dataset &rarr; <span class="ind">pipeline_manifest.csv</span></div>
 </div>
@@ -215,8 +215,8 @@ window.render = function (t) {
     });
     const c1 = out3(p(l, 1.0, 2.2)), c2 = out3(p(l, 1.5, 2.2));
     rise($('n1'), p(l, 0.8, 0.4), 20); rise($('n2'), p(l, 1.3, 0.4), 20);
-    $('n1v').textContent = Math.round(8346 * c1).toLocaleString('en-US');
-    $('n2v').textContent = (14.95 * c2).toFixed(2);
+    $('n1v').textContent = Math.round(4338 * c1).toLocaleString('en-US');
+    $('n2v').textContent = (7.56 * c2).toFixed(2);
     rise($('f2'), p(l, 2.6, 0.5), 16);
   }
   if (si === 2) {

@@ -41,7 +41,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--clips", default=str(DEMO / "kaggle" / "out" / "clips"))
 ap.add_argument("--mai", default="3089__mai_073,3089__mai_045")
 ap.add_argument("--reply", default="ta-en-018")
-ap.add_argument("--xl", default="C_hi_01")
+ap.add_argument("--xl", default="C_hi_02")
 ap.add_argument("--failure", default="3089__mai_028")
 ap.add_argument("--intro", default=str(HERE / "intro" / "intro.mp4"))
 ap.add_argument("--no-music", action="store_true", help="no background music under the title and stats frames")
@@ -456,7 +456,7 @@ segs.append(s)
 # 6: close
 s = Seg("6_close", "Team 3089 \u00b7 Track 1")
 s.still('<div class="title">Thank you</div>'
-        '<div class="parts"><b>Part 1</b><span>Maithili data pipeline: 8,346 clips, 14.95 h</span>'
+        '<div class="parts"><b>Part 1</b><span>Maithili data pipeline: 4,338 pairs, 7.56 h</span>'
         '<b>Part 2</b><span>OmniVoice fine-tuned on that data: Part-2/final_results.md</span>'
         '<b>Part 3</b><span>Text frontend for mixed-language replies: Part3/README.md</span>'
         '<b>Part 4</b><span>Automatic evaluator: Part4/evaluate.py</span></div>'

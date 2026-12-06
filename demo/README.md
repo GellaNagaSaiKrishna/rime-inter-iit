@@ -45,7 +45,7 @@ Part 2, 3 and 4 code (about 30–45 min) and returns `demo_clips.tgz`. Unpack it
 ## 4. Build demo.mp4
 
 ```powershell
-demo\.venv\Scripts\python.exe -I demo\video\build.py --reply ta-en-018 --xl C_hi_01
+demo\.venv\Scripts\python.exe -I demo\video\build.py --reply ta-en-018 --xl C_hi_02
 ```
 Writes `demo\video\out\demo.mp4` (and a WebM preview). Segments, as `demo.md` asks:
 
