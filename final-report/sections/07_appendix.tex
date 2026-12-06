@@ -4,37 +4,37 @@
 \section{Additional Experiments and Implementation Details}
 \label{sec:appendix}
 
-\subsection{Part 1: Signal Power, Untranscribed Funnel, and Compute}
+\subsection{Part 1: Single Signals and Compute}
 \label{sec:appendix_part1}
 
-Table~\ref{tab:p1-signals} reports the single-signal discriminative power across the $192$ resolved \texttt{batch1} audit clips. Closed-class morphosyntactic signals (\texttt{lexical\_marker\_ratio} and \texttt{maithili\_distinctive\_hits}) outperform audio-only LID and ASR confidence alone because Maithili and Hindi share substantial acoustic and lexical overlap; combining both modalities in \texttt{OP2\_DistinctiveOrCleanUND} yields the highest precision ($0.9775$).
+Table~\ref{tab:p1-signals} ranks each filter signal on its own, on the $192$ resolved audit pairs. The two text signals built on Maithili grammar (marker ratio and distinctive forms) separate the classes better than audio LID or ASR confidence, because Maithili and Hindi sound alike and share most of their vocabulary. The frozen rule \texttt{OP2} combines text and audio signals and reaches the highest precision ($0.978$).
 
 \begin{table}[h]
-\caption{Part~1 single-signal discriminative power on $192$ resolved \texttt{batch1} pairs ($147$ PS-valid, $45$ invalid).}
+\caption{Part~1 single signals on the $192$ resolved audit pairs ($147$ correct under the problem statement's rule, $45$ wrong). $\rho$: Spearman correlation with correctness, with its sign set so that higher means more often correct.}
 \label{tab:p1-signals}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcc@{}}
+\begin{tabular}{@{}llcc@{}}
 \toprule
-Signal (higher = valid) & AUC & Adj.\ $\rho$ \\
+Signal & Good when & AUC & $\rho$ \\
 \midrule
-\texttt{lexical\_marker\_ratio} (True) & 0.8392 & 0.5359 \\
-\texttt{maithili\_distinctive\_hits} (True) & 0.7517 & 0.4225 \\
-\texttt{hindi\_aux\_marker\_hits} (False) & 0.7063 & 0.4160 \\
-\texttt{audio\_lid\_hin\_prob} (False) & 0.6922 & 0.2821 \\
-\texttt{audio\_lid\_mai\_prob} (True) & 0.6500 & 0.2201 \\
-\texttt{ctc\_frame\_max\_posterior\_mean} (True) & 0.6126 & 0.1653 \\
-\texttt{asr\_cer} (False) & 0.5641 & 0.0941 \\
-\texttt{speech\_frame\_ratio} (True) & 0.5288 & 0.0423 \\
+Maithili marker ratio & high & 0.839 & 0.536 \\
+Distinctive Maithili forms & high & 0.752 & 0.423 \\
+Hindi auxiliaries & low & 0.706 & 0.416 \\
+Audio LID, Hindi probability & low & 0.692 & 0.282 \\
+Audio LID, Maithili probability & high & 0.650 & 0.220 \\
+Mean CTC frame posterior & high & 0.613 & 0.165 \\
+ASR CER & low & 0.564 & 0.094 \\
+Speech-frame ratio & high & 0.529 & 0.042 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:p1-untrans} details the yield and compute across the production transcribed pipeline (v1) and the excluded untranscribed expansion ablation (v2) on \texttt{ARTPARK-IISc/Vaani} (\texttt{Maithili}, revision \texttt{9e6ed4f94f7060e633cbc500480623ae7521522c}).
+Table~\ref{tab:p1-untrans} gives the yield and compute of the frozen transcribed pipeline (v1) and of the untranscribed pipeline we did not freeze (v2), both on Vaani~\cite{vaani} (Maithili, revision \texttt{9e6ed4f9}).
 
 \begin{table}[h]
-\caption{Part~1 compute and yield across production transcribed (v1, $1\times$ NVIDIA T4) and excluded untranscribed ablation (v2, $1\times$ NVIDIA RTX 5090 Ti) pipelines ($5.25$ GPU-hours total).}
+\caption{Part~1 yield and compute: transcribed pipeline (v1, one NVIDIA T4) and untranscribed pipeline (v2, one RTX 5090); $5.25$ GPU-hours in total.}
 \label{tab:p1-untrans}
 \centering
 \footnotesize
@@ -44,9 +44,9 @@ Table~\ref{tab:p1-untrans} details the yield and compute across the production t
 Stage & Clips & Hours & GPU-h \\
 \midrule
 Transcribed pool (diag., LID, ASR) & 10,031 & 18.44 & 4.00 (T4) \\
-\textbf{Final manifest (v1, \texttt{OP2})} & \textbf{4,338} & \textbf{7.56} & \textbf{4.00 (T4)} \\
+\textbf{Frozen manifest (v1, \texttt{OP2})} & \textbf{4,338} & \textbf{7.56} & -- \\
 \midrule
-Untranscribed, stage 1 (acoustic) & 18,993 & 35.61 & 0 (CPU) \\
+Untranscribed, acoustic gate & 18,993 & 35.61 & 0 (CPU) \\
 Untranscribed v2 (not frozen) & 4,008 & 7.39 & 1.25 (5090) \\
 \bottomrule
 \end{tabular}
