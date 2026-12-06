@@ -26,6 +26,22 @@ Part 4 label-free metadata checks; Part 2 post-hoc run with the Part 3 frontend;
 (`evidence/checks/code_zip_build.txt`); report merged, rewritten (humanizer pass, no semicolons) and pushed
 (`report` at `a2ba679`); the report review against the guidelines is in progress in this session.
 
+**Status, 6 Dec 2026 night.** `/mnt/HDD/rime/vedant-repos/submission/` holds six of the seven files: `code.zip`
+(unchanged, `7bb15a34...`), `outputs.zip` (hash checked), `evaluation.zip`, `data_manifest.csv`, `demo.mp4` (3:31),
+`summary.md`. Only `report.pdf` is missing. `bash make_endterm.sh` rebuilds `evaluation.zip`, `data_manifest.csv` and
+`summary.md` from `evidence/` and `submission_src/` and checks every file. After copying the final report to
+`submission/report.pdf`, run `ARCHIVE=<name> ZIP_PASSWORD=<pw> bash make_endterm.sh --final` (password optional). It
+writes the archive to `/mnt/HDD/rime/vedant-repos/` and verifies it in a clean folder.
+
+- Task 2: Arpit's file was not found, so `tab:p3official` has no evidence in `evaluation.zip` yet.
+- Task 3: the Part 3 adapter link works and matches both frozen hashes. README has setup and one command per part, but
+  does not point to `RUN_ENDTERM.md` (README is frozen, left unchanged).
+- Task 4: also includes `part2_language_id_checks/` (p(target) and wrong-language rows of `tab:p2test`) and the
+  Part 4 `summary_ci.csv`.
+- Task 5: added one row for the organizers' end-term inputs (8.80 h, 7.64 h of it Part 4). Report mismatch: Part 1
+  says the baseline manifest is 18.44 h, but freeze.txt, the manifest and the discussion say 18.06 h.
+- Task 6: rewritten with the report's current numbers, 601 words, one A4 page at 11 pt.
+
 | # | Task | Inputs / how | Done when |
 |---|---|---|---|
 | 1 | Confirm deadline, archive name (`3089_endterm.zip` vs `<teamcode>_<companyname>.zip`) and password | ask the user / judges | written at the top of this file |
