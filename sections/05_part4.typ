@@ -6,13 +6,13 @@
   takeaway: [Ours beats every baseline on dev. On the end-term sets, naturalness does not separate human from TTS (Hindi AUC 0.26).],
 )[
   #grid(
-    columns: (0.85fr, 1.35fr),
-    column-gutter: 0.8cm,
+    columns: (0.9fr, 1.3fr),
+    column-gutter: 0.75cm,
     align: (left + horizon, center + horizon),
     card([Method])[
-      - Naturalness: ridge head on frozen wav2vec2 + UTMOS
-      - Minimal pairs: MMS CTC scores the intended text
-      - Similarity: ECAPA cosine
+- *Naturalness:* ridge head on frozen wav2vec2 + UTMOS
+- *Minimal pairs:* LM-free MMS CTC on intended text (blocks LM repair)
+- *Similarity:* raw ECAPA cosine (cohort norm hurt Hindi)
     ],
     {
       show table: set text(size: 17pt)

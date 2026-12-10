@@ -50,8 +50,7 @@ Templates are filled by code, and rules write the spoken form, so every training
 
 ## 9. Part 4
 
-Naturalness is a ridge head on frozen wav2vec2 features. Minimal pairs are scored by CTC against the intended text, with no language model to repair near misses. On dev we beat every baseline, and Hindi agreement goes from 0.087 to 0.391. On the end-term sets, though, naturalness does not separate human recordings from TTS, so the dev gain may not carry over.
-
+Naturalness uses a ridge head on frozen wav2vec2 and UTMOS features. Minimal pairs are scored by MMS CTC against the intended text, with no language model to repair near misses, and speaker similarity uses ECAPA cosine. On dev we beat every baseline: Hindi naturalness agreement rises from 0.087 to 0.391, and minimal-pair word ID reaches 0.975 in Hindi and 0.700 in Tamil. On the end-term sets, though, naturalness fails to separate human recordings from TTS, dropping to 0.26 AUC in Hindi.
 ## 10. Rigour and reproducibility
 
 Every comparison changes one factor, and every CI follows Appendix A with the same draws for both systems. Rerunning the frozen commands reproduced all Part 1 and Part 2 clips byte for byte and both Part 3 rewrite sets. We disclose one 24-line wrapper for a date-parsing crash on one reply.
