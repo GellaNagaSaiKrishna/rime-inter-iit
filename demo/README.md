@@ -61,7 +61,7 @@ Writes `demo\video\out\demo.mp4` (and a WebM preview). Segments, as `demo.md` as
 | 5 | – | a failure that remains: digits read raw |
 | 6 | – | close |
 
-`video/journey.py` builds `out/demo_journey.mp4` (3:32): the intro, Parts 1 + 2 (data, then the voice speaking Maithili), then one reply (`ta-en-018`) through Parts 3 + 2 + 4.
+`video/journey.py` builds `out/demo_journey.mp4` (3:37, demo only, narrated): Parts 1 + 2 (the data filter, then the voice speaking Maithili), then one reply (`ta-en-018`) through Parts 3 + 2 + 4. Narration: `journey.py --dump-narration`, then `narrate.py <model dir>` in a venv with `kokoro-onnx` (stock voice af_heart, model files from the kokoro-onnx releases), spoken only over text frames and before clips.
 
 Music plays only under the text frames and fades out before every voice clip (`--no-music` turns it off).
 Each clip is generated once with the frozen code (seed per item, no picking) and level-matched to -20 LUFS.
