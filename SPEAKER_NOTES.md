@@ -50,7 +50,8 @@ Templates are filled by code, and rules write the spoken form, so every training
 
 ## 9. Part 4
 
-Naturalness uses a ridge head on frozen wav2vec2 and UTMOS features. Minimal pairs are scored by MMS CTC against the intended text, with no language model to repair near misses, and speaker similarity uses ECAPA cosine. On dev we beat every baseline: Hindi naturalness agreement rises from 0.087 to 0.391, and minimal-pair word ID reaches 0.975 in Hindi and 0.700 in Tamil. On the end-term sets, though, naturalness fails to separate human recordings from TTS, dropping to 0.26 AUC in Hindi.
+Each row changes one block, shown dark, and keeps the rest. For naturalness, a ridge head on one frozen wav2vec2 layer plus UTMOS, fitted on native ratings, raises Hindi agreement with listeners from 0.087 to 0.391. For pronunciation and minimal pairs, MMS CTC scores the intended text with no language model, so nothing can repair a near miss. Hindi word ID rises from 0.825 to 0.975. For similarity, ECAPA replaces WavLM-SV. On the end-term sets, though, both evaluators mostly score Hindi human clips below TTS. The full checks are in the appendix.
+
 ## 10. Rigour and reproducibility
 
 Every comparison changes one factor, and every CI follows Appendix A with the same draws for both systems. Rerunning the frozen commands reproduced all Part 1 and Part 2 clips byte for byte and both Part 3 rewrite sets. We disclose one 24-line wrapper for a date-parsing crash on one reply.
@@ -66,5 +67,7 @@ Three findings carry over. In an audio-prompt cloner, voice, accent and language
 - How do you know Maithili improved? Automatic language ID cannot separate Maithili from Hindi (P(mai) about 0.001), so it rests on listeners. CER is on par with stock. Slide A4.
 - Is the 0.978 precision optimistic? Yes, it is measured on the pairs the rule was chosen on, with one annotator. Slide A1.
 - Does the learned frontend beat the rules? Only in coverage of formats the rules miss (exact match 0.97 vs 0.46 on unseen templates). In audio it ties. Slide A5.
-- Why does naturalness fail on the end-term sets? Not measured. One candidate is that the teams' human clips were recorded outside a studio, unlike MANGO's real speech. Slide A7.
-- Compute? Slide A9.
+- Why does naturalness fail on the end-term sets? Not measured. The baseline fails the same way (Hindi AUC 0.24, ours 0.26), so it is a domain shift, not our head alone. One candidate is that the teams' human clips were recorded outside a studio, unlike MANGO's real speech. These are label-free checks, and the official Part 4 results come from the organisers. Slide A11.
+- What is AUC? The chance that a random human clip scores above a random TTS clip. 0.5 is chance, so 0.26 means TTS scores higher in about three of four pairs.
+- How do you know the pronunciation score agrees with listeners? We do not yet. Our dev data has no listener ratings for pronunciation, so error detection stands in: the score must be higher for the text spoken than for its minimal-pair partner. Hindi 0.925 to 0.975, Tamil 0.550 to 0.700. Slide A8.
+- Compute? Slide A13.

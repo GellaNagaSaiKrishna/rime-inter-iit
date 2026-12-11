@@ -139,7 +139,139 @@
   #cap[Text-level proxy with other teams' accepted readings, seed 20261203, not the official measure. The frozen rules crashed on one reply with an invalid day/month span. A 24-line wrapper leaves it unread, and the other 49 replies are identical to the frozen verifier.]
 ]
 
-#slide(title: [A7 · Part 4: end-term label-free checks])[
+#slide(
+  title: [A7 · Part 4 naturalness: baseline vs ours],
+  takeaway: [Agreement: Hindi 0.087 → 0.391, Tamil 0.495 → 0.757 (ceilings 0.467, 0.805).],
+)[
+  #dg(
+    spacing: (0.55cm, 0.75cm),
+    fnode-lane((0, 0), [base]),
+    fnode((1, 0), [clip], w: 2.2cm),
+    edge("-|>"),
+    fnode((2, 0), [UTMOS \ #sub[trained on non-Indian ratings]], w: 5.4cm),
+    edge("-|>"),
+    fnode((5, 0), [score 1–5], w: 3.4cm),
+    fnode-lane((0, 1), [ours]),
+    fnode((1, 1), [clip], w: 2.2cm),
+    edge("-|>"),
+    fnode-on((2, 1), [frozen wav2vec2-base \ layer 3 (hi), 5 (ta), \ mean over time: 768], w: 5.4cm),
+    edge("-|>"),
+    fnode((3, 1), [#sym.plus UTMOS \ 769 features], w: 3.2cm),
+    edge("-|>"),
+    fnode-on((4, 1), [ridge, α = 100 \ fit on native \ MUSHRA ratings], w: 4.2cm),
+    edge("-|>"),
+    fnode((5, 1), [score 0–100], w: 3.4cm),
+  )
+  #v(0.2cm)
+  #rowlist(
+    widths: (0.38fr, 2.2fr),
+    size: 16pt,
+    y: 6pt,
+    ([Data], [MANGO, 100 sentences × 5 versions, split 70/15/15 by sentence]),
+    ([Choice], [Grouped 5-fold CV over the 70 training sentences picks the layer (13 options) and α (5 options)]),
+    ([Noise], [2 noisy copies per clip, 5–30 dB SNR. Noisy-clip agreement 0.05 → 0.37 (hi)]),
+  )
+]
+
+#slide(
+  title: [A8 · Part 4 pronunciation: baseline vs ours],
+  takeaway: [Error detection: Hindi 0.925 → 0.975, Tamil 0.550 → 0.700.],
+)[
+  #dg(
+    spacing: (0.55cm, 0.75cm),
+    fnode-lane((0, 0), [base]),
+    fnode((1, 0), [clip], w: 3.4cm),
+    edge("-|>"),
+    fnode((2, 0), [Whisper-large-v3 \ #sub[language model inside]], w: 4.6cm),
+    edge("-|>"),
+    fnode((3, 0), [CER of transcript \ vs intended text], w: 4.4cm),
+    edge("-|>"),
+    fnode((4, 0), [1 + 4(1 − CER)], w: 3.6cm),
+    fnode-lane((0, 1), [ours]),
+    fnode((1, 1), [clip + \ intended text], w: 3.4cm),
+    edge("-|>"),
+    fnode-on((2, 1), [MMS-1B-all CTC \ no LM], w: 4.6cm),
+    edge("-|>"),
+    fnode-on((3, 1), [mean log P \ per character], w: 4.4cm),
+    edge("-|>"),
+    fnode((4, 1), [score], w: 3.6cm),
+  )
+  #v(0.2cm)
+  #rowlist(
+    widths: (0.38fr, 2.2fr),
+    size: 16pt,
+    y: 6pt,
+    ([Why], [Whisper CER scores a clip with one injected error above its clean version for 31% (hi) and 40% (ta) of sentences]),
+    ([Measure], [No listener ratings in dev. Error detection: share of minimal-pair clips scored higher for the text spoken than for its partner]),
+    ([Limit], [End-term, human vs TTS AUC is 0.44 (hi) and 0.50 (ta) for ours: it barely separates them]),
+  )
+]
+
+#slide(
+  title: [A9 · Part 4 minimal pairs: baseline vs ours],
+  takeaway: [Word ID: Hindi 0.825 → 0.975, Tamil 0.525 → 0.700. MMS as a transcriber gets 0.875 and 0.45, so the gain is from scoring the intended text.],
+)[
+  #dg(
+    spacing: (0.55cm, 0.75cm),
+    fnode-lane((0, 0), [base]),
+    fnode((1, 0), [clip], w: 3.4cm),
+    edge("-|>"),
+    fnode((2, 0), [Whisper-large-v3 \ #sub[language model inside]], w: 4.6cm),
+    edge("-|>"),
+    fnode((3, 0), [transcript \ #sub[LM can repair a near miss]], w: 4.4cm),
+    edge("-|>"),
+    fnode((4, 0), [nearest of the \ two words], w: 3.6cm),
+    fnode-lane((0, 1), [ours]),
+    fnode((1, 1), [clip + \ intended text], w: 3.4cm),
+    edge("-|>"),
+    fnode-on((2, 1), [MMS-1B-all CTC \ no LM], w: 4.6cm),
+    edge("-|>"),
+    fnode-on((3, 1), [log P(text | पल) \ log P(text | फल)], w: 4.4cm),
+    edge("-|>"),
+    fnode((4, 1), [likelier word], w: 3.6cm),
+  )
+  #v(0.2cm)
+  #rowlist(
+    widths: (0.38fr, 2.2fr),
+    size: 16pt,
+    y: 6pt,
+    ([Example], [पल / फल (pal / phal, "moment" / "fruit"): only the aspiration differs]),
+    ([Unclear], [Base answers unclear for 13% (hi) and 20% (ta) of items. Ours never does]),
+    ([Errors], [Hindi aspiration 6 → 10 of 10, Tamil ழ 3 → 7 of 10. Tamil ர/ற stay at chance for both]),
+  )
+]
+
+#slide(
+  title: [A10 · Part 4 speaker similarity: baseline vs ours],
+  takeaway: [Real > clone: Hindi 0.685 → 0.838, Tamil 0.570 → 0.653.],
+)[
+  #dg(
+    spacing: (0.55cm, 0.75cm),
+    fnode-lane((0, 0), [base]),
+    fnode((1, 0), [clip + \ reference], w: 3.2cm),
+    edge("-|>"),
+    fnode((2, 0), [WavLM-SV \ embeddings], w: 4.6cm),
+    edge("-|>"),
+    fnode((3, 0), [cosine], w: 3cm),
+    fnode-lane((0, 1), [ours]),
+    fnode((1, 1), [clip + \ reference], w: 3.2cm),
+    edge("-|>"),
+    fnode-on((2, 1), [ECAPA-TDNN \ embeddings], w: 4.6cm),
+    edge("-|>"),
+    fnode((3, 1), [cosine], w: 3cm),
+  )
+  #v(0.2cm)
+  #rowlist(
+    widths: (0.38fr, 2.2fr),
+    size: 16pt,
+    y: 6pt,
+    ([Test], [MANGO's two speakers per language, as real recordings and same-speaker clones. Share of same-sentence pairs where the real one scores higher]),
+    ([Hypothesis], [ECAPA's scores spread more than WavLM-SV's, so real and clone separate more often]),
+    ([Tried], [Averaging both: 0.840 / 0.633. Cohort normalisation helped Tamil but hurt Hindi]),
+  )
+]
+
+#slide(title: [A11 · Part 4: end-term label-free checks])[
   #{
     show table: set text(size: 17pt)
     table(
@@ -164,7 +296,7 @@
   #cap[3,720 clips of other teams' sets, 897 marked human. AUC: chance that a human clip scores above a TTS clip. Official Part 4 results come from the organisers.]
 ]
 
-#slide(title: [A8 · Part 4: errors and negative results])[
+#slide(title: [A12 · Part 4: errors and negative results])[
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 0.9cm,
@@ -183,7 +315,7 @@
   )
 ]
 
-#slide(title: [A9 · Compute and data])[
+#slide(title: [A13 · Compute and data])[
   #{
     show table: set text(size: 17pt)
     table(

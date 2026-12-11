@@ -17,7 +17,7 @@
     author: "Team 3089",
   )
   set page(paper: "presentation-16-9", margin: (x: 1.7cm, top: 1.45cm, bottom: 1.55cm))
-  set text(font: "Lato", size: 21pt, fill: body-ink, lang: "en", hyphenate: false, costs: (runt: 4000%, widow: 400%, orphan: 400%))
+  set text(font: ("Lato", "Noto Sans Devanagari", "Noto Sans Tamil"), size: 21pt, fill: body-ink, lang: "en", hyphenate: false, costs: (runt: 4000%, widow: 400%, orphan: 400%))
   set par(leading: 0.58em, spacing: 0.9em, linebreaks: "optimized")
   set list(indent: 0pt, body-indent: 0.55em, spacing: 0.75em, marker: text(fill: soft)[•])
   set enum(indent: 0pt, body-indent: 0.55em, spacing: 0.75em)
@@ -372,3 +372,26 @@
     bottomrule,
   )
 }
+
+// Baseline-vs-ours flows (Part 4).
+// A block in a flow. The block that our method changes is dark.
+#let chip(on: false, body) = box(
+  fill: if on { bar-strong } else { none },
+  stroke: if on { none } else { 0.8pt + luma(120) },
+  radius: 3pt,
+  inset: (x: 7pt, y: 5pt),
+  baseline: 5pt,
+  text(size: 16pt, fill: if on { white } else { body-ink }, weight: if on { "bold" } else { "regular" }, body),
+)
+// Plain step: same box metrics as a chip, no frame, so everything shares one baseline.
+#let plain(body) = box(inset: (x: 2pt, y: 5pt), baseline: 5pt, text(size: 16pt, body))
+// Arrow and plus share the boxes' baseline, so they sit level with the text inside them.
+#let flow-arrow = box(inset: (x: 5pt, y: 5pt), baseline: 5pt, text(size: 16pt, fill: soft)[→])
+#let flow-plus = box(inset: (x: 4pt, y: 5pt), baseline: 5pt, text(size: 16pt, fill: soft)[#sym.plus])
+#let flow(..steps) = box(text(size: 16pt, steps.pos().join(flow-arrow)))
+#let lane-label(body) = text(size: 13pt, weight: "bold", fill: soft, upper(body))
+
+// Fletcher: plain step, changed step, lane label.
+#let fnode(pos, body, w: 4.2cm, ..args) = node(pos, nb(w, size: 15pt, body), ..args)
+#let fnode-on(pos, body, w: 4.2cm, ..args) = node(pos, nb(w, size: 15pt, text(fill: white, weight: "bold", body)), fill: bar-strong, stroke: none, ..args)
+#let fnode-lane(pos, body) = node(pos, lane-label(body), stroke: none, inset: 2pt)
