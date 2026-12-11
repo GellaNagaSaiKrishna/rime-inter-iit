@@ -61,5 +61,7 @@ Writes `demo\video\out\demo.mp4` (and a WebM preview). Segments, as `demo.md` as
 | 5 | – | a failure that remains: digits read raw |
 | 6 | – | close |
 
+`video/journey.py` builds `out/demo_journey.mp4` (3:32): the intro, Parts 1 + 2 (data, then the voice speaking Maithili), then one reply (`ta-en-018`) through Parts 3 + 2 + 4.
+
 Music plays only under the text frames and fades out before every voice clip (`--no-music` turns it off).
 Each clip is generated once with the frozen code (seed per item, no picking) and level-matched to -20 LUFS.
