@@ -1,13 +1,13 @@
 #import "../lib.typ": *
 #let slide = slide.with(sec: [Part 1 · Data from almost nothing])
 
-#let fbox(fill-col: rgb("#f8fafc"), stroke-col: rgb("#475569"), body) = rect(
+#let fbox(fill-col: luma(246), stroke-col: faint, stroke-w: 0.9pt, body) = rect(
   width: 100%,
   radius: 4pt,
   fill: fill-col,
-  stroke: 0.9pt + stroke-col,
+  stroke: stroke-w + stroke-col,
   inset: (x: 7pt, y: 5pt),
-  align(left, text(size: 13pt, body)),
+  align(left, text(size: 13pt, fill: body-ink, body)),
 )
 
 #slide(
@@ -21,24 +21,24 @@
     fbox[
       *1. Input & Acoustic Gate* \
       10,031 baseline pairs (18.06 h) \
-      • Speech frames ≥ 0.50 \
-      • Clipped samples ≤ 0.001
+      Speech frames ≥ 0.50 \
+      Clipped samples ≤ 0.001
     ],
-    text(size: 16pt, weight: "bold")[→],
+    text(size: 16pt, weight: "bold", fill: mid)[→],
     stack(
       dir: ttb,
       spacing: 4pt,
-      fbox(fill-col: rgb("#f0fdf4"), stroke-col: rgb("#16a34a"))[
+      fbox(fill-col: white)[
         *2a. Maithili Grammar* \
         ≥ 1 form (_achi_, _chal_), marker ratio ≥ 0.55, no Hindi aux (_tha_)
       ],
-      fbox(fill-col: rgb("#eff6ff"), stroke-col: rgb("#2563eb"))[
+      fbox(fill-col: white)[
         *2b. Undetermined-Text Rescue* _(or)_ \
         Text LID undet., no hi/bho tokens, MMS-LID P(hi) ≤ 0.20, MMS CER ≤ 0.45
       ],
     ),
-    text(size: 16pt, weight: "bold")[→],
-    fbox(fill-col: rgb("#fefce8"), stroke-col: rgb("#ca8a04"))[
+    text(size: 16pt, weight: "bold", fill: mid)[→],
+    fbox(fill-col: wash, stroke-col: ink, stroke-w: 1.1pt)[
       *3. OP2 Output* \
       *4,338 pairs* \
       *7.56 hours* \
@@ -68,5 +68,5 @@
     )
   }
   #v(0.1cm)
-  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ 40k untranscribed clips excluded to avoid ASR hallucinations; 0.978 is optimistic (measured on selection set).]
+  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ 40k untranscribed clips excluded to avoid ASR hallucinations. The 0.978 is measured on the selection set, so it is optimistic.]
 ]
