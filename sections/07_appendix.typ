@@ -140,7 +140,47 @@
 ]
 
 #slide(
-  title: [A7 · Part 4 naturalness: baseline vs ours],
+  title: [A7 · Part 3: every fact spelled out before the voice reads it],
+  takeaway: [The voice is frozen, so every fact is spelled out in the text before it reads it.],
+)[
+  #grid(
+    columns: (1.75fr, 1fr),
+    column-gutter: 0.6cm,
+    align: (center + horizon, left + horizon),
+    {
+      show table: set text(size: 15pt)
+      set table(inset: (x: 6pt, y: 6pt))
+      table(
+        columns: (auto, auto, auto),
+        align: (left, left, left),
+        toprule,
+        [Fact], [Raw], [What the voice gets],
+        midrule,
+        [Amount, hi], [₹4,850], [चार हज़ार आठ सौ पचास रुपये],
+        lightrule,
+        [Amount, ta], [₹4,850], [நான்காயிரத்து எண்ணூற்று ஐம்பது ரூபாய்],
+        lightrule,
+        [Time, hi], [6:45], [पौने सात],
+        lightrule,
+        [Time, ta], [6:45], [ஆறே முக்கால்],
+        lightrule,
+        [ID, ta], [TKT4829], [T K T நான்கு எட்டு இரண்டு ஒன்பது],
+        lightrule,
+        [UPI], [priya\@okicici], [priya at the rate O K I C I C I],
+        bottomrule,
+      )
+    },
+    card([Rules for a speakable reply])[
+      - Numbers in the reply's own language: Tamil words for Tamil (rules 0.19 → 0.63, A5)
+      - Times as people say them
+      - IDs and e-mails letter by letter, so no ID is read as a word
+      - No digit or symbol left, and at least 90% of other words kept, so nothing is translated
+    ],
+  )
+]
+
+#slide(
+  title: [A8 · Part 4 naturalness: baseline vs ours],
   takeaway: [Agreement: Hindi 0.087 → 0.391, Tamil 0.495 → 0.757 (ceilings 0.467, 0.805).],
 )[
   #dg(
@@ -174,7 +214,7 @@
 ]
 
 #slide(
-  title: [A8 · Part 4 pronunciation: baseline vs ours],
+  title: [A9 · Part 4 pronunciation: baseline vs ours],
   takeaway: [Error detection: Hindi 0.925 → 0.975, Tamil 0.550 → 0.700.],
 )[
   #dg(
@@ -208,7 +248,7 @@
 ]
 
 #slide(
-  title: [A9 · Part 4 minimal pairs: baseline vs ours],
+  title: [A10 · Part 4 minimal pairs: baseline vs ours],
   takeaway: [Word ID: Hindi 0.825 → 0.975, Tamil 0.525 → 0.700. MMS as a transcriber gets 0.875 and 0.45, so the gain is from scoring the intended text.],
 )[
   #dg(
@@ -242,7 +282,7 @@
 ]
 
 #slide(
-  title: [A10 · Part 4 speaker similarity: baseline vs ours],
+  title: [A11 · Part 4 speaker similarity: baseline vs ours],
   takeaway: [Real > clone: Hindi 0.685 → 0.838, Tamil 0.570 → 0.653.],
 )[
   #dg(
@@ -271,7 +311,7 @@
   )
 ]
 
-#slide(title: [A11 · Part 4: end-term label-free checks])[
+#slide(title: [A12 · Part 4: end-term label-free checks])[
   #{
     show table: set text(size: 17pt)
     table(
@@ -296,7 +336,7 @@
   #cap[3,720 clips of other teams' sets, 897 marked human. AUC: chance that a human clip scores above a TTS clip. Official Part 4 results come from the organisers.]
 ]
 
-#slide(title: [A12 · Part 4: errors and negative results])[
+#slide(title: [A13 · Part 4: errors and negative results])[
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 0.9cm,
@@ -315,7 +355,7 @@
   )
 ]
 
-#slide(title: [A13 · Compute and data])[
+#slide(title: [A14 · Compute and data])[
   #{
     show table: set text(size: 17pt)
     table(
