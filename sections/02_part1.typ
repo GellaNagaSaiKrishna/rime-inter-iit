@@ -3,9 +3,12 @@
 
 #slide(
   title: [Part 1: grammar markers filter Maithili pairs],
-  takeaway: [Precision rises from 0.766 to 0.978, and the filter keeps 4,338 pairs (7.56 h) for the voice.],
+  takeaway: [OP2 raises precision from 0.766 to 0.978, keeping 4,338 clean pairs (7.56 h) for Part 2.],
 )[
-  #say(size: 19pt)[Keep a clip if its audio is clean and it has Maithili forms (_achi_, _chal_) with no Hindi auxiliary, or if audio language ID and an ASR check rescue it.]
+  #say(size: 18pt)[
+    *465 h* Vaani pool (*21 h* transcribed) → baseline has Hindi bleed-through & noise (*0.766* precision). \
+    *OP2* checks audio quality, then keeps clips via *Maithili grammar* (_achi_, _chal_, no _tha_) *or* *audio-LID + ASR rescue*.
+  ]
   #v(0.2cm)
   #{
     show table: set text(size: 17.5pt)
@@ -24,10 +27,10 @@
       lightrule,
       [All signals], [0.972], [0.904–0.992], [0.778], [6.63],
       lightrule,
-      [*Frozen rule*], [*0.978*], [*0.922–0.994*], [*0.820*], [*7.56*],
+      [*OP2 (frozen)*], [*0.978*], [*0.922–0.994*], [*0.820*], [*7.56*],
       bottomrule,
     )
   }
   #v(0.1cm)
-  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ The 0.978 is measured on the pairs the rule was chosen on, so it is optimistic.]
+  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ 40k untranscribed clips excluded to avoid ASR hallucinations; 0.978 is optimistic (measured on selection set).]
 ]
