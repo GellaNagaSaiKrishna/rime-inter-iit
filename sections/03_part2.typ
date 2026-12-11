@@ -209,14 +209,14 @@
   takeaway: [A tie within the CI that adds Maithili. The accent did not improve: no training clip pairs an accented voice with native speech.],
 )[
   #grid(
-    columns: (0.8fr, 1.25fr),
+    columns: (1fr, 1.05fr),
     column-gutter: 0.8cm,
     align: (left + horizon, center + horizon),
     card([Recipe])[
       - OmniVoice (0.6B), the best eligible cloner
-      - Top 8 of 28 layers trained
       - 4,338 Part 1 Maithili pairs + 2.83 h FLEURS replay
-      - 600 steps, 9 minutes, last checkpoint
+      - No forgetting on dev: 3.433 vs 3.436
+      - Last checkpoint, not tuned on test
     ],
     {
       show table: set text(size: 17pt)
