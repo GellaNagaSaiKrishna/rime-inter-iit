@@ -15,7 +15,7 @@ import numpy as np
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
-REPO = Path(r"D:\GNSK-2\SEM-5\Rime\rime-inter-iit")
+REPO = HERE.parent.parent
 DEMO = REPO / "demo"
 CODE = HERE.parent
 TS = REPO / "Part-2" / "part-2 submissions" / "test_set" / "part2"
