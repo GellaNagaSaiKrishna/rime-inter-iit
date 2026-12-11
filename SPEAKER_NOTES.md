@@ -50,7 +50,12 @@ Templates are filled by code, and rules write the spoken form, so every training
 
 ## 9. Part 4
 
-Each row changes one block, shown dark, and keeps the rest. For naturalness, a ridge head on one frozen wav2vec2 layer plus UTMOS, fitted on native ratings, raises Hindi agreement with listeners from 0.087 to 0.391. For pronunciation and minimal pairs, MMS CTC scores the intended text with no language model, so nothing can repair a near miss. Hindi word ID rises from 0.825 to 0.975. For similarity, ECAPA replaces WavLM-SV. On the end-term sets, though, both evaluators mostly score Hindi human clips below TTS. The full checks are in the appendix.
+- Moving on to Part 4, let's look at how we improved the baseline for each evaluation criterion.
+- In each row, the first line shows the baseline, while the second shows our approach, with the changes highlighted in dark.
+- For naturalness, we combined a frozen wav2vec2 layer with UTMOS and trained a ridge regression head using native listener ratings. This improved Hindi agreement from 0.087 to 0.391.
+- For pronunciation and minimal pairs, we replaced Whisper with MMS CTC, without a language model, to directly score the intended text. This improved Hindi word identification from 0.825 to 0.975.
+- For similarity, we replaced WavLM-SV with ECAPA-TDNN.
+- However, one limitation remains: on the end-term sets, both evaluators still tend to score Hindi human recordings lower than TTS.
 
 ## 10. Rigour and reproducibility
 
