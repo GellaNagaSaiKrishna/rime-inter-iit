@@ -89,11 +89,11 @@
   )
 ]
 
-// ---------- 2. H1 ----------
+// ---------- 2. H1 and H2 ----------
 
 #slide(
-  title: [H1: the speaker vector carries the language],
-  takeaway: [Removing 6 of 192 dimensions: language 99.5% → 42.5% (chance 39%), gender stays 100%.],
+  title: [H1 and H2: the speaker vector carries the language],
+  takeaway: [Language 99.5% → 42.5% (chance 39%), gender kept. CER 0.119 → 0.059 and wrong language 38 → 5, for 0.027 similarity.],
 )[
   #dg(
     spacing: (0.7cm, 0.5cm),
@@ -103,54 +103,48 @@
     edge("-|>"),
     fnode-on((2, 0), [project them out \ #text(fill: luma(215))[2 dims per round]], w: 4.4cm),
     edge("-|>"),
-    fnode((3, 0), [renormalise, \ same prompt and seed], w: 4.6cm),
+    fnode((3, 0), [renormalise, \ same prompt and seed], w: 5.4cm),
   )
-  #v(0.15cm)
-  #linechart(
-    w: 9.5cm, h: 3.3cm, labelw: 3.4cm,
-    xs: (0, 1, 2, 3), xticks: ([0], [2], [4], [6]),
-    ymin: 30, ymax: 100, yticks: (40, 60, 80, 100), yfmt: v => str(v) + "%",
-    xtitle: [Dimensions removed (of 192)],
-    series: (
-      (name: [Gender], ys: (100, 100, 100, 100), dash: "dashed", dy: 0pt),
-      (name: [Language], ys: (99.5, 63.5, 53.5, 42.5), dy: 0pt),
-    ),
-  )
-  #cap[Held-out probes on maya2-native, FLEURS hi, ta, en. 3 rounds, fixed before any synthesis.]
-]
-
-// ---------- 3. H2 ----------
-
-#slide(
-  title: [H2: removing the language halves CER],
-  takeaway: [INLP + best-of-4 halves CER (0.119 → 0.059) and cuts wrong-language outputs from 38 to 5, for 0.027 similarity.],
-)[
+  #v(0.05cm)
   #grid(
-    columns: (auto, 1fr),
-    column-gutter: 0.8cm,
-    align: (center + horizon, left + horizon),
-    scatter(
-      w: 10.5cm, h: 6cm,
-      xmin: 0.83, xmax: 0.93, ymin: 0.04, ymax: 0.13,
-      xticks: (0.84, 0.88, 0.92), yticks: (0.05, 0.08, 0.11),
-      xfmt: v => str(v), yfmt: v => str(v),
-      xtitle: [Similarity (higher is better)], ytitle: [CER],
-      corner: (8.7cm, 5.35cm, text(size: 13pt, fill: mid)[better ↘]),
-      points: (
-        (0.915, 0.119, [Baseline], -2.4cm, -0.25cm, false),
-        (0.842, 0.047, [No speaker memory], 0.25cm, -0.25cm, false),
-        (0.882, 0.073, [INLP], -1.4cm, -0.3cm, false),
-        (0.920, 0.082, [Best of 4], -2.55cm, -0.25cm, false),
-        (0.888, 0.059, [INLP + best of 4], 0.3cm, -0.05cm, true),
-      ),
-    ),
-    card([Only the speaker memory changes])[
-      - Same prompt, transcript, checkpoint and seed
-      - Dropping the memory costs 0.073 similarity
-      - INLP alone gets 64% of that CER gain at 45% of its identity cost
-      - Every system differs from the baseline at paired p < 0.05
-    ],
+    columns: (auto, auto),
+    column-gutter: 0.9cm,
+    align: (center + horizon, center + horizon),
+    {
+      text(size: 16pt, weight: "bold", fill: ink)[H1: probe accuracy]
+      v(0.05cm)
+      linechart(
+        w: 7.2cm, h: 3cm, labelw: 2.8cm,
+        xs: (0, 1, 2, 3), xticks: ([0], [2], [4], [6]),
+        ymin: 30, ymax: 100, yticks: (40, 60, 80, 100), yfmt: v => str(v) + "%",
+        xtitle: [Dimensions removed (of 192)],
+        series: (
+          (name: [Gender], ys: (100, 100, 100, 100), dash: "dashed", dy: 0pt),
+          (name: [Language], ys: (99.5, 63.5, 53.5, 42.5), dy: 0pt),
+        ),
+      )
+    },
+    {
+      text(size: 16pt, weight: "bold", fill: ink)[H2: speech on 240 FLEURS items]
+      v(0.05cm)
+      scatter(
+        w: 10.5cm, h: 3.2cm,
+        xmin: 0.83, xmax: 0.93, ymin: 0.04, ymax: 0.13,
+        xticks: (0.84, 0.88, 0.92), yticks: (0.05, 0.08, 0.11),
+        xfmt: v => str(v), yfmt: v => str(v),
+        xtitle: [Similarity (higher is better)], ytitle: [CER],
+        corner: (8.75cm, 2.8cm, text(size: 13pt, fill: mid)[better ↘]),
+        points: (
+          (0.915, 0.119, [Baseline], -2.4cm, -0.25cm, false),
+          (0.842, 0.047, [No speaker memory], 0.25cm, -0.3cm, false),
+          (0.882, 0.073, [INLP], -1.4cm, -0.3cm, false),
+          (0.920, 0.082, [Best of 4], -2.55cm, -0.25cm, false),
+          (0.888, 0.059, [INLP + best of 4], 0.3cm, -0.5cm, true),
+        ),
+      )
+    },
   )
+  #cap[maya2-native on FLEURS. Only the speaker vector changes. All differ from baseline, p < 0.05.]
 ]
 
 // ---------- 4. H3 ----------
