@@ -7,42 +7,32 @@
   fill: fill-col,
   stroke: stroke-w + stroke-col,
   inset: (x: 7pt, y: 5pt),
-  align(left, text(size: 13pt, fill: body-ink, body)),
+  align(left, text(size: 15pt, fill: body-ink, body)),
 )
 
 #slide(
   title: [Part 1: grammar markers filter Maithili pairs],
-  takeaway: [OP2 raises precision from 0.766 to 0.978, keeping 4,338 clean pairs (7.56 h) for Part 2.],
+  takeaway: [OP2 raises precision from 0.766 to 0.978 and keeps 4,338 pairs (7.56 h).],
 )[
   #grid(
-    columns: (1.05fr, auto, 1.9fr, auto, 0.9fr),
+    columns: (1.25fr, auto, 1.35fr, auto, 1fr),
     align: center + horizon,
-    column-gutter: 5pt,
+    column-gutter: 6pt,
     fbox[
-      *1. Input & Acoustic Gate* \
-      10,031 baseline pairs (18.06 h) \
-      Speech frames ≥ 0.50 \
-      Clipped samples ≤ 0.001
+      *1. Clean-audio gate* \
+      10,031 baseline pairs (18.06 h)
     ],
     text(size: 16pt, weight: "bold", fill: mid)[→],
     stack(
       dir: ttb,
       spacing: 4pt,
-      fbox(fill-col: white)[
-        *2a. Maithili Grammar* \
-        ≥ 1 form (_achi_, _chal_), marker ratio ≥ 0.55, no Hindi aux (_tha_)
-      ],
-      fbox(fill-col: white)[
-        *2b. Undetermined-Text Rescue* _(or)_ \
-        Text LID undet., no hi/bho tokens, MMS-LID P(hi) ≤ 0.20, MMS CER ≤ 0.45
-      ],
+      fbox(fill-col: white)[*2a. Maithili grammar* \ _achi_, _chal_, no Hindi _tha_],
+      fbox(fill-col: white)[*2b. Or rescue* \ audio LID + ASR check],
     ),
     text(size: 16pt, weight: "bold", fill: mid)[→],
     fbox(fill-col: wash, stroke-col: ink, stroke-w: 1.1pt)[
-      *3. OP2 Output* \
-      *4,338 pairs* \
-      *7.56 hours* \
-      Precision: *0.978*
+      *3. OP2 output* \
+      4,338 pairs, 7.56 h
     ],
   )
   #v(0.2cm)
@@ -68,5 +58,5 @@
     )
   }
   #v(0.1cm)
-  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ 40k untranscribed clips excluded to avoid ASR hallucinations. The 0.978 is measured on the selection set, so it is optimistic.]
+  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ The 0.978 is measured on the pairs the rule was chosen on, so it is optimistic.]
 ]
