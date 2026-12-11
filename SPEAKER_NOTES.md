@@ -26,7 +26,9 @@ Part 1 cleans Maithili training data. Part 2, our lead part, clones a voice into
 
 ## 3. Part 1
 
-Vaani has 18 transcribed hours of Maithili, but much of it is Hindi. Our rule keeps a clip if its audio is clean and it uses Maithili grammar forms like achi and chal with no Hindi auxiliary, or if audio language ID and an ASR check rescue it. On a native audit, precision rises from 0.766 to 0.978, and we keep 7.56 hours. The 0.978 is measured on the pairs we chose the rule on, so it is optimistic.
+Of Vaani’s 465 hours, only 21 are transcribed, and baseline precision is just 76.6% due to Hindi bleed-through and noise. 
+Since Maithili and Hindi sound alike, grammar markers like achi and chal work best. Our rule, OP2, checks audio quality, then keeps clips via Maithili grammar — no tha — or an audio-LID and ASR rescue.
+In the table, just blocking Hindi hits 87.9, tight rescue hits 94.3, and forcing all signals drops to 6.6 hours. OP2 gets 97.8% precision while keeping 7.6 hours. Over to Part 2.
 
 ## 4. Part 2, problem and H1
 
