@@ -7,14 +7,15 @@ Script for the 7-minute talk, at about 130 words per minute. Target 6:30 so ther
 | 1 | Title | 0:10 |
 | 2 | Overview | 0:30 |
 | 3 | Part 1 | 0:45 |
-| 4 | Part 2, problem and H1 | 0:40 |
-| 5 | Part 2, H2 | 0:35 |
-| 6 | Part 2, H3 | 0:35 |
-| 7 | Part 2, final voice | 0:45 |
-| 8 | Part 3 | 0:45 |
-| 9 | Part 4 | 0:40 |
-| 10 | Rigour and reproducibility | 0:30 |
-| 11 | What carries over | 0:25 |
+| 4 | Part 2, the problem | 0:35 |
+| 5 | Part 2, H1 | 0:30 |
+| 6 | Part 2, H2 | 0:30 |
+| 7 | Part 2, H3 | 0:35 |
+| 8 | Part 2, final voice | 0:35 |
+| 9 | Part 3 | 0:45 |
+| 10 | Part 4 | 0:40 |
+| 11 | Rigour and reproducibility | 0:30 |
+| 12 | What carries over | 0:25 |
 
 ## 1. Title
 
@@ -30,27 +31,41 @@ Of Vaani’s 465 hours, only 21 are transcribed, and baseline precision is just 
 Since Maithili and Hindi sound alike, grammar markers like achi and chal work best. Our rule, OP2, checks audio quality, then keeps clips via Maithili grammar — no tha — or an audio-LID and ASR rescue.
 In the table, just blocking Hindi hits 87.9, tight rescue hits 94.3, and forcing all signals drops to 6.6 hours. OP2 gets 97.8% precision while keeping 7.6 hours. Over to Part 2.
 
-## 4. Part 2, problem and H1
+## 4. Part 2, the problem
 
-The enrollment is 30 seconds in one language, so voice and language arrive in the same audio. Our hypothesis: the speaker vector carries the language, and we can remove it. A linear probe reads the enrollment language at 99.5%. Projecting out 6 of 192 dimensions brings it to 42.5%, near chance, while gender stays at 100%.
+From 30 seconds of a person speaking one language, the clone must speak four. The system cuts a 5 to 10 second window from that clip. It becomes the audio prompt, and in some cloners a speaker vector too, so voice and language arrive together. In our first base, maya2-native, 38 of 240 outputs come out in the wrong language. We test three hypotheses: where the language sits, whether removing it helps, and what happens when it cannot be removed.
 
-## 5. Part 2, H2
+*Point at:* the window, then the arrows into the cloner, then the band.
 
-With only the speaker memory changed, this projection with best-of-4 halves CER from 0.119 to 0.059 and cuts wrong-language outputs from 38 to 5. It costs 0.027 similarity, far less than dropping the speaker memory.
+## 5. Part 2, H1
 
-## 6. Part 2, H3
+First, where does the language sit? We train a linear probe on maya2-native's speaker vector. It reads the enrollment language at 99.5%. We then project out the directions the probe uses, two dimensions per round. After 6 of 192 dimensions, language falls to 42.5%, close to chance at 39%, while gender stays at 100%. We fixed the number of rounds before generating any audio.
 
-The eligible base, OmniVoice, has no separate speaker vector. We tried six training-free fixes: native prompts make speech native but lose the voice, and converting the voice back costs intelligibility. No arm is both native and voice-keeping, so the fix has to be in the weights.
+*Point at:* the dark steps of the diagram, then the language line falling while gender stays flat.
 
-## 7. Part 2, final voice
+## 6. Part 2, H2
 
-So we fine-tuned the top 8 of 28 layers for 9 minutes on our Part 1 data with FLEURS replay. On the organisers' test set it scores 3.446 of 3.5 against 3.474 for stock, a tie within the confidence interval. Similarity is capped for both. The gap is Hindi CER, mostly on items with digits. With our Part 3 frontend in front, the gap halves. Our lead method did not transfer to this base, and the report explains why.
+Second, does removing it help? Only the speaker vector changes here: same prompt, text, checkpoint and seed. With best of four seeds, CER halves from 0.119 to 0.059, and wrong-language outputs fall from 38 to 5. The voice costs 0.027 similarity. Dropping the speaker vector entirely costs almost three times that. So the language can be removed while keeping most of the voice.
 
-## 8. Part 3
+*Point at:* the bold point, then "No speaker memory" at the far left.
+
+## 7. Part 2, H3
+
+But maya2-native was released after the problem statement, so it is not an eligible baseline. The best eligible cloner, OmniVoice, has only an audio prompt, so there is no vector to project. We tried six training-free fixes. A native speaker's prompt sounds native but loses the voice. Converting the voice back costs intelligibility. No arm is both more native and voice-keeping. In this kind of model, voice, accent and language come from one input.
+
+*Point at:* the shaded corner labelled "none", then "Native or closest native" at the top left.
+
+## 8. Part 2, final voice
+
+So we changed the weights. We fine-tuned the top 8 of 28 layers for 9 minutes, on our Part 1 Maithili data with FLEURS replay. On the organisers' test set it scores 3.446 of 3.5 against 3.474 for stock, a tie within the confidence interval. Both clones are above the speakers' own recordings in similarity, so that part is capped. It adds Maithili. It did not improve the accent, because no training clip pairs an accented voice with native speech.
+
+*Point at:* "Points of 3.5", then the Maithili row.
+
+## 9. Part 3
 
 Templates are filled by code, and rules write the spoken form, so every training label is correct. A 1.5B model learns them, and a verifier falls back to rules. On Tamil-English, facts heard correctly rise from 0.31 to 0.74, because the 24B baseline often translates into Hindi. On other teams' replies, the text-level gain is +0.27. It takes 0.5 seconds per reply against 327. Against the rules alone the model ties in audio, so most of the gain is the correct spoken forms.
 
-## 9. Part 4
+## 10. Part 4
 
 - Moving on to Part 4, let's look at how we improved the baseline for each evaluation criterion.
 - In each row, the first line shows the baseline, while the second shows our approach, with the changes highlighted in dark.
@@ -59,17 +74,18 @@ Templates are filled by code, and rules write the spoken form, so every training
 - For similarity, we replaced WavLM-SV with ECAPA-TDNN.
 - However, one limitation remains: on the end-term sets, both evaluators still tend to score Hindi human recordings lower than TTS.
 
-## 10. Rigour and reproducibility
+## 11. Rigour and reproducibility
 
 Every comparison changes one factor, and every CI follows Appendix A with the same draws for both systems. Rerunning the frozen commands reproduced all Part 1 and Part 2 clips byte for byte and both Part 3 rewrite sets. We disclose one 24-line wrapper for a date-parsing crash on one reply.
 
-## 11. What carries over
+## 12. What carries over
 
 Three findings carry over. In an audio-prompt cloner, voice, accent and language come from one input. A voice reads numbers only in the language it speaks. And small models trained on code-generated spoken forms beat a prompted 24B model. Thank you.
 
 ## Likely questions
 
-- Why did the lead method not ship? OmniVoice has one conditioning input, so INLP has no vector to act on. maya2-native has one but was released after the problem statement, so it is not an eligible baseline. Slides 6 and A4.
+- Why did the lead method not ship? OmniVoice has one conditioning input, so INLP has no vector to act on. maya2-native has one but was released after the problem statement, so it is not an eligible baseline. Slides 7 and A4.
+- Did fine-tuning fix the accent? No. p(target) is 0.906 against 0.912 for stock, and each system has 2 wrong-language outputs of 75. No training clip pairs an accented prompt with native speech. Slides 8 and A4.
 - Why is the final voice not better than stock? Similarity is capped, CER comes from digits, and the training data never pairs an accented voice with native speech. Slide A4.
 - How do you know Maithili improved? Automatic language ID cannot separate Maithili from Hindi (P(mai) about 0.001), so it rests on listeners. CER is on par with stock. Slide A4.
 - Is the 0.978 precision optimistic? Yes, it is measured on the pairs the rule was chosen on, with one annotator. Slide A1.
