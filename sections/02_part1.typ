@@ -3,11 +3,11 @@
 
 #slide(
   title: [Part 1: grammar markers filter Maithili pairs],
-  takeaway: [OP2 raises precision from 0.766 to 0.978, keeping 4,338 clean pairs (7.56 h) for Part 2.],
+  takeaway: [OP2 raises precision from 0.766 to 0.978 and keeps 4,338 pairs (7.56 h).],
 )[
   #say(size: 18pt)[
-    *465 h* Vaani pool (*21 h* transcribed) → baseline has Hindi bleed-through & noise (*0.766* precision). \
-    *OP2* checks audio quality, then keeps clips via *Maithili grammar* (_achi_, _chal_, no _tha_) *or* *audio-LID + ASR rescue*.
+    Vaani: *465 h* of Maithili, *18.06 h* transcribed, but it still holds Hindi and noise. \
+    *OP2* keeps clean clips with *Maithili forms* (_achi_, _chal_, no _tha_) or a *LID + ASR* rescue.
   ]
   #v(0.2cm)
   #{
@@ -32,5 +32,5 @@
     )
   }
   #v(0.1cm)
-  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ 40k untranscribed clips excluded to avoid ASR hallucinations; 0.978 is optimistic (measured on selection set).]
+  #cap[192 resolved pairs of a 196-pair native audit, Wilson CIs. Strict counts mixed-language pairs as wrong. \ Measured on the pairs the rule was chosen on, so 0.978 is optimistic. 40k untranscribed clips left out.]
 ]
