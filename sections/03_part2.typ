@@ -157,37 +157,49 @@
 
 #slide(
   title: [H3: on the eligible base, voice and accent move together],
-  takeaway: [No arm is both more native and voice-keeping: voice, accent and language come from one input.],
+  takeaway: [No arm is both more native and voice-keeping.],
 )[
+  // The training-free fix: native accent from TTS, then voice-to-voice conversion back to the speaker. Dark: added to stock.
+  #dg(
+    spacing: (0.6cm, 0.35cm),
+    fnode-on((0, 0), [native prompt \ #text(fill: luma(215))[target language]], w: 3.9cm),
+    edge("-|>"),
+    fnode((1, 0), [OmniVoice TTS \ #sub[stock]], w: 4cm),
+    edge("-|>"),
+    fnode((2, 0), [native accent \ #sub[wrong voice]], w: 3.6cm),
+    edge("-|>"),
+    fnode-on((3, 0), [voice to voice \ #text(fill: luma(215))[OpenVoice or kNN-VC]], w: 5.6cm),
+    edge("-|>"),
+    fnode((4, 0), [enrollment's voice \ #sub[CER and accent suffer]], w: 4.6cm),
+  )
+  #v(0.1cm)
   #grid(
     columns: (auto, 1fr),
     column-gutter: 0.8cm,
     align: (center + horizon, left + horizon),
     scatter(
-      w: 10.5cm, h: 5.5cm,
+      w: 12.5cm, h: 4.9cm,
       xmin: 0.72, xmax: 0.95, ymin: 0.55, ymax: 1.0,
       xticks: (0.75, 0.85, 0.95), yticks: (0.6, 0.8, 1.0),
       xfmt: v => str(v), yfmt: v => str(v),
       xtitle: [Similarity (higher is better)], ytitle: [p(target)],
       refs: (("x", 0.923, none), ("y", 0.876, none)),
-      corner: (9.35cm, 0.12cm, box(width: 1.1cm, height: 1.55cm, fill: wash, align(center + horizon, text(size: 12pt, fill: mid)[none]))),
+      corner: (11.11cm, 0.08cm, box(width: 1.33cm, height: 1.21cm, fill: wash, align(center + horizon, text(size: 12pt, fill: mid)[none]))),
       points: (
-        (0.923, 0.876, [Stock], -1.3cm, -0.65cm, true),
+        (0.923, 0.876, [Stock], 0.15cm, 0.2cm, true),
         (0.898, 0.844, [Stock + OpenVoice], -3.6cm, 0.1cm, false),
-        (0.755, 0.966, [Native or closest native], 0.25cm, -0.5cm, false),
+        (0.755, 0.966, [Native or closest native], 0.45cm, -0.2cm, false),
         (0.742, 0.961, [], 0cm, 0cm, false),
-        (0.801, 0.922, [Native + OpenVoice], -0.4cm, 0.2cm, false),
+        (0.801, 0.922, [Native + OpenVoice], 0.3cm, -0.1cm, false),
         (0.829, 0.605, [Native + kNN-VC], -1.2cm, 0.2cm, false),
       ),
     ),
     card([OmniVoice has one input])[
       - No speaker vector, so INLP has nothing to act on
-      - A native prompt sounds native but loses the voice
-      - Converting the voice back costs CER (OpenVoice alone doubles it)
-      - The same person's target-language prompt changes nothing
+      - Voice conversion alone doubles CER (stock + OpenVoice)
     ],
   )
-  #cap[240 FLEURS items. Dashed lines: stock. p(target): Whisper's target-language probability.]
+  #cap[240 FLEURS items. Dark: added to stock. Dashed: stock. p(target): Whisper's language confidence.]
 ]
 
 // ---------- 5. Final voice ----------
