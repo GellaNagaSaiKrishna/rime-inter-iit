@@ -11,13 +11,13 @@
     column-gutter: 0.9cm,
     align: top,
     card([What generalises])[
-      + In a cloner with only an audio prompt, voice, accent and language come from one input. Projecting language out of a separate speaker vector works.
-      + A TTS voice reads numbers only in the language it is speaking, so spoken forms must be written in the reply's language.
-      + Small models trained on spoken forms from code, with a rule fallback, beat a prompted 24B model and are more than 10× faster.
+      + With a separate speaker vector, the language can be projected out.
+      + With only an audio prompt, only training can fix the accent.
+      + A TTS voice needs numbers written as spoken words.
+      + A small model trained on spoken forms can beat a 24B model.
     ],
     card([Limits])[
       - Small, partly team-written dev sets
-      - One listener per language
       - ASR stands in for listeners
       - Part 1 precision is optimistic
       - Maithili cannot be scored automatically

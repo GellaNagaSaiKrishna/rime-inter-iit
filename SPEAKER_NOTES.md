@@ -19,7 +19,7 @@ Script for the 7-minute talk, at about 130 words per minute. Target 6:30 so ther
 
 ## 1. Title
 
-We are Team 3089. We built one voice system for Indian languages, in four parts.
+We are Team 3089. We made one voice system for Indian languages.
 
 ## 2. Overview
 
@@ -80,7 +80,13 @@ On Tamil-English, facts heard correctly rise from 0.31 to 0.74, because the 24B 
 
 ## 12. What carries over, and limits
 
-Three findings carry over. In an audio-prompt cloner, voice, accent and language come from one input. A voice reads numbers only in the language it speaks. And small models trained on code-generated spoken forms beat a prompted 24B model. Our limits: small dev sets, one listener per language, and ASR in place of listeners. Thank you.
+To conclude, we have four key findings that generalise across our experiments.
+
+First, using a separate speaker vector allows us to control the language independently. Second, when conditioning only on an audio prompt, correcting the accent requires training. Third, for TTS, numbers need to be written in their spoken form. And fourth, a smaller model trained on spoken forms can outperform a much larger 24-billion-parameter model.
+
+However, there are some limitations. Our development datasets are small and partly team-written, we use ASR as a substitute for human listeners, and our precision estimates may be optimistic. Additionally, Maithili cannot yet be evaluated automatically.
+
+Thank you.
 
 ## Likely questions
 
